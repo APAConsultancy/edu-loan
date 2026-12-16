@@ -23,7 +23,7 @@
                 <div class="col-lg-8">
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">What documents are required for an education loan for studying abroad?
+                            data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">What documents are required for an education loan for studying abroad?
                         </a>
                         <div id="faq1" class="accordion-collapse collapse " aria-labelledby="faq1"
                             data-bs-parent="#accordionExample">
@@ -66,7 +66,7 @@
                     </div>
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq2" aria-expanded="true" aria-controls="faq2">Can I get an education loan without a co-signer?
+                            data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Can I get an education loan without a co-signer?
                         </a>
                         <div id="faq2" class="accordion-collapse collapse " aria-labelledby="faq2"
                             data-bs-parent="#accordionExample">
@@ -75,7 +75,7 @@
                     </div>
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq3" aria-expanded="true" aria-controls="faq3">How long does it take to get an education loan approved?
+                            data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">How long does it take to get an education loan approved?
                         </a>
                         <div id="faq3" class="accordion-collapse collapse " aria-labelledby="faq3"
                             data-bs-parent="#accordionExample">
@@ -90,7 +90,7 @@
                     </div>
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq4" aria-expanded="true" aria-controls="faq4">Are there any tax benefits on education loans for studying abroad?
+                            data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Are there any tax benefits on education loans for studying abroad?
                         </a>
                         <div id="faq4" class="accordion-collapse collapse " aria-labelledby="faq4"
                             data-bs-parent="#accordionExample">
@@ -104,7 +104,7 @@
                     </div>
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq5" aria-expanded="true" aria-controls="faq5">Can I get an education loan if my university is not listed by the lender?
+                            data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Can I get an education loan if my university is not listed by the lender?
                         </a>
                         <div id="faq5" class="accordion-collapse collapse " aria-labelledby="faq5"
                             data-bs-parent="#accordionExample">
@@ -116,7 +116,7 @@
 
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq6" aria-expanded="true" aria-controls="faq6">What happens if I can’t repay my education loan after returning from abroad?
+                            data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">What happens if I can’t repay my education loan after returning from abroad?
                         </a>
                         <div id="faq6" class="accordion-collapse collapse " aria-labelledby="faq6"
                             data-bs-parent="#accordionExample">
@@ -129,7 +129,7 @@
 
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq7" aria-expanded="true" aria-controls="faq7">What fees does The UniFund charge?
+                            data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">What fees does The UniFund charge?
                         </a>
                         <div id="faq7" class="accordion-collapse collapse " aria-labelledby="faq7"
                             data-bs-parent="#accordionExample">
@@ -139,7 +139,7 @@
 
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq8" aria-expanded="true" aria-controls="faq8">Can I apply for a loan before receiving my admission letter?
+                            data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">Can I apply for a loan before receiving my admission letter?
                         </a>
                         <div id="faq8" class="accordion-collapse collapse " aria-labelledby="faq8"
                             data-bs-parent="#accordionExample">
@@ -149,7 +149,7 @@
 
                     <div class="faq-block">
                         <a href="#" class="accordion-button collapsed" data-bs-toggle="collapse"
-                            data-bs-target="#faq9" aria-expanded="true" aria-controls="faq9">Are there any hidden fees involved in taking an education loan?
+                            data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">Are there any hidden fees involved in taking an education loan?
                         </a>
                         <div id="faq9" class="accordion-collapse collapse " aria-labelledby="faq9"
                             data-bs-parent="#accordionExample">
@@ -170,21 +170,22 @@
                 <div class="col-lg-4">
                     <h6 class="color-primary mb-8">–––– FAQ Form</h6>
                     <h2 class="mb-32">Ask Any Question <span class="fm-sec">You Want!</span></h2>
-                    <form method="post" action="faq.html" class="form-validator">
+                    <form #questionForm="ngForm" (ngSubmit)="sendQuestion(questionForm)">
                         <div class="mb-24">
-                            <input type="text" class="form-control p_lg" id="name" name="name" required
+                            <input type="text" class="form-control p_lg" id="name" name="name" required [(ngModel)]="question.name" aria-label="Your Name"
                                 placeholder="Your Name">
                         </div>
                         <div class="mb-24">
-                            <input type="email" class="form-control p_lg" id="email" name="email" required
+                            <input type="email" class="form-control p_lg" id="email" name="email" required email [(ngModel)]="question.email" aria-label="Email"
                                 placeholder="Email">
                         </div>
                         <div class="mb-24">
-                            <textarea class="form-control p_lg" id="message" name="message" rows="4" required
+                            <textarea class="form-control p_lg" id="message" name="message" rows="4" required [(ngModel)]="question.message" aria-label="Message"
                                 placeholder="Message"></textarea>
                         </div>
+                        <p aria-live="polite">{{ statusMessage }}</p>
                         <div class="text-end">
-                            <button type="submit" class="educate-btn"><span class="educate-btn__curve"></span>Send
+                            <button type="submit" class="educate-btn" [disabled]="isSending"><span class="educate-btn__curve"></span>Send
                                 Message</button>
                         </div>
                     </form>
@@ -201,7 +202,7 @@
                 <h2 class="mb-8 color-white">Ask Any Questions <br><span class="fm-sec">You Want!</span></h2>
                 <p class="mb-16 color-white">Contact on this number for any Questions!</p>
                 <div class="mx-auto">
-                    <a href="tel:123456789" class="h5 phone_number">+1 234 567 890</a>
+                    <a href="tel:+917838008006" class="h5 phone_number">+91 783 800 800 6</a>
                 </div>
                 <div class="icons">
                     <img src="../../assets/media/shapes/dots-1.png" alt="" class="element-1">

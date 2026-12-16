@@ -285,6 +285,23 @@ select.ng-touched.ng-invalid {
 }
 
 @media (max-width: 600px) {
+  .connect-form-block {
+    padding: 24px;
+  }
+
+  .connect-form .form-row {
+    flex-wrap: wrap;
+  }
+
+  .connect-form .form-row .col-6 {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .connect-form select {
+    font-size: 14px !important;
+  }
+
   .partners-grid {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -1,20 +1,21 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnDestroy } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { LoanJourneyService } from '../loan-journey.service';
 import { SessionService } from '../../common/services/session.service';
+import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 
 
 @Component({
   selector: 'app-step9',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule, NgMultiSelectDropDownModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule, NgMultiSelectDropDownModule, ProgressBarComponent],
   templateUrl: './step9.component.html',
   styleUrl: './step9.component.css'
 })
-export class Step9Component {
+export class Step9Component implements OnDestroy {
   selectedOption: string = '';
   selectedBanks: string[] = [];
   disabled = false;
@@ -28,6 +29,7 @@ export class Step9Component {
   originalBankList: any = [];
   filteredBankList: any = [];
   isLoading = false; 
+  private imageTimer: ReturnType<typeof setTimeout> | undefined;
   // bankList: string[] = ['SBI', 'PNB', 'AXIS', 'Indusland','HDFC','ICICI','Credila','InCred','IDFC','Auxilo','Prodigy'];
   
   constructor(private fb: FormBuilder, private router: Router,
@@ -126,15 +128,20 @@ export class Step9Component {
 
   showBankImageWithDelay(): void {
     this.isLoading = true; 
-    this.selectedBanks.push('None of the above')
     // this.filteredBankList = this.originalBankList.filter((bank: any) => !this.selectedBanks.includes(bank.BankName1)).map((bank: any) => {bank.BankLogoUrl, bank.BankName1});
     this.filteredBankList = this.originalBankList
-        .filter((bank: any) => !this.selectedBanks.includes(bank.BankName1))
+        .filter((bank: any) => bank.BankName1 !== 'None of the above' && !this.selectedBanks.includes(bank.BankName1))
         .map((bank: any) => ({ BankLogoUrl: bank.BankLogoUrl, BankName1: bank.BankName1 }));
-    setTimeout(() => {
+    clearTimeout(this.imageTimer);
+    this.imageTimer = setTimeout(() => {
+      this.imageTimer = undefined;
       this.isLoading = false;
       // this.showBankImage = true;
       this.showQuestionDiv = false;
     }, 1000); // 3 seconds delay
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.imageTimer);
   }
 }

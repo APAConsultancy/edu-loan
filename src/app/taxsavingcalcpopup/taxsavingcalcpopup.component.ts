@@ -1,16 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-taxsavingcalcpopup',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './taxsavingcalcpopup.component.html',
   styleUrl: './taxsavingcalcpopup.component.css'
 })
 export class TaxsavingcalcpopupComponent implements OnInit {
   ngOnInit() {
-    if(window !== undefined){
+    if(typeof window !== 'undefined'){
     window.scrollTo(0, 0); // Ensure the page scrolls to top on load
     }
   }

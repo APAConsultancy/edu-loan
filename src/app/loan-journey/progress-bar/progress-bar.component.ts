@@ -10,6 +10,6 @@ export class ProgressBarComponent {
   totalSteps: number = 8; // Total steps from step 2 to step 9
 
   getProgressWidth(): string {
-    return `${(this.currentStep / this.totalSteps) * 100}%`;
+    return `${Math.max(0, Math.min(100, ((this.currentStep - 1) / this.totalSteps) * 100))}%`;
   }
 }

@@ -7,6 +7,7 @@ import {AutocompleteLibModule} from 'angular-ng-autocomplete';
 import { LoanJourneyService } from '../loan-journey.service';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { TransitionService } from '../../services/transition.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-step5',
@@ -17,23 +18,27 @@ import { TransitionService } from '../../services/transition.service';
 export class Step5Component implements OnInit {
   UniversityName = 'UniversityName';
   Universities: { Id: number; UniversityName: string; }[] =[];
-  country = sessionStorage.getItem('selectedCountry');
+  country: string | null = null;
   isTransitioning = false;
-  selectedUniversity: string = '';
+  selectedUniversity: any = '';
+  confirmedUniversity = '';
+  universityError = false;
 
   constructor(private router: Router,
     private sessionService: SessionService,
     private loanJourneyService: LoanJourneyService,
     private transitionService: TransitionService
   ) { 
-    this.transitionService.isTransitioning$.subscribe(
+    this.transitionService.isTransitioning$.pipe(takeUntilDestroyed()).subscribe(
       (status) => (this.isTransitioning = status)
     ); 
   }
 
   ngOnInit(): void {
+    this.country = this.sessionService.getItem('selectedCountry');
     if (this.sessionService) {
         this.selectedUniversity = this.sessionService.getItem('selectedUniversity') || '';
+        this.confirmedUniversity = this.selectedUniversity;
     }
     this.getUniversities();
     // this.country = this.sessionService.getItem('selectedCountry');
@@ -43,17 +48,17 @@ export class Step5Component implements OnInit {
   }
 
   onUniversityChange() {
-    // You can add additional logic here if needed
-    console.log('Selected University:', this.selectedUniversity);
-    this.sessionService.setItem('selectedUniversity', this.selectedUniversity);
-    this.router.navigate(['/step6']);
+    this.nextStep();
   }
 
   nextStep() {
-    this.transitionService.startTransition();
-    setTimeout(() => {
+    if (!this.confirmedUniversity) {
+      this.universityError = true;
+      return;
+    }
+    this.transitionService.startTransition(() => {
     this.router.navigate(['/step6']);
-    }, 3500);
+    });
   }
 
   previousStep() {
@@ -61,18 +66,22 @@ export class Step5Component implements OnInit {
   }
 
   selectEvent(item: any) {
-    this.transitionService.startTransition();
-    setTimeout(() => {
-    console.log('Selected item:', item);
+    if (this.isTransitioning || !item?.UniversityName) {
+      return;
+    }
     this.selectedUniversity = item.UniversityName;
-    this.sessionService.setItem('selectedUniversity', this.selectedUniversity);
-    this.router.navigate(['/step6']);
-  }, 3500);
+    this.confirmedUniversity = item.UniversityName;
+    this.universityError = false;
+    this.sessionService.setItem('selectedUniversity', this.confirmedUniversity);
+    this.nextStep();
   }
 
   onChangeSearch(val: string) {
-    // fetch remote data from here
-    // And reassign the 'data' which is binded to 'data' property.
+    if (val !== this.confirmedUniversity) {
+      this.confirmedUniversity = '';
+      this.sessionService.removeItem('selectedUniversity');
+    }
+    this.universityError = false;
   }
   
   onFocused(e : any){
@@ -106,6 +115,7 @@ export class Step5Component implements OnInit {
         },
         (error) => {
           console.error('Error fetching universities', error);
+          this.Universities = [{ Id: -1, UniversityName: 'Other' }];
         });
       }
     }

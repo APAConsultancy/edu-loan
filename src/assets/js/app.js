@@ -28,7 +28,6 @@
       Init.header();
       Init.searchToggle();
       Init.cursor();
-      Init.countdownInit(".countdown", "2025/12/01");
       Init.passwordHide();
       Init.initializeSlick();
       Init.formValidation();
@@ -77,7 +76,7 @@
     },
     // Wow
     wow: function () {
-      if ($(".wow").length) {
+      if (typeof WOW === "function") {
         var wow = new WOW({
           boxClass: "wow", // animated element css class (default is wow)
           animateClass: "animated", // animation css class (default is animated)
@@ -155,21 +154,6 @@
       if ($(".main-menu__list").length) {
         let mainNavUL = $(".main-menu__list");
         dynamicCurrentMenuClass(mainNavUL);
-      }
-
-      if ($(".main-menu__nav").length && $(".mobile-nav__container").length) {
-        let navContent = document.querySelector(".main-menu__nav").innerHTML;
-        let mobileNavContainer = document.querySelector(
-          ".mobile-nav__container"
-        );
-        mobileNavContainer.innerHTML = navContent;
-      }
-      if ($(".sticky-header__content").length) {
-        let navContent = document.querySelector(".main-menu").innerHTML;
-        let mobileNavContainer = document.querySelector(
-          ".sticky-header__content"
-        );
-        mobileNavContainer.innerHTML = navContent;
       }
 
       if ($(".mobile-nav__container .main-menu__list").length) {

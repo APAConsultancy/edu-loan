@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, NgZone, Inject, PLATFORM_ID, Renderer2 } from '@angular/core';
+import { Component, NgZone, Inject, PLATFORM_ID, Renderer2 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +15,7 @@ import { ProcessComponent } from '../process/process.component';
   host: { ngSkipHydration: 'true' },
   imports: [RouterLink, RouterLinkActive, FormsModule, CommonModule,ProcessComponent]
 })
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent {
 
   constructor(
     private dialog: MatDialog,
@@ -24,16 +24,6 @@ export class HomeComponent implements AfterViewInit {
     private renderer: Renderer2,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
-
-  ngAfterViewInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      // Initialize both slick sliders and countdown timer
-      this.ngZone.runOutsideAngular(() => {
-        //this.initializeSlick();
-        this.initializeCountdown();
-      });
-    }
-  }
 
   initializeSlick() {
     if (isPlatformBrowser(this.platformId)) {
@@ -188,42 +178,27 @@ export class HomeComponent implements AfterViewInit {
     }
   }
 
-  initializeCountdown() {
-    if (isPlatformBrowser(this.platformId)) {
-      const $ = (window as any).$;
-      setTimeout(() => {
-        if ($(".countdown").length) {
-          $(".countdown").countdown("2025/08/01", (event: any) => {
-            const past = event.offset.seconds + 3;
-            let remainHtml = "";
-            for (let i = past; i > event.offset.seconds; i--) {
-              remainHtml += `<li>${i < 10 ? "0" + i : i}</li>`;
-            }
-            $(".top-remain").html(remainHtml);
+  elapsedSeconds = 0;
+  private clockInterval?: ReturnType<typeof setInterval>;
+  private clockStartedAt = 0;
 
-            const start = event.offset.seconds - 1;
-            const max = event.offset.seconds - 3;
-            let comingHtml = "";
-            for (let bi = start; bi >= max; bi--) {
-              comingHtml += `<li>${bi < 10 ? "0" + bi : bi}</li>`;
-            }
-            $(".top-coming").html(comingHtml);
-
-            $(".countdown").html(
-              event.strftime(
-                `<li><h2>%D</h2><h6>Days</h6></li>
-                 <li><h2>%H</h2><h6>Hrs</h6></li>
-                 <li><h2>%M</h2><h6>Min</h6></li>
-                 <li><h2><span>%S</span></h2><h6>Sec</h6></li>`
-              )
-            );
-          });
-        }
-      }, 100);
-    }
+  formatTime(value: number): string {
+    return String(value).padStart(2, '0');
   }
 
-  
+  get clockValues(): string[] {
+    return [
+      this.formatTime(Math.floor(this.elapsedSeconds / 86400)),
+      this.formatTime(Math.floor(this.elapsedSeconds / 3600) % 24),
+      this.formatTime(Math.floor(this.elapsedSeconds / 60) % 60),
+      this.formatTime(this.elapsedSeconds % 60)
+    ];
+  }
+
+  dialValue(offset: number): string {
+    return this.formatTime((this.elapsedSeconds + offset + 60) % 60);
+  }
+
   textBlocks = [
     { title: 'Loan Eligibility Checker', text: 'Find Out if You’re Loan-Ready in a Few Clicks!' },
     { title: 'EMI Calculator', text: 'No more guessing, No more stress,    Plan your finances and stay on track' },
@@ -236,7 +211,16 @@ export class HomeComponent implements AfterViewInit {
 
   intervalId: any;
   ngOnInit(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    this.clockStartedAt = Date.now();
     this.ngZone.runOutsideAngular(() => {
+      this.clockInterval = setInterval(() => {
+        this.ngZone.run(() => {
+          this.elapsedSeconds = Math.floor((Date.now() - this.clockStartedAt) / 1000);
+        });
+      }, 1000);
       this.intervalId = setInterval(() => {
         this.ngZone.run(() => {
           this.activeIndex = (this.activeIndex + 1) % this.textBlocks.length;
@@ -245,6 +229,7 @@ export class HomeComponent implements AfterViewInit {
     });
   }
   ngOnDestroy(): void {
+    clearInterval(this.clockInterval);
     if (this.intervalId) {
       clearInterval(this.intervalId); // Clean up the interval
     }

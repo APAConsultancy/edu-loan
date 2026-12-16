@@ -17,12 +17,7 @@
               <h3 class="mb-16 title">Dream for the Best <br> We'll handle the Rest 
                 
                   </h3>
-                  <p class="mb-24" style="font-style: italic;font-size: 25px;">Education Loan + Rewards = You Win
-                     <span class="fm-sec" style="float: right; margin-top: 10%; margin-right: -6%;"> 
-                <!-- <img src="../../assets/media/shapes/rewardnew.png" style="max-width: 50% !important;" alt="" class="rocket wow zoomIn"
-                    data-wow-delay="700ms"> -->
-                  </span>
-                  </p>
+                  <p class="mb-24 hero-tagline">Education Loan + Rewards = You Win</p>
              
               <div class="btn_block mb-48">
                 <a routerLink="/step1" routerLinkActive="active" class="educate-btn" style="text-decoration:none;color:white "><span class="educate-btn__curve"></span>Start Your Loan Journey Now</a>
@@ -46,11 +41,11 @@
     </div>
   </section>
   <!-- Hero Banner End -->
-   <section class="margintop">
+  <section class="home-process">
 <app-process></app-process>
 </section>
   <!-- Features Area Start -->
-  <section class="py-60" style="margin-top: -70px;">
+  <section class="py-60 home-features">
     <div class="container">
       <div class="section-title mb-48 justify-content-center">
         <div class="heading ">
@@ -144,25 +139,25 @@
   </section> -->
   <!-- About Area End -->
 <!-- Tools utility section starts -->
-  <section class="py-60" style="margin-bottom: 4%;" >
+  <section class="py-60 home-tools">
    
     <div class="section-title mb-48 justify-content-center">
-      <div class="heading" style="padding-bottom: 50px;margin-top: -15%;">
+      <div class="heading">
         <h4 class="color-primary mb-8 justify-content-center"> Smart Study Stats</h4>
       </div>
       
     </div>
-    <br>
     <div class="circle-container">
       <div class="center-image">
-        <img src="../../assets/media/backgrounds/boy1.png" alt="Center Image">
+        <img src="../../assets/media/backgrounds/boy1.png" alt="Student using a laptop">
       </div>
       
       <div *ngFor="let block of textBlocks; let i = index" 
       class="text-block" 
       [class.active]="activeIndex === i" 
+      role="link" tabindex="0"
       (click)="goToTools(i)"
-      [style.transform]="'rotate(' + (i * 100) + 'deg) translate(240px) rotate(-' + (i * 100) + 'deg)'">
+      (keydown.enter)="goToTools(i)">
    <h4>{{ block.title }}</h4>
    <p style="font-style: italic;">{{ block.text }}</p>
  </div>
@@ -196,9 +191,6 @@
       </div>
       <div class="brand">
         <img src="assets/media/brand/barnd-7.png" alt="">
-      </div>
-      <div class="brand">
-        <img src="assets/media/brand/barnd-8.png" alt="">
       </div>
       <div class="brand">
         <img src="assets/media/brand/barnd-9.png" alt="">
@@ -263,17 +255,13 @@
           <div class="heading">
             <h4 class="color-primary mb-8 justify-content-center"> Your Resource Kit for Success</h4>
         </div>
-        <a href="courses.html" class="educate-btn d-md-block d-none"><span class="educate-btn__curve"></span>View
-          All</a>
       </div>
       <div class="row">
         <div class="col-xl-4 col-md-6 wow fadeInUp" data-wow-delay="150ms">
           <div class="course__category__card_1 mb-24">
             <div class="course__category__card_text">
-              <a href="/process" class="course__category__card_title h4 mb-16">Step-by-Step Process</a>
-              <p class="mb-40">From start to approval, we’ve got you covered!
-                When person clicks on this, he is directed to the process section
-                .</p>
+              <a routerLink="/process" class="course__category__card_title h4 mb-16">Step-by-Step Process</a>
+              <p class="mb-40">From start to approval, we’ve got you covered!</p>
              
             </div>
             <img src="assets/media/courses/categories/c-1.png" alt="" class="image">
@@ -282,7 +270,7 @@
         <div class="col-xl-4 col-md-6 wow fadeInUp" data-wow-delay="300ms">
           <div class="course__category__card_1 mb-24">
             <div class="course__category__card_text">
-              <a href="/blogs" class="course__category__card_title h4 mb-16">Blogs </a>
+              <a routerLink="/blogs" class="course__category__card_title h4 mb-16">Blogs </a>
               <p class="mb-40">Got the passion for studying abroad but confused? We’ve got the guide to your education abroad and funding it!</p>
              
             </div>
@@ -292,7 +280,7 @@
         <div class="col-xl-4 col-md-6 wow fadeInUp" data-wow-delay="450ms">
           <div class="course__category__card_1 mb-24">
             <div class="course__category__card_text">
-              <a href="/faq" class="course__category__card_title h4 mb-16">Frequently Asked Questions</a>
+              <a routerLink="/faq" class="course__category__card_title h4 mb-16">Frequently Asked Questions</a>
               <p class="mb-40">Got loan-related queries? We’ve got the answers!</p>
               
             </div>
@@ -312,7 +300,6 @@
       <div class="heading">
         <h2>Testimonials</h2>
       </div>
-      <a href="courses.html" class="educate-btn d-md-block d-none"><span class="educate-btn__curve"></span>View All</a>
     </div>
   </div>
   <div class="courses-slider marquee">
@@ -324,7 +311,7 @@
         </div>
         <div class="course__card__content">
           <div class="left__block">
-            <h4 class="mb-4p"><a href="course-detail.html">Sayesha Mathur</a></h4>
+            <h4 class="mb-4p">Sayesha Mathur</h4>
             <p class="h6 mb-24">MSc in Data Science, University of London</p>
             <p>"I never imagined studying abroad could be this easy! The UniFund made the loan process so simple and helped me with every step. Thanks to The UniFund, I was able to pursue my dream of studying in the UK without worrying about finances.”</p>
             <div class="author_card" style="margin-top: 15px;">
@@ -346,7 +333,7 @@
         </div>
         <div class="course__card__content">
           <div class="left__block">
-            <h4 class="mb-4p"><a href="course-detail.html">Kanika Mishra</a></h4>
+            <h4 class="mb-4p">Kanika Mishra</h4>
             <p class="h6 mb-24">MBA, University of British Columbia</p>
             <p>"When I decided to study in Canada, I didn’t know where to begin with financing. The UniFund made the whole process seamless. Their team helped me with everything from choosing the right loan options to getting my loan sanctioned in a way I could understand. “</p>
             <div class="author_card" style="margin-top: 15px;">
@@ -366,7 +353,7 @@
         </div>
         <div class="course__card__content">
           <div class="left__block">
-            <h4 class="mb-4p"><a href="course-detail.html">Samar K.</a></h4>
+            <h4 class="mb-4p">Samar K.</h4>
             <p class="h6 mb-24">BBA, University of Singapore</p>
             <p>"Applying for a loan through The UniFund was a smooth experience from start to finish. They helped me choose the right loan package, explained the terms clearly, and made sure I had all the information, I needed to make an informed decision.”</p>
             <div class="author_card" style="margin-top: 15px;">
@@ -386,7 +373,7 @@
         </div>
         <div class="course__card__content">
           <div class="left__block">
-            <h4 class="mb-4p"><a href="course-detail.html">Kanishk Kar</a></h4>
+            <h4 class="mb-4p">Kanishk Kar</h4>
             <p class="h6 mb-24">MA in Fine Arts, University of Edinburgh</p>
             <p>"When I first looked into financing my studies abroad, I wasn’t sure where to turn. That’s when I came across The UniFund. From the very beginning, their team was attentive, friendly, and committed to making sure I understood the loan terms."</p>
             <div class="author_card" style="margin-top: 15px;">
@@ -406,7 +393,7 @@
         </div>
         <div class="course__card__content">
           <div class="left__block">
-            <h4 class="mb-4p"><a href="course-detail.html">Sonika Chawla</a></h4>
+            <h4 class="mb-4p">Sonika Chawla</h4>
             <p class="h6 mb-24">MBA, Stanford University</p>
             <p>"As an international student from India, I wasn’t sure if I could get the funding I needed to study in the US. But The UniFund made it so simple! Their team helped me understand the entire loan process, and worked with me to find the best financial plan for my needs."</p>
             <div class="author_card" style="margin-top: 15px;min-height:50px;">
@@ -452,39 +439,39 @@
             </h4>
             <p class="mb-24">"Don’t let time slip away—apply for your education loan today and secure 
               the funding you need to make your study abroad dreams a reality before the deadlines hit!"</p>
-            <a href="/loan-journey" class="educate-btn"><span class="educate-btn__curve"></span>Apply Now</a>
+            <a routerLink="/loan-journey" class="educate-btn"><span class="educate-btn__curve"></span>Apply Now</a>
           </div>
         </div>
         <div class="col-xl-6 col-lg-7">
           <div class="discount_countdown">
             <div class="dial">
               <ul class="top-remain">
-                <li class=" remain-count">02</li>
-                <li class=" remain-count">01</li>
-                <li class=" remain-count">00</li>
+                <li class="remain-count">{{ dialValue(-3) }}</li>
+                <li class="remain-count">{{ dialValue(-2) }}</li>
+                <li class="remain-count">{{ dialValue(-1) }}</li>
               </ul>
               <ul class="top-coming">
-                <li>02</li>
-                <li>01</li>
-                <li>00</li>
+                <li>{{ dialValue(1) }}</li>
+                <li>{{ dialValue(2) }}</li>
+                <li>{{ dialValue(3) }}</li>
               </ul>
             </div>
             <img src="assets/media/shapes/paint-shape.png" alt="" class="paint_shape">
             <ul class="countdown unstyled">
               <li>
-                <h2>365</h2>
+                <h2>{{ clockValues[0] }}</h2>
                 <h6>Days</h6>
               </li>
               <li>
-                <h2>24</h2>
+                <h2>{{ clockValues[1] }}</h2>
                 <h6>Hrs</h6>
               </li>
               <li>
-                <h2>60</h2>
+                <h2>{{ clockValues[2] }}</h2>
                 <h6>Min</h6>
               </li>
               <li>
-                <h2><span>60</span></h2>
+                <h2><span>{{ clockValues[3] }}</span></h2>
                 <h6>Sec</h6>
               </li>
             </ul>

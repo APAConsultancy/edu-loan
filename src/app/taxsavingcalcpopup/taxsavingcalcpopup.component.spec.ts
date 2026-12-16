@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { TaxsavingcalcpopupComponent } from './taxsavingcalcpopup.component';
 
@@ -8,7 +9,8 @@ describe('TaxsavingcalcpopupComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TaxsavingcalcpopupComponent]
+      imports: [TaxsavingcalcpopupComponent],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 

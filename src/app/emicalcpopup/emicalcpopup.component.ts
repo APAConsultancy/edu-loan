@@ -27,7 +27,7 @@ export class EmicalcpopupComponent implements OnInit{
 
   ngOnInit() {
     this.calculateEMI();
-    if(window !== undefined){
+    if(isPlatformBrowser(this.platformId)){
       window.scrollTo(0, 0); // Ensure the page scrolls to top on load
       }
   }

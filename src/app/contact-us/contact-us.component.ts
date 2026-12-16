@@ -21,7 +21,11 @@ export class ContactUsComponent {
     subject: '',
     message: ''
   };
+isSubmitting = false;
 onSubmit() {
+  if (this.isSubmitting) {
+    return;
+  }
   if (!this.form.firstName || !this.form.lastName || !this.form.mobile || !this.form.subject) {
     alert('All fields are required');
     return;
@@ -39,23 +43,29 @@ onSubmit() {
     Subject: this.form.subject, 
     Message: this.form.message
   };
-  debugger
+  this.isSubmitting = true;
   this.loanJourneyService.sendContactUsEmail(data)
     .subscribe((response) => {
+      this.isSubmitting = false;
       console.log(response);
-      
-      
+      this.clearForm();
+      Swal.fire({
+        title: 'Message Sent!',
+        text: 'Thank you for contacting us. We will get back to you shortly.',
+        icon: 'success',
+        confirmButtonText: 'OK'
+      });
     },
     (error) => { 
+      this.isSubmitting = false;
       console.log(error);
+      Swal.fire({
+        title: 'Message not sent',
+        text: 'Please try again.',
+        icon: 'error',
+        confirmButtonText: 'OK'
+      });
     });
-    this.clearForm();
-    Swal.fire({
-          title: 'Message Sent!',
-          text: 'Thank you for contacting us. We will get back to you shortly.',
-          icon: 'success',
-          confirmButtonText: 'OK'
-        });
 }
 validateEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

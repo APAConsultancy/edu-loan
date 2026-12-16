@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { SessionService } from '../../common/services/session.service';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { TransitionService } from '../../services/transition.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-step6',
   imports: [ReactiveFormsModule, CommonModule, ProgressBarComponent],
@@ -47,24 +48,18 @@ export class Step6Component implements OnInit {
       programName: ['', Validators.required],
       courseDuration: ['', Validators.required]
 });
-this.transitionService.isTransitioning$.subscribe(
+this.transitionService.isTransitioning$.pipe(takeUntilDestroyed()).subscribe(
   (status) => (this.isTransitioning = status)
 ); 
    }
 
   ngOnInit() {
-    if (this.sessionService) {
     const programDetails = this.sessionService.getItem('programDetails');
-    setTimeout(() => {this.programValue = programDetails ? JSON.parse(programDetails) : this.programValue;
-      this.programForm.patchValue({
-        degree: this.programValue.degree? this.programValue?.degree:'',
-        programName: this.programValue.programName?this.programValue?.programName:'',
-        courseDuration: this.programValue.courseDuration?this.programValue?.courseDuration:'',
-      });}, 0);
-    this.selectedDegree = this.programValue.degree ? this.programValue?.degree : '';
-    this.selectedProgramName = this.programValue.programName ? this.programValue?.programName : '';
-    this.selectedDuration = this.programValue.courseDuration ? this.programValue?.courseDuration : '';
-    }
+    this.programValue = programDetails ? JSON.parse(programDetails) : {};
+    this.programForm.patchValue(this.programValue);
+    this.selectedDegree = this.programValue.degree || '';
+    this.selectedProgramName = this.programValue.programName || '';
+    this.selectedDuration = this.programValue.courseDuration || '';
   }
 
 
@@ -85,11 +80,7 @@ this.transitionService.isTransitioning$.subscribe(
   }
 
   nextStep() {
-    this.transitionService.startTransition();
-    setTimeout(() => {
-    this.sessionService.setItem('programDetails', JSON.stringify(this.programForm.value));
-    this.router.navigate(['/step7']);
-    }, 3500);
+    this.onSubmit();
   }
 
   previousStep() {
@@ -97,15 +88,14 @@ this.transitionService.isTransitioning$.subscribe(
   }
 
   onSubmit() {
-    this.transitionService.startTransition();
-    setTimeout(() => {
-    if (this.programForm.valid) {
-      console.log(this.programForm.value);
-      this.sessionService.setItem('programDetails', JSON.stringify(this.programForm.value));
-      this.router.navigate(['/step7']);
-    } else {
-      this.submitted = true;
+    this.submitted = true;
+    if (this.programForm.invalid) {
+      this.programForm.markAllAsTouched();
+      return;
     }
-  }, 3500);
+    this.sessionService.setItem('programDetails', JSON.stringify(this.programForm.value));
+    this.transitionService.startTransition(() => {
+      this.router.navigate(['/step7']);
+    });
   }
 }

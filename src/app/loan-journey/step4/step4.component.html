@@ -1,10 +1,10 @@
 <div *ngIf="isTransitioning" class="transition-screen">
-  <img src="assets\media\backgrounds\transitionimage3.png" alt="Loading..." class="transition-image"/>
+  <img src="assets/media/backgrounds/transitionimage3.png" alt="" class="transition-image"/>
   <p class="transition-text">Boom, we can see your journey coming together</p>
 </div>
-<div class="container main">
+<div class="container main journey-page">
   <app-progress-bar [currentStep]="4"></app-progress-bar>
-    <div class="mt-3 d-flex justify-content-between align-items-center">
+    <div class="mt-3 d-flex justify-content-between align-items-center journey-step-header">
       <!-- <div class="flex-grow-1"> -->
         <div>
         <button class="educate-btn sm d-flex" (click)="previousStep()"><span
@@ -21,12 +21,12 @@
     </div>
 
       <div class="row mt-5">
-        <div class="col-md-4 mb-3" *ngFor="let status of admissionStatuses" (click)="selectStatus(status)">
-          <div class="card h-100" [ngClass]="{'selected-card': selectedAdmissionStatus === status}">
+        <div class="col-md-4 mb-3" *ngFor="let status of admissionStatuses">
+          <button type="button" class="card h-100 w-100" [ngClass]="{'selected-card': selectedAdmissionStatus === status}" [attr.aria-pressed]="selectedAdmissionStatus === status" (click)="selectStatus(status)">
             <div class="card-body d-flex align-items-center">
               <h5 class="card-title mb-0 w-100 text-center">{{status}}</h5>
             </div>
-          </div>
+          </button>
         </div>
       </div>
 </div>

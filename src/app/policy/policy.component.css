@@ -1,0 +1,10 @@
+@media (max-width: 575px) {
+	.page_title_banner .title {
+		max-width: 100%;
+	}
+
+	.page_title_banner h1 {
+		font-size: 34px;
+		overflow-wrap: anywhere;
+	}
+}

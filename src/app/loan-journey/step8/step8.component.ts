@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit , ElementRef, ViewChild} from '@angular/core';
+import { Component, DestroyRef, OnInit , ElementRef, ViewChild} from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SessionService } from '../../common/services/session.service';
 import { LoanJourneyService } from '../loan-journey.service';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
-import { Transition10Service } from '../../services/transition10.service';
+import { TransitionService } from '../../services/transition.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-step8',
   templateUrl: './step8.component.html',
@@ -32,11 +33,14 @@ export class Step8Component implements OnInit {
   selectedGender: string = '';
   selectedCoApplicantMobile: string = '';
   isTransitioning = false;
+  isSubmitting = false;
+  submitError = '';
 
   constructor(private fb: FormBuilder, private router: Router,
     private sessionService: SessionService,
     private loanJourneyService: LoanJourneyService,
-    private transitionService: Transition10Service
+    private transitionService: TransitionService,
+    private destroyRef: DestroyRef
   ) {
     this.contactForm = this.fb.group({
       name: ['', Validators.required],
@@ -50,7 +54,7 @@ export class Step8Component implements OnInit {
       gender: ['', Validators.required],
       coApplicantMobile: ['']
     });
-    this.transitionService.isTransitioning$.subscribe(
+    this.transitionService.isTransitioning$.pipe(takeUntilDestroyed()).subscribe(
       (status) => (this.isTransitioning = status)
     ); 
   }
@@ -97,11 +101,22 @@ export class Step8Component implements OnInit {
       }
       this.contactForm.get('whatsappNumber')?.updateValueAndValidity();
     });
+    if (this.contactForm.get('whatsappCheckbox')?.value) {
+      this.contactForm.get('whatsappNumber')?.setValidators([Validators.required, Validators.pattern(/^\d{10}$/)]);
+      this.contactForm.get('whatsappNumber')?.updateValueAndValidity();
+    }
 
     this.contactForm.get('pinCode')!.valueChanges.subscribe(value => {
       this.pinCodeValue = value;
+      const cityControl = this.contactForm.get('cityName');
+      cityControl?.enable();
+      cityControl?.setValue('');
       if (this.pinCodeValue && this.pinCodeValue.length === 6) {
-        this.loanJourneyService.getCityName(this.pinCodeValue).subscribe((response) => {
+        const requestedPinCode = this.pinCodeValue;
+        this.loanJourneyService.getCityName(requestedPinCode).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((response) => {
+          if (this.contactForm.get('pinCode')?.value !== requestedPinCode) {
+            return;
+          }
           console.log(response);
           this.contactForm.patchValue({
             cityName: response.District // Assuming the response has a property called cityName
@@ -109,6 +124,9 @@ export class Step8Component implements OnInit {
           this.contactForm.get('cityName')?.disable(); // Disable the cityName field
         },
         (error) => { 
+          if (this.contactForm.get('pinCode')?.value !== requestedPinCode) {
+            return;
+          }
           console.log(error);
           this.contactForm.get('cityName')?.enable(); // Enable the cityName field if the API call fails
         });
@@ -122,6 +140,10 @@ export class Step8Component implements OnInit {
   }
 
   onSubmit() {
+    if (this.isSubmitting || this.isTransitioning) {
+      return;
+    }
+    this.submitError = '';
     this.submitted = true;
     if (this.contactForm.invalid) {
       if (this.contactForm.get('email')?.invalid) {
@@ -135,28 +157,25 @@ export class Step8Component implements OnInit {
     
     if (this.contactForm.valid) {
       console.log(this.contactForm.value);
-      this.sessionService.setItem('contactDetails', JSON.stringify(this.contactForm.value));
+      this.sessionService.setItem('contactDetails', JSON.stringify(this.contactForm.getRawValue()));
       this.selectedName = this.contactForm.value.name ? this.contactForm.value?.name : '';
       this.selectedEmail = this.contactForm.value.email ? this.contactForm.value?.email : '';
       this.selectedMobile = this.contactForm.value.mobile ? this.contactForm.value?.mobile : '';
       this.selectedWhatsappCheckbox = this.contactForm.value.whatsappCheckbox ? this.contactForm.value?.whatsappCheckbox : false;
       this.selectedWhatsappNumber = this.contactForm.value.whatsappNumber ? this.contactForm.value?.whatsappNumber : '';
       this.selectedPinCode = this.contactForm.value.pinCode ? this.contactForm.value?.pinCode : '';
-      this.selectedCityName = this.contactForm.value.cityName ? this.contactForm.value?.cityName : '';
+      this.selectedCityName = this.contactForm.get('cityName')?.value || '';
       this.selectedFamilyIncome = this.contactForm.value.familyIncome ? this.contactForm.value?.familyIncome : '';
       this.selectedGender = this.contactForm.value.gender ? this.contactForm.value?.gender : '';
       this.selectedCoApplicantMobile = this.contactForm.value.coApplicantMobile ? this.contactForm.value?.coApplicantMobile : '';
       this.submitCustomerDetails();
-      //this.router.navigate(['/step9']);
-      this.nextStep();
     } else {
       this.submitted = true;
     }
   }
 
   nextStep() {
-    this.transitionService.startTransition();
-    setTimeout(() => {
+    this.transitionService.startTransition(() => {
     this.router.navigate(['/step9']);
   }, 10000);
   }
@@ -173,6 +192,10 @@ export class Step8Component implements OnInit {
     const selectedUniversity = this.sessionService.getItem('selectedUniversity') || '';
     const programDetails = this.sessionService.getItem('programDetails');
     const programValue = programDetails ? JSON.parse(programDetails) : null;
+    if (!questionnaireFormDetails || !programValue) {
+      this.submitError = 'Please complete the previous steps before submitting your application.';
+      return;
+    }
     
     const data= {
       PhoneNumber: this.contactForm.get('mobile')?.value,
@@ -202,11 +225,17 @@ export class Step8Component implements OnInit {
       ApproxFamilyIncome: this.contactForm.get('familyIncome')?.value,
       AppliedOtherBank: questionnaireFormDetails?.appliedOtherBank,
     };
+    this.isSubmitting = true;
     this.loanJourneyService.saveCustomerDetails(data)
+    .pipe(takeUntilDestroyed(this.destroyRef))
     .subscribe((response) => {
+      this.isSubmitting = false;
       console.log(response);
+      this.nextStep();
     },
     (error) => { 
+      this.isSubmitting = false;
+      this.submitError = 'We could not submit your application. Please try again.';
       console.log(error);
     });
   }

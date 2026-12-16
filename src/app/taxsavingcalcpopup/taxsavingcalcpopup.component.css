@@ -103,6 +103,24 @@
     margin-top: 2%;
   }
   @media (max-width: 767px) {
+    .calculator-container {
+      width: calc(100% - 32px);
+      max-width: 100%;
+      flex-direction: column;
+      gap: 20px;
+      padding: 16px;
+    }
+
+    .calculator-input, .calculator-output {
+      width: 100%;
+      min-width: 0;
+      padding: 16px;
+    }
+
+    .slider-header {
+      max-width: 45%;
+    }
+
     .margin-top-10{
       margin-top: 5%;
     }

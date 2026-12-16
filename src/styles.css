@@ -120,7 +120,7 @@ body::-webkit-scrollbar-thumb {
   background: #0aa6d7;
   box-shadow: inset 2px 2px 5px 0 rgba(255, 255, 255, 0.5);
 }
-body .locked {
+body.locked {
   overflow: hidden;
 }
 
@@ -2009,7 +2009,7 @@ input {
   background: transparent !important;
   border: 1px solid #b7bdbb;
   padding: 7px 12px;
-  color: #7a8582;
+  color: #212529;
   border-radius: 5px;
 }
 .form-control.p_lg,
@@ -2022,7 +2022,7 @@ input::placeholder {
 }
 .form-control:focus,
 input:focus {
-  color: #7a8582;
+  color: #212529;
   background: transparent;
   outline: none;
   box-shadow: none;
@@ -6245,38 +6245,206 @@ padding-bottom: 10px; /* Optional: Add some padding for spacing */
 }
 
 .custom-placeholder {
-  color: #b7bdbb !important; /* Change this to your desired color */
   font-family: "Inter", sans-serif !important; /* Change this to your desired font */
   font-size: 17px !important; /* Change this to your desired font size */
+}
+
+select,
+select.form-control {
+  color: #23383d !important;
+  background-color: #fff !important;
+  border: 1px solid #b8d1d8 !important;
+  border-radius: 6px !important;
+  padding: 10px 12px !important;
+  font-family: "Inter", sans-serif;
+  font-size: 16px !important;
+  cursor: pointer;
+}
+
+select:focus-visible {
+  outline: 2px solid #087c9d !important;
+  outline-offset: 2px;
+}
+
+select option {
+  color: #23383d;
+  background: #fff;
+}
+
+select option:checked,
+.form-select option:checked {
+  color: #17333d;
+  background: #e4f6fa;
+}
+
+@supports (appearance: base-select) {
+  select:not([multiple]),
+  .journey-page select.form-control,
+  select:not([multiple])::picker(select) {
+    appearance: base-select !important;
+  }
+
+  select:not([multiple]) {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  select:not([multiple])::picker(select) {
+    background: #fff;
+    border: 1px solid #b8d1d8;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(20, 57, 67, 0.16);
+    padding: 4px;
+    max-height: min(320px, 50vh);
+    overflow-y: auto;
+  }
+
+  select:not([multiple])::picker-icon {
+    color: #087c9d;
+  }
+
+  select:not([multiple]) option {
+    padding: 10px 12px;
+    border-radius: 4px;
+  }
+
+  select:not([multiple]) option:hover,
+  select:not([multiple]) option:focus-visible {
+    background: #e4f6fa;
+  }
+
+  select:not([multiple]) option:focus-visible {
+    outline: 2px solid #087c9d;
+    outline-offset: -2px;
+  }
+}
+
+ng-multiselect-dropdown .multiselect-dropdown .dropdown-btn {
+  border-color: #b8d1d8 !important;
+  border-radius: 6px !important;
+  color: #23383d !important;
+  background: #fff !important;
+}
+
+ng-multiselect-dropdown .dropdown-list {
+  border: 1px solid #b8d1d8 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(20, 57, 67, 0.16) !important;
+}
+
+ng-multiselect-dropdown .dropdown-list li:hover {
+  background: #e4f6fa !important;
+}
+
+ng-multiselect-dropdown .multiselect-dropdown .selected-item {
+  background: #087c9d !important;
+  border-color: #087c9d !important;
 }
 
 a{text-decoration:none !important}
 
 .transition-screen {
-  position: fixed; /* Full-screen overlay */
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent dark background */
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.88);
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-direction: column; /* Stack image and text vertically */
-  z-index: 1000; /* Ensure it appears on top */
+  flex-direction: column;
+  gap: 20px;
+  z-index: 10001;
   color: white;
   text-align: center;
 }
 
 .transition-image {
-  max-width: 200px; /* Adjust size */
+  width: min(200px, 65vw);
+  max-height: 40vh;
   height: auto;
+  object-fit: contain;
 }
 
 .transition-text {
-  font-size: 24px; /* Increase font size */
+  width: min(100%, 620px);
+  font-size: 24px;
+  line-height: 1.4;
   font-weight: bold; /* Make text bold */
-  margin-top: 10px; /* Add spacing between image and text */
+  margin: 0;
   color: #f0eded;
   font-style: italic;
+}
+
+.journey-page .form-control {
+  width: 100% !important;
+}
+
+.journey-page select.form-control {
+  appearance: auto !important;
+}
+
+@supports (appearance: base-select) {
+  .journey-page select.form-control {
+    appearance: base-select !important;
+  }
+}
+
+.journey-page .form-control::placeholder {
+  color: #677775 !important;
+}
+
+.journey-page .form-control:focus-visible,
+.journey-page .card:focus-visible {
+  outline: 2px solid #087c9d !important;
+  outline-offset: 3px;
+}
+
+.journey-mobile-field {
+  width: min(100%, 360px);
+}
+
+.journey-step-header {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.journey-step-header > :nth-child(2) {
+  min-width: 0;
+  text-align: center;
+}
+
+.journey-step-header h4,
+.journey-step-header .headingtext {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.journey-page .text-danger {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 575px) {
+  .journey-page.main {
+    margin-top: 8rem !important;
+    margin-bottom: 3rem !important;
+  }
+  .journey-step-header {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'title title' 'previous next';
+    gap: 14px;
+  }
+  .journey-step-header > :nth-child(1) { grid-area: previous; }
+  .journey-step-header > :nth-child(2) { grid-area: title; }
+  .journey-step-header > :nth-child(3) { grid-area: next; justify-self: end; }
+  .journey-step-header h4,
+  .journey-step-header .headingtext { font-size: 18px; }
+  .transition-text { font-size: 18px; }
 }

@@ -43,6 +43,7 @@
               "src/assets/vendor/jquery/jquery-3.6.3.min.js",
                "src/assets/vendor/jquery-appear/jquery-appear.js",
                "src/assets/vendor/jquery-validator/jquery-validator.js",
+               "src/assets/vendor/odometer/odometer.min.js",
                "src/assets/vendor/countdown/jquery.countdown.min.js",
                "src/assets/vendor/jquery-magnific-popup/jquery.magnific-popup.min.js",
                "src/assets/vendor/slickslider/slick.min.js",

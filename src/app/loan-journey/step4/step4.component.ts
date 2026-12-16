@@ -5,6 +5,7 @@ import { SessionService } from '../../common/services/session.service';
 import { CommonModule } from '@angular/common';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { TransitionService } from '../../services/transition.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-step4',
@@ -29,7 +30,7 @@ export class Step4Component {
       private sessionService: SessionService,
       private transitionService: TransitionService
     ) { 
-      this.transitionService.isTransitioning$.subscribe(
+      this.transitionService.isTransitioning$.pipe(takeUntilDestroyed()).subscribe(
       (status) => (this.isTransitioning = status)
     ); 
   }
@@ -44,10 +45,9 @@ export class Step4Component {
     }
 
     nextStep() {
-      this.transitionService.startTransition();
-    setTimeout(() => {
+      this.transitionService.startTransition(() => {
       this.router.navigate(['/step5']);
-    }, 3500);
+    });
     }
   
     previousStep() {
@@ -55,12 +55,12 @@ export class Step4Component {
     }
 
     selectStatus(status: any) {
-      this.transitionService.startTransition();
-      setTimeout(() => {
+      if (this.isTransitioning) {
+        return;
+      }
       this.selectedAdmissionStatus = status;
       this.sessionService.setItem('selectedAdmissionStatus', this.selectedAdmissionStatus);
-      this.router.navigate(['/step5']);
-    }, 3500);
+      this.nextStep();
     }
   
 }

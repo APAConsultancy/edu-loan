@@ -60,6 +60,33 @@
     max-width: 600px;
   } */
   
+  .program-form {
+    max-width: 500px;
+    margin-inline: auto;
+  }
+
+  .program-form .col-form-label,
+  .program-form .form-group > .col-sm-8 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .program-form .offset-sm-4 {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  @media (min-width: 576px) {
+    .journey-step-header {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+    }
+
+    .journey-step-header > :last-child {
+      justify-self: end;
+    }
+  }
+
   .form-group {
     margin-bottom: 1.5rem;
   }

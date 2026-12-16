@@ -1,3 +1,33 @@
+.course-form {
+    max-width: 500px;
+    margin-inline: auto;
+}
+
+.course-form .col-form-label,
+.course-form .form-group > .col-sm-8 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+}
+
+.course-form .offset-sm-4 {
+    margin-left: 0;
+}
+
+.course-form .form-group:last-child {
+    text-align: center;
+}
+
+@media (min-width: 576px) {
+    .journey-step-header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+    }
+
+    .journey-step-header > :last-child {
+        justify-self: end;
+    }
+}
+
 @media (max-width: 480px) {
     h4, .h4 {
         font-size: 17px;

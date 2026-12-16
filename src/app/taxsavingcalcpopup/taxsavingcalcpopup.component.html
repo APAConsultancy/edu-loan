@@ -50,7 +50,7 @@
     <div class="calculator-output">
       <div class="output-header">
         <h5>Tax Saved</h5>
-        <button class="reset-btn" (click)="resetCalculator()">🔄 RESET</button>
+        <button class="reset-btn" (click)="resetCalculator()"><i class="fa fa-redo" aria-hidden="true"></i> RESET</button>
       </div>
   
       <p>Interest Paid Per Year <span>{{ interestPaid | currency:'INR' }}</span></p>
@@ -60,7 +60,7 @@
       <h5>Here’s what you’ll save</h5>
       <h5>{{ taxSavings | currency:'INR' }} in taxes</h5>
   
-      <a class="educate-btn sm d-flex" href="/loan-journey" style="width: 100%; justify-content: center;"><span class="educate-btn__curve"></span>APPLY FOR LOAN</a>
+      <a class="educate-btn sm d-flex" routerLink="/loan-journey" style="width: 100%; justify-content: center;"><span class="educate-btn__curve"></span>APPLY FOR LOAN</a>
     </div>
   </div>
   <!-- Calculator End --> 

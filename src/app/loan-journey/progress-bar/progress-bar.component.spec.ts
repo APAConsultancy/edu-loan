@@ -20,4 +20,11 @@ describe('ProgressBarComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('reaches completion on the final step', () => {
+    component.currentStep = 2;
+    expect(component.getProgressWidth()).toBe('12.5%');
+    component.currentStep = 9;
+    expect(component.getProgressWidth()).toBe('100%');
+  });
 });

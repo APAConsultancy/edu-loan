@@ -7,6 +7,7 @@ import { NgModule } from '@angular/core';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { LoanJourneyService } from '../loan-journey.service';
 import { TransitionService } from '../../services/transition.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-step2',
   imports: [ReactiveFormsModule, FormsModule, CommonModule, ProgressBarComponent],
@@ -34,7 +35,7 @@ export class Step2Component  implements OnInit {
   Universities: { Id: number; UniversityName: string; }[] =[];
 
   selectedCountry: string = '';
-  universityName: string = ''; 
+  universityName: string = '';
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -45,7 +46,7 @@ export class Step2Component  implements OnInit {
     this.stepOneForm = this.fb.group({
       mobileno: this.fb.control('', Validators.required)
     });
-    this.transitionService.isTransitioning$.subscribe(
+    this.transitionService.isTransitioning$.pipe(takeUntilDestroyed()).subscribe(
       (status) => (this.isTransitioning = status)
     );
   }
@@ -66,6 +67,13 @@ export class Step2Component  implements OnInit {
   }
 
   selectCountry(country: any) {
+    if (this.isTransitioning) {
+      return;
+    }
+    if (this.sessionService.getItem('selectedCountry') !== country.name) {
+      this.sessionService.removeItem('universities');
+      this.sessionService.removeItem('selectedUniversity');
+    }
     this.selectedCountry = country.name;
     this.sessionService.setItem('selectedCountry', this.selectedCountry);
     this.stepOneSubmit();
@@ -80,10 +88,9 @@ export class Step2Component  implements OnInit {
   }
 
   nextStep() {
-    this.transitionService.startTransition();
-    setTimeout(() => {
+    this.transitionService.startTransition(() => {
     this.router.navigate(['/step3']);
-  }, 3500);
+  });
   }
 
   previousStep() {
@@ -91,15 +98,15 @@ export class Step2Component  implements OnInit {
   }
 
   goToStep3(): void {
-    this.transitionService.startTransition();
-    setTimeout(() => {
-    this.router.navigate(['/step3']);
-  }, 3500);
+    this.nextStep();
   }
 
   getUniversityDetails(countryName: string): void {
     this.loanJourneyService.getUniversityDetailsByCountryName(countryName).subscribe(
       (response) => {
+        if (this.sessionService.getItem('selectedCountry') !== countryName) {
+          return;
+        }
         console.log('University details:', response);
         this.Universities = response;
         this.Universities.push({ Id: -1, UniversityName: 'Other' }); // Add default option

@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { SessionService } from '../../common/services/session.service';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { TransitionService } from '../../services/transition.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-step7',
   templateUrl: './step7.component.html',
@@ -37,7 +38,7 @@ export class Step7Component implements OnInit {
       startMonth: ['', Validators.required],
       startYear: ['', Validators.required],
     });
-    this.transitionService.isTransitioning$.subscribe(
+    this.transitionService.isTransitioning$.pipe(takeUntilDestroyed()).subscribe(
       (status) => (this.isTransitioning = status)
     ); 
   }
@@ -47,23 +48,14 @@ export class Step7Component implements OnInit {
     this.generateYears();
     
     const questionnaireDetails = this.sessionService.getItem('questionnaireDetails');
-    this.questionnaireFormDetails = questionnaireDetails ? JSON.parse(questionnaireDetails) : this.questionnaireFormDetails;
-    setTimeout(() => {  
+    this.questionnaireFormDetails = questionnaireDetails ? JSON.parse(questionnaireDetails) : {};
     this.selectedIntake = this.questionnaireFormDetails.intake ? this.questionnaireFormDetails.intake : '';
       this.selectedStartMonth = this.questionnaireFormDetails.startMonth ? this.questionnaireFormDetails?.startMonth : '';
       this.selectedLoanAmount = this.questionnaireFormDetails.loanAmount ? this.questionnaireFormDetails?.loanAmount : '';
       this.selectedLoanType = this.questionnaireFormDetails.loanType ? this.questionnaireFormDetails?.loanType : '';
       this.selectedStartYear = this.questionnaireFormDetails.startYear ? this.questionnaireFormDetails?.startYear : '';
        
-      this.questionnaireForm.patchValue({
-      intake: this.questionnaireFormDetails?.intake,
-      loanAmount: this.questionnaireFormDetails?.loanAmount,
-      loanType: this.questionnaireFormDetails?.loanType,
-      startMonth: this.questionnaireFormDetails?.startMonth,
-      startYear: this.questionnaireFormDetails?.startYear,
-    });
-  }, 0);
-    
+      this.questionnaireForm.patchValue(this.questionnaireFormDetails);
   }
 
   generateMonths() {
@@ -82,6 +74,7 @@ export class Step7Component implements OnInit {
   }
 
   onSubmit() {
+    this.submitted = true;
     if (this.questionnaireForm.valid) {
       console.log(this.questionnaireForm.value);
       this.selectedIntake = this.questionnaireForm.value.intake;
@@ -90,17 +83,16 @@ export class Step7Component implements OnInit {
       this.selectedLoanType = this.questionnaireForm.value.loanType;
       this.selectedStartYear = this.questionnaireForm.value.startYear;
       this.sessionService.setItem('questionnaireDetails', JSON.stringify(this.questionnaireForm.value));
-      this.nextStep();
+      this.transitionService.startTransition(() => {
+        this.router.navigate(['/step8']);
+      });
     } else {
-      this.submitted = true;
+      this.questionnaireForm.markAllAsTouched();
     }
   }
 
   nextStep() {
-    this.transitionService.startTransition();
-    setTimeout(() => {
-    this.router.navigate(['/step8']);
-  }, 3500);
+    this.onSubmit();
   }
 
   previousStep() {

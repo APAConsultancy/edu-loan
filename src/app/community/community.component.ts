@@ -14,6 +14,7 @@ export class CommunityComponent {
   openPopup() {
     this.dialog.open(JoincommunityComponent, {
       width: '400px', // Adjust size
+      maxWidth: 'calc(100vw - 32px)',
       //height: '500px' // Adjust size
     });
   }

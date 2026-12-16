@@ -79,6 +79,24 @@
     margin-top: 2%;
   }
   @media (max-width: 767px) {
+    .loan-calculator-container {
+      width: calc(100% - 32px);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px;
+    }
+
+    .calculator-left, .calculator-right {
+      width: 100%;
+      min-width: 0;
+      padding: 16px;
+    }
+
+    .calculator-right h1 {
+      font-size: 32px;
+      overflow-wrap: anywhere;
+    }
+
     .margin-top-10{
       margin-top: 10%;
     }

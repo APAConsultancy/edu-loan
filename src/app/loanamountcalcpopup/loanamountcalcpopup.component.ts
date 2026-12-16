@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 })
 export class LoanamountcalcpopupComponent {
   ngOnInit() {
-    if(window !== undefined){
+    if(typeof window !== 'undefined'){
     window.scrollTo(0, 0); // Ensure the page scrolls to top on load
     }
   }

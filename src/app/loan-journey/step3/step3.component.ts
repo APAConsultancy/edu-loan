@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { SessionService } from '../../common/services/session.service';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { TransitionService } from '../../services/transition.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-step3',
@@ -28,7 +29,7 @@ export class Step3Component implements OnInit {
     private sessionService: SessionService,
     private transitionService: TransitionService
   ) { 
-    this.transitionService.isTransitioning$.subscribe(
+    this.transitionService.isTransitioning$.pipe(takeUntilDestroyed()).subscribe(
       (status) => (this.isTransitioning = status)
     );
   }
@@ -48,15 +49,14 @@ export class Step3Component implements OnInit {
   }
 
   nextStep() {
-    this.transitionService.startTransition();
-    setTimeout(() => {
-    this.sessionService.setItem('testScores', JSON.stringify(this.testScores));
-    if (this.isFormValid()){
-      this.router.navigate(['/step4']);
-    } else {
+    if (!this.isFormValid()) {
       this.markAllAsTouched();
+      return;
     }
-  }, 3500);
+    this.sessionService.setItem('testScores', JSON.stringify(this.testScores));
+    this.transitionService.startTransition(() => {
+      this.router.navigate(['/step4']);
+    });
   }
 
   isFormValid(): boolean {
@@ -74,20 +74,20 @@ export class Step3Component implements OnInit {
   }
 
   markAllAsTouched() {
-    this.testScores.forEach((test, index) => {
+    this.testScores.forEach(test => {
       if (test.selected === 'Taken' && !this.isValidScore(test.score)) {
         test.touched = true;
-        if (this.scoreInputs) {
-          const scoreInput = this.scoreInputs.toArray()[index];
-          if (scoreInput) {
-            scoreInput.nativeElement.focus();
-            scoreInput.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        }
       } else {
         test.touched = false;
       }
     });
+    const invalidIndex = this.testScores.filter(test => test.selected === 'Taken')
+      .findIndex(test => !this.isValidScore(test.score));
+    const scoreInput = this.scoreInputs?.get(invalidIndex);
+    if (scoreInput) {
+      scoreInput.nativeElement.focus();
+      scoreInput.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   previousStep() {

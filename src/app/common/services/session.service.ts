@@ -1,26 +1,56 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SessionService {
+  private isBrowser: boolean;
 
-  constructor() { }
-
-  setItem(key: string, value: string) {
-    sessionStorage.setItem(key, value);
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { 
+    this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
-  getItem(key: string) {
-    const value = sessionStorage.getItem(key);
-    return value ? value : null;
+  setItem(key: string, value: string): void {
+    if (this.isBrowser && typeof Storage !== 'undefined') {
+      try {
+        sessionStorage.setItem(key, value);
+      } catch (error) {
+        console.error('Error setting session storage item:', error);
+      }
+    }
   }
 
-  removeItem(key: string) {
-    sessionStorage.removeItem(key);
+  getItem(key: string): string | null {
+    if (this.isBrowser && typeof Storage !== 'undefined') {
+      try {
+        const value = sessionStorage.getItem(key);
+        return value ? value : null;
+      } catch (error) {
+        console.error('Error getting session storage item:', error);
+        return null;
+      }
+    }
+    return null;
   }
 
-  removeAll() {
-    sessionStorage.clear();
+  removeItem(key: string): void {
+    if (this.isBrowser && typeof Storage !== 'undefined') {
+      try {
+        sessionStorage.removeItem(key);
+      } catch (error) {
+        console.error('Error removing session storage item:', error);
+      }
+    }
+  }
+
+  removeAll(): void {
+    if (this.isBrowser && typeof Storage !== 'undefined') {
+      try {
+        sessionStorage.clear();
+      } catch (error) {
+        console.error('Error clearing session storage:', error);
+      }
+    }
   }
 }

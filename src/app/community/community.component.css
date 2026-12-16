@@ -1,0 +1,5 @@
+@media (max-width: 575px) {
+	.course__card .right__block .educate-btn {
+		white-space: nowrap;
+	}
+}

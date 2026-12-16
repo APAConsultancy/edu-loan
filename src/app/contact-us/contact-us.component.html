@@ -71,7 +71,7 @@
                                  placeholder="Message"></textarea>
                          </div>
                          <div class="text-end">
-                             <button class="educate-btn" (click)="onSubmit()"><span class="educate-btn__curve"></span>Send
+                             <button class="educate-btn" (click)="onSubmit()" [disabled]="isSubmitting"><span class="educate-btn__curve"></span>Send
                                  Message</button>
                          </div>
                          <!-- Alert Message -->

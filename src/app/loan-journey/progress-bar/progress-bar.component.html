@@ -1,3 +1,3 @@
-<div class="progress-container">
+<div class="progress-container" role="progressbar" aria-label="Loan journey progress" aria-valuemin="0" [attr.aria-valuemax]="totalSteps" [attr.aria-valuenow]="currentStep - 1">
     <div class="progress-bar" [style.width]="getProgressWidth()"></div>
   </div>
