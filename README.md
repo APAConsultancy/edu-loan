@@ -36,6 +36,21 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Deploying to Azure App Service
+
+The GitHub Actions workflow deploys pushes to the `development` branch to a Linux Node.js App Service. Configure these in the client GitHub repository under **Settings > Secrets and variables > Actions**:
+
+- Secret `AZURE_CREDENTIALS`: Azure service principal credentials, in the same JSON format used by the API workflow. The principal must have deployment access to the client App Service.
+- Variable `AZURE_WEBAPP_NAME`: the name of the client App Service, not the API App Service.
+
+Configure the client App Service to use Node.js 22 and set its startup command to:
+
+```bash
+node dist/edu-loan/server/server.mjs
+```
+
+The workflow builds the application and packages its production dependencies, so disable App Service build automation (`SCM_DO_BUILD_DURING_DEPLOYMENT`) for this deployment.
+
 ## Running unit tests
 
 To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
