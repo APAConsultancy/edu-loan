@@ -43,7 +43,7 @@ The GitHub Actions workflow deploys pushes to the `development` branch to a Linu
 - Secret `AZURE_CREDENTIALS`: Azure service principal credentials, in the same JSON format used by the API workflow. The principal must have deployment access to the client App Service.
 - Variable `AZURE_WEBAPP_NAME`: the name of the client App Service, not the API App Service.
 
-Configure the client App Service to use Node.js 22 and set its startup command to:
+Configure the client App Service to use Node.js 22. The deployment package's `npm start` runs the compiled SSR server. Leave the App Service startup command empty, or set it to:
 
 ```bash
 node dist/edu-loan/server/server.mjs
