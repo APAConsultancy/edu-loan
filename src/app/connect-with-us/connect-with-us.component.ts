@@ -1,14 +1,14 @@
 import { Component,ViewChild,ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder,FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import Swal from 'sweetalert2';
+import { LoanJourneyService } from '../loan-journey/loan-journey.service';
 
 
 @Component({
   selector: 'app-connect-with-us',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './connect-with-us.component.html',
   styleUrls: ['./connect-with-us.component.css']
 })
@@ -29,7 +29,10 @@ ngOnInit(): void {
   const nextYear = today.getFullYear() + 1;
   this.maxMonth = `${nextYear}-12`;
 }
-  constructor(private fb: FormBuilder, private http: HttpClient) {
+  constructor(
+    private fb: FormBuilder,
+    private loanJourneyService: LoanJourneyService
+  ) {
     this.contactForm = this.fb.group({
       fullName: ['', Validators.required],
       phoneNo: ['', [Validators.required, Validators.pattern(/^[0-9]*$/)]],
@@ -79,15 +82,12 @@ updateMonthDisplay(event: any) {
   this.displayMonth = date.toLocaleString('en-US', { month: 'short', year: 'numeric' });
 }
   onSubmit(): void {
-    console.log('submit hits');
-    debugger
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       return;
     }
 
-    //this.http.post('https://theunifund.com/unifundapi/api/connect/submit', this.contactForm.value)
-    this.http.post('https://theunifund-api-v2-b7bydfhtfrgzbpbx.centralindia-01.azurewebsites.net/api/connect/submit', this.contactForm.value)
+    this.loanJourneyService.submitConnectEnquiry(this.contactForm.value)
       .subscribe({
         next: (res: any) => {
           Swal.fire({

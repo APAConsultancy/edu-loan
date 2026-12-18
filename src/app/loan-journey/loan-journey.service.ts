@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpService } from '../http.service';
+import { API_ENDPOINTS } from '../api.config';
 
 @Injectable({
   providedIn: 'root'
@@ -20,47 +21,44 @@ export class LoanJourneyService {
       return this.httpService.getOTP<any>(url);
     }
 
-      // Method to phone Number
-    savePreDetails(phoneNumber: string, status: string, hearAboutUs: string): Observable<any> {
-    const endpoint = `PreCustomerDetails/AddPreDetails?phoneNumber=${phoneNumber}&status=${status}&hearAboutUs=${hearAboutUs}`;
+  savePreDetails(phoneNumber: string, status: string, hearAboutUs: string): Observable<any> {
+    const endpoint = `${API_ENDPOINTS.addPreDetails}?phoneNumber=${encodeURIComponent(phoneNumber)}&status=${encodeURIComponent(status)}&hearAboutUs=${encodeURIComponent(hearAboutUs)}`;
     return this.httpService.get<any>(endpoint);
-    }
+  }
 
-    // Method to phone Number
-    saveCustomerDetails(data: any): Observable<any> {
-      const endpoint = `CustomerDetails/AddCustomerDetails`;
-      return this.httpService.post<any>(endpoint, data);
-    }
-    sendContactUsEmail(data: any): Observable<any> {
-      //const endpoint = `CustomerDetails/SendContactUsEmail`;
-     const endpoint = `api/connect/SendContactUsEmail`;
-      return this.httpService.post<any>(endpoint, data);
-    }
-    sendContactUsEmailNew(data: any): Observable<any> {
-      const endpoint = `api/email`;
-      return this.httpService.postwitheduloanApi<any>(endpoint, data);
-    }
-    // Method to add already applied details with dynamic parameters
+  saveCustomerDetails(data: any): Observable<any> {
+    return this.httpService.post<any>(API_ENDPOINTS.addCustomerDetails, data);
+  }
+
+  sendContactUsEmail(data: any): Observable<any> {
+    return this.httpService.post<any>(API_ENDPOINTS.sendContactUsEmail, data);
+  }
+
+  submitConnectEnquiry(data: any): Observable<any> {
+    return this.httpService.post<any>(API_ENDPOINTS.submitConnectEnquiry, data);
+  }
+
+  sendContactUsEmailNew(data: any): Observable<any> {
+    const endpoint = `api/email`;
+    return this.httpService.postwitheduloanApi<any>(endpoint, data);
+  }
+
   addAlreadyAppliedDetails(phoneNumber: string, bankName: string[]): Observable<any> {
-    const url = `CustomerDetails/AddAlreadyAppliedDetails?phoneNumber=${phoneNumber}&bankName=${bankName.join(',')}`;
-    return this.httpService.get<any>(url);
+    const url = `${API_ENDPOINTS.addAlreadyAppliedDetails}?phoneNumber=${encodeURIComponent(phoneNumber)}&bankName=${encodeURIComponent(bankName.join(','))}`;
+    return this.httpService.post<any>(url, null);
   }
 
-  // Method to get university details by country name
   getUniversityDetailsByCountryName(countryName: string): Observable<any> {
-    const url = `Universities/DetailsByCountryName?countryName=${countryName}`;
+    const url = `${API_ENDPOINTS.universityDetails}?countryName=${encodeURIComponent(countryName)}`;
     return this.httpService.get<any>(url);
   }
 
-    // Method to get bank names
-    getBankNames(): Observable<any> {
-      const url = `BankNames/GetBankNames`;
-      return this.httpService.get<any>(url);
-    }
-  
-  
-    getCityName(pinCode: string): Observable<any> {
-      const endpoint = `BankNames/GetCityByPinCcode?pincode=${pinCode}`;
-      return this.httpService.get<any>(endpoint); 
-    }
+  getBankNames(): Observable<any> {
+    return this.httpService.get<any>(API_ENDPOINTS.bankNames);
+  }
+
+  getCityName(pinCode: string): Observable<any> {
+    const endpoint = `${API_ENDPOINTS.cityByPinCode}?pincode=${encodeURIComponent(pinCode)}`;
+    return this.httpService.get<any>(endpoint);
+  }
 }
