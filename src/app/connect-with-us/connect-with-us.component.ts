@@ -86,7 +86,8 @@ updateMonthDisplay(event: any) {
       return;
     }
 
-    this.http.post('https://theunifund.com/unifundapi/api/connect/submit', this.contactForm.value)
+    //this.http.post('https://theunifund.com/unifundapi/api/connect/submit', this.contactForm.value)
+    this.http.post('https://theunifund-api-v2-b7bydfhtfrgzbpbx.centralindia-01.azurewebsites.net/api/connect/submit', this.contactForm.value)
       .subscribe({
         next: (res: any) => {
           Swal.fire({
