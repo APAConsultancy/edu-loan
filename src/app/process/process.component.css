@@ -1,277 +1,64 @@
- /* Background Section: Full Page Image */
- .background-section {
-    position: relative;
-    width: 100%;
-    height: auto !important;
-    min-height: unset !important;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    overflow: hidden;
-    padding: 20px;
-  }
-  body, html {
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-}
-
-
-    /* Background Image */
-  .image-container {
-    position: absolute;
-    margin-left: 34%;
-    
-    width: 30%;
-    height: 100%;
-    background: url('../../assets/media/backgrounds/girl.png') no-repeat center center/cover;
-  }
-  /* Text Container - Positioned to the Left */
-  .text-container {
-    position: relative;
-    z-index: 10; /* Ensure text is on top */
-    width: 40%; /* Adjust width for text block */
-    /* padding-left: 50px; /* Move text away from edge */
-    /*color: rgb(107, 101, 101); */
-    display: flex;
-    flex-direction: column;
-    gap: 15px; /* Space between text blocks */
-    margin-top: 12%;
-  }
-
-  .text-container.left {
-    align-items: flex-start; /* Align left */
-    transform: translateY(-100px);
-    padding-left: 10%;
-  }
-  
-  .text-container.right {
-    align-items: flex-end; /* Align right */
-    transform: translateY(-100px); /* Moves up */
-    padding-right: 10%;
-  }
-  /* Individual Text Box - Default State */
-  .text-box {
-    padding: 15px;
-    background: rgb(255, 250, 250); /* Light transparent background */
-    border-left: 5px solid rgba(255, 255, 255, 0.3); /* Light border */
-    border: 1px solid #747373; /* Highlight border */
-    border-radius: 10px;
-    font-size: 18px;
-    font-weight: bold;
-    /* text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7); */
-    opacity: 0.5; /* Make all text visible but faded */
-    transition: all 0.5s ease-in-out;
-    width: 75%;
-  }
-    
-  
-  
-  /* Active Text Block - Fade in */
-  .text-box.active {
-    background: rgba(255, 251, 251, 0.6); /* Dark background for active text */
-    border: 1px solid #0e0e0e; /* Highlight border */
-    color: rgb(0, 0, 0);
-    opacity: 1; /* Fully visible */
-    transform: scale(1.05); /* Slight zoom effect */
-  }
-    
-  /* Heading Style */
-  .text-box h3 {
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 5px;
-  }
-  
-  /* Normal Text Style */
-  .text-box p {
-    font-size: 10px;
-    font-weight: normal;
-    margin: 0;
-  }
-
- /* ================== ✅ RESPONSIVE FIXES ✅ ================== */
-
-@media (max-width: 1024px) {
-    .background-section {
-      flex-direction: column;
-      height: auto;
-      padding: 10px;
-    }
-  
-    /* Move image further down */
-    .image-container {
-      height: 100%;
-      top: 60px; /* Push image further down */
-      margin-left: 0%;
-    }
-  
-    /* Reduce space between text blocks */
-    .text-container {
-      width: 90%;
-      align-items: center;
-      margin-top: 50px;
-      gap: 5px; /* Minimized gap */
-    }
-  
-    .text-container.left, 
-    .text-container.right {
-      align-items: center;
-    }
-  
-    .text-box {
-      width: 85%; /* Reduce width to remove left-right gaps */
-      font-size: 14px;
-      padding: 10px;
-    }
-    .text-container.left {
-      align-items: center; /* Align left */
-      /* transform: translateY(30px); */
-      padding-left: 10%;
-      margin-top: 25%;
-    }
-    
-    .text-container.right {
-      align-items: flex-end; /* Align right */
-      transform: translateY(10px); /* Moves up */
-      padding-right: 10%;
-      margin-left: 12%;
-        margin-top: -17%;
-    }
-  }
-  @media only screen and (min-width: 1400px) and (max-width: 2399px) {
-    /* Background Image */
-    .image-container {
-      position: absolute;
-      margin-left: 34%;
-      width: 30%;
-      height: 104%;
-      margin-top:10%;
-      background: url('../../assets/media/backgrounds/girl.png') no-repeat center center/cover;
-    }
-  }
-  @media (max-width: 768px) {
-    .background-section {
-      height: auto;
-      padding: 10px;
-    }
-  
-    /* Move text further down */
-    .text-container {
-      
-      gap: 5px;
-      margin-left: 0%;
-    }
-  
-    /* Reduce width for better fit */
-    .text-box {
-      width: 90%;
-      font-size: 14px;
-      padding: 8px;
-    }
-    .text-box.active {
-      background: white !important; /* Dark background for active text */
-      border: 1px solid #0e0e0e; /* Highlight border */
-      color: rgb(0, 0, 0);
-      opacity: 1; /* Fully visible */
-      transform: scale(1.05); /* Slight zoom effect */
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .background-section {
-      padding: 5px;
-    }
-  
-    /* Adjust image */
-    .image-container {
-      height: 250px;
-      top: 250px; /* Moves image further down */
-      margin-left: 0%;
-    }
-  
-    /* Reduce spacing and adjust width */
-    .text-container {
-      margin-top: 160px;
-      gap: 3px;
-    }
-    .text-container.left {
-      align-items: center; /* Align left */
-      /* transform: translateY(30px); */
-      padding-left: 10%;
-      margin-top: 40%;
-    }
-  .text-container.right{
-    margin-top: -103px;
-    padding-right: 0%;
-    padding-left: 10%;
-    /* transform: translateY(35px);  */
-    margin-left: 0%;
-    margin-bottom: 2%;
-  }
-  
-    .text-box {
-      width: 95%;
-      padding: 6px;
-      font-size: 12px;
-    }
-  }
-
 .background-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(180px, 280px) minmax(0, 1fr);
-  gap: 24px;
+  gap: 14px 24px;
+  align-items: stretch;
   width: min(100% - 48px, 1200px);
   margin: 0 auto;
-  padding: 0;
-  overflow: visible;
 }
+
 .image-container {
-  position: relative;
   grid-column: 2;
-  grid-row: 1;
-  width: 100%;
-  height: 100%;
+  grid-row: 1 / span 4;
   min-height: 380px;
-  margin: 0;
-  top: auto;
-  background-size: contain;
+  background: url('../../assets/media/backgrounds/girl.png') no-repeat center / contain;
 }
-.text-container, .text-container.left, .text-container.right {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  gap: 14px;
-  align-items: stretch;
-  transform: none;
+
+.text-container {
+  display: contents;
 }
-.text-container.left { grid-column: 1; grid-row: 1; }
-.text-container.right { grid-column: 3; grid-row: 1; }
-.text-box, .text-box.active {
-  width: 100%;
+
+.text-container.left .text-box { grid-column: 1; }
+.text-container.right .text-box { grid-column: 3; }
+.text-box:nth-child(1) { grid-row: 1; }
+.text-box:nth-child(2) { grid-row: 2; }
+.text-box:nth-child(3) { grid-row: 3; }
+.text-box:nth-child(4) { grid-row: 4; }
+
+.text-box {
   padding: 16px 18px;
   background: #fff;
   border: 1px solid #d5e0e3;
   border-radius: 6px;
-  opacity: 1;
-  transform: none;
   transition: border-color .35s ease, box-shadow .35s ease, background-color .35s ease;
 }
-.text-box.active { border-color: #0aa6d7; background: #f2fbfd; box-shadow: 0 8px 24px rgba(14, 89, 107, .1); }
-.text-box h3 { font-size: 16px; line-height: 1.35; color: #17333d; }
-.text-box p { font-size: 14px; line-height: 1.5; color: #40545a; }
+
+.text-box.active {
+  border-color: #0aa6d7;
+  background: #f2fbfd;
+  box-shadow: 0 8px 24px rgba(14, 89, 107, .1);
+}
+
+.text-box h3 { font-size: 16px; line-height: 1.35; color: #17333d; margin-bottom: 5px; }
+.text-box p { font-size: 14px; line-height: 1.5; color: #40545a; margin: 0; }
 
 @media (max-width: 991px) {
-  .background-section { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .background-section { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
   .image-container { grid-column: 1 / -1; grid-row: 1; height: 230px; min-height: 0; }
-  .text-container.left { grid-column: 1; grid-row: 2; }
-  .text-container.right { grid-column: 2; grid-row: 2; }
+  .text-container.left .text-box { grid-column: 1; }
+  .text-container.right .text-box { grid-column: 2; }
+  .text-box:nth-child(1) { grid-row: 2; }
+  .text-box:nth-child(2) { grid-row: 3; }
+  .text-box:nth-child(3) { grid-row: 4; }
+  .text-box:nth-child(4) { grid-row: 5; }
 }
+
 @media (max-width: 575px) {
-  .background-section { grid-template-columns: minmax(0, 1fr); }
-  .image-container { grid-column: 1; height: 190px; }
-  .text-container.left, .text-container.right { grid-column: 1; grid-row: auto; }
+  .background-section { display: flex; flex-direction: column; }
+  .image-container { height: 190px; }
+  .text-container { display: flex; flex-direction: column; gap: 14px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .text-box { transition: none; }
 }

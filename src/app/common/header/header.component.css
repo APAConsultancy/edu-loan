@@ -34,6 +34,10 @@
   transform: scaleY(1) translateZ(0);
 }
 
+.stricky-header:not(.stricky-fixed) {
+  display: none;
+}
+
 .mobile-nav__wrapper {
   z-index: 10000;
 }

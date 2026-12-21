@@ -8,6 +8,7 @@ import { LoanJourneyService } from '../loan-journey.service';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { TransitionService } from '../../services/transition.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-step5',
@@ -23,6 +24,8 @@ export class Step5Component implements OnInit {
   selectedUniversity: any = '';
   confirmedUniversity = '';
   universityError = false;
+  universitiesLoadError = false;
+  loadingUniversities = false;
 
   constructor(private router: Router,
     private sessionService: SessionService,
@@ -107,15 +110,19 @@ export class Step5Component implements OnInit {
     } else {
       // Fetch universities data if not available in session
       if (this.country) {
+        this.loadingUniversities = true;
+        this.universitiesLoadError = false;
         this.loanJourneyService.getUniversityDetailsByCountryName(this.country).subscribe(
         (response) => {
-          this.Universities = response;
-          this.Universities.push({ Id: -1, UniversityName: 'Other' });
+          this.loadingUniversities = false;
+          this.Universities = [...response, { Id: -1, UniversityName: 'Other' }];
           this.sessionService.setItem('universities', JSON.stringify(this.Universities));
         },
-        (error) => {
+        (error: HttpErrorResponse) => {
+          this.loadingUniversities = false;
           console.error('Error fetching universities', error);
           this.Universities = [{ Id: -1, UniversityName: 'Other' }];
+          this.universitiesLoadError = error.status !== 404;
         });
       }
     }

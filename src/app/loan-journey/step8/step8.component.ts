@@ -7,6 +7,7 @@ import { LoanJourneyService } from '../loan-journey.service';
 import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { TransitionService } from '../../services/transition.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, of, switchMap } from 'rxjs';
 @Component({
   selector: 'app-step8',
   templateUrl: './step8.component.html',
@@ -21,7 +22,6 @@ export class Step8Component implements OnInit {
   submitted = false;
   showWhatsappNumber = false;
   contactFormDetail: any;
-  pinCodeValue: string = '';
   selectedName: string = '';
   selectedEmail: string = '';
   selectedMobile:   string = '';
@@ -35,6 +35,7 @@ export class Step8Component implements OnInit {
   isTransitioning = false;
   isSubmitting = false;
   submitError = '';
+  cityLookupMessage = '';
 
   constructor(private fb: FormBuilder, private router: Router,
     private sessionService: SessionService,
@@ -48,7 +49,7 @@ export class Step8Component implements OnInit {
       mobile: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
       whatsappCheckbox: [false],
       whatsappNumber: [''],
-      pinCode: ['', Validators.required],
+      pinCode: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
       cityName: ['', Validators.required],
       familyIncome: ['', Validators.required],
       gender: ['', Validators.required],
@@ -106,37 +107,38 @@ export class Step8Component implements OnInit {
       this.contactForm.get('whatsappNumber')?.updateValueAndValidity();
     }
 
-    this.contactForm.get('pinCode')!.valueChanges.subscribe(value => {
-      this.pinCodeValue = value;
+    this.contactForm.get('pinCode')!.valueChanges.pipe(
+      switchMap((value: string) => {
+        const cityControl = this.contactForm.get('cityName');
+        cityControl?.enable();
+        cityControl?.setValue('');
+        this.cityLookupMessage = '';
+        if (!/^\d{6}$/.test(value || '')) {
+          return of(null);
+        }
+        return this.loanJourneyService.getCityName(value).pipe(
+          catchError(error => {
+            console.error('Error fetching city by PIN code', error);
+            this.cityLookupMessage = 'City lookup failed. Please enter your city manually.';
+            return of(null);
+          })
+        );
+      }),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(response => {
+      if (!/^\d{6}$/.test(this.contactForm.get('pinCode')?.value || '')) {
+        return;
+      }
       const cityControl = this.contactForm.get('cityName');
-      cityControl?.enable();
-      cityControl?.setValue('');
-      if (this.pinCodeValue && this.pinCodeValue.length === 6) {
-        const requestedPinCode = this.pinCodeValue;
-        this.loanJourneyService.getCityName(requestedPinCode).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((response) => {
-          if (this.contactForm.get('pinCode')?.value !== requestedPinCode) {
-            return;
-          }
-          console.log(response);
-          this.contactForm.patchValue({
-            cityName: response.District // Assuming the response has a property called cityName
-          });
-          this.contactForm.get('cityName')?.disable(); // Disable the cityName field
-        },
-        (error) => { 
-          if (this.contactForm.get('pinCode')?.value !== requestedPinCode) {
-            return;
-          }
-          console.log(error);
-          this.contactForm.get('cityName')?.enable(); // Enable the cityName field if the API call fails
-        });
-      } else {
-        this.contactForm.get('cityName')?.enable(); // Enable the cityName field if the pin code is cleared
+      if (response?.District?.trim()) {
+        if (!cityControl?.value) {
+          cityControl?.setValue(response.District.trim());
+          cityControl?.disable();
+        }
+      } else if (!this.cityLookupMessage) {
+        this.cityLookupMessage = 'No city found for this PIN code. Please enter your city manually.';
       }
     });
-
-
-    
   }
 
   onSubmit() {

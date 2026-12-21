@@ -89,9 +89,9 @@
         <div class="form-group row align-items-center ">
           <label class="col-sm-4 col-form-label">Pin Code <span class="text-danger">*</span></label>
           <div class="col-sm-8">
-            <input type="text" class="form-control" formControlName="pinCode">
+            <input type="text" class="form-control" formControlName="pinCode" inputmode="numeric" maxlength="6" autocomplete="postal-code">
             <div *ngIf="submitted && contactForm?.get('pinCode')?.invalid" class="text-danger">
-              Please enter your pin code.
+              Please enter a valid 6-digit PIN code.
             </div>
           </div>
         </div>
@@ -101,6 +101,7 @@
           <label class="col-sm-4 col-form-label">City Name <span class="text-danger">*</span></label>
           <div class="col-sm-8">
             <input type="text" class="form-control" formControlName="cityName">
+            <small *ngIf="cityLookupMessage" class="text-danger" role="status">{{ cityLookupMessage }}</small>
             <div *ngIf="submitted && contactForm?.get('cityName')?.invalid" class="text-danger">
               Please enter your city name.
             </div>

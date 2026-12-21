@@ -3,6 +3,8 @@ import { of } from 'rxjs';
 
 import { LoanJourneyService } from './loan-journey.service';
 import { HttpService } from '../http.service';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('LoanJourneyService', () => {
   let service: LoanJourneyService;
@@ -19,13 +21,26 @@ describe('LoanJourneyService', () => {
     httpService.post.and.returnValue(of({}));
 
     TestBed.configureTestingModule({
-      providers: [{ provide: HttpService, useValue: httpService }]
+      providers: [
+        { provide: HttpService, useValue: httpService },
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
     });
     service = TestBed.inject(LoanJourneyService);
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  it('loads universities through the same-origin endpoint', () => {
+    service.getUniversityDetailsByCountryName('Others').subscribe();
+    const http = TestBed.inject(HttpTestingController);
+    const request = http.expectOne('/api/universities?countryName=Others');
+    expect(request.request.method).toBe('GET');
+    request.flush([]);
+    http.verify();
   });
 
   it('should post contact email to the Swagger connect endpoint', () => {
