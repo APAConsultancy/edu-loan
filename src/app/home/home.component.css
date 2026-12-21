@@ -282,6 +282,14 @@
   line-height: 1.45;
 }
 
+@media (min-width: 1200px) {
+  .hero-banner-1 { height: auto; }
+  .hero-banner-1 .content .text_block { padding-bottom: 40px; }
+  .hero-banner-1 .main-img { bottom: 24px; }
+  .home-features { padding-top: 40px; }
+  .home-features .section-title { margin-bottom: 32px; }
+}
+
 .home-features p,
 .course__category__card_text p,
 .course__card__content p {
