@@ -21,7 +21,7 @@ describe('Step8Component', () => {
     saveCustomerDetails = jasmine.createSpy('saveCustomerDetails').and.returnValue(saveResult);
     setItem = jasmine.createSpy('setItem');
     startTransition = jasmine.createSpy('startTransition');
-    getCityName = jasmine.createSpy('getCityName');
+    getCityName = jasmine.createSpy('getCityName').and.returnValue(of(null));
     await TestBed.configureTestingModule({
       imports: [Step8Component],
       providers: [
@@ -48,7 +48,7 @@ describe('Step8Component', () => {
   it('saves disabled city values and waits for success before navigating', () => {
     component.contactForm.patchValue({
       name: 'Student', email: 'student@example.com', mobile: '1234567890',
-      pinCode: '12345', cityName: 'Delhi', familyIncome: '10', gender: 'Female'
+      pinCode: '123456', cityName: 'Delhi', familyIncome: '10', gender: 'Female'
     });
     component.contactForm.get('cityName')?.disable();
     component.onSubmit();
@@ -64,7 +64,7 @@ describe('Step8Component', () => {
   it('keeps the form available when submission fails', () => {
     component.contactForm.patchValue({
       name: 'Student', email: 'student@example.com', mobile: '1234567890',
-      pinCode: '12345', cityName: 'Delhi', familyIncome: '10', gender: 'Female'
+      pinCode: '123456', cityName: 'Delhi', familyIncome: '10', gender: 'Female'
     });
     component.onSubmit();
     saveResult.error(new Error('unavailable'));
@@ -90,5 +90,33 @@ describe('Step8Component', () => {
     expect(component.contactForm.get('cityName')?.value).toBe('');
     secondLookup.next({ District: 'Mumbai' });
     expect(component.contactForm.get('cityName')?.value).toBe('Mumbai');
+  });
+
+  it('allows manual city entry when no PIN code match is found', () => {
+    component.contactForm.get('pinCode')?.setValue('123456');
+    expect(component.contactForm.get('cityName')?.enabled).toBeTrue();
+    expect(component.cityLookupMessage).toContain('No city found');
+  });
+
+  it('does not overwrite a manually entered city when the lookup finishes', () => {
+    const lookup = new Subject<any>();
+    getCityName.and.returnValue(lookup);
+    component.contactForm.get('pinCode')?.setValue('110001');
+    component.contactForm.get('cityName')?.setValue('New Delhi');
+    lookup.next({ District: 'Delhi' });
+    expect(component.contactForm.get('cityName')?.value).toBe('New Delhi');
+    expect(component.contactForm.get('cityName')?.enabled).toBeTrue();
+  });
+
+  it('reports lookup errors and rejects invalid PIN codes', () => {
+    const lookup = new Subject<any>();
+    getCityName.and.returnValue(lookup);
+    component.contactForm.get('pinCode')?.setValue('110001');
+    lookup.error(new Error('unavailable'));
+    expect(component.cityLookupMessage).toContain('failed');
+    expect(component.contactForm.get('cityName')?.enabled).toBeTrue();
+    component.contactForm.get('pinCode')?.setValue('12ab56');
+    expect(component.contactForm.get('pinCode')?.invalid).toBeTrue();
+    expect(getCityName).toHaveBeenCalledTimes(1);
   });
 });

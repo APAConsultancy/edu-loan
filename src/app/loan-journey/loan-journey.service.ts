@@ -2,6 +2,16 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpService } from '../http.service';
 import { API_ENDPOINTS } from '../api.config';
+import { HttpClient } from '@angular/common/http';
+
+export interface University {
+  Id: number;
+  UniversityName: string;
+}
+
+export interface PinCodeLocation {
+  District: string | null;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -10,6 +20,7 @@ export class LoanJourneyService {
 
   constructor(
     private httpService: HttpService,
+    private http: HttpClient,
   ) { }
 
 
@@ -48,17 +59,16 @@ export class LoanJourneyService {
     return this.httpService.post<any>(url, null);
   }
 
-  getUniversityDetailsByCountryName(countryName: string): Observable<any> {
-    const url = `${API_ENDPOINTS.universityDetails}?countryName=${encodeURIComponent(countryName)}`;
-    return this.httpService.get<any>(url);
+  getUniversityDetailsByCountryName(countryName: string): Observable<University[]> {
+    return this.http.get<University[]>('/api/universities', { params: { countryName } });
   }
 
   getBankNames(): Observable<any> {
     return this.httpService.get<any>(API_ENDPOINTS.bankNames);
   }
 
-  getCityName(pinCode: string): Observable<any> {
+  getCityName(pinCode: string): Observable<PinCodeLocation | null> {
     const endpoint = `${API_ENDPOINTS.cityByPinCode}?pincode=${encodeURIComponent(pinCode)}`;
-    return this.httpService.get<any>(endpoint);
+    return this.httpService.get<PinCodeLocation | null>(endpoint);
   }
 }

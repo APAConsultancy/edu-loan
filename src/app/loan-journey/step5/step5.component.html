@@ -33,6 +33,7 @@
             <ng-autocomplete
               [data]="Universities"
               [searchKeyword]="UniversityName"
+              [isLoading]="loadingUniversities"
               [(ngModel)]="selectedUniversity"
               placeholder="Select a University"
               (selected)='selectEvent($event)'
@@ -44,6 +45,10 @@
               >                                 
             </ng-autocomplete>
             <p *ngIf="universityError" class="text-danger mt-2" role="alert">Please select a university from the list.</p>
+            <p *ngIf="universitiesLoadError" class="text-danger mt-2" role="alert">
+              Universities could not be loaded.
+              <button type="button" (click)="getUniversities()">Try again</button>
+            </p>
             
             <ng-template #itemTemplate let-item>
             <a [innerHTML]="item.UniversityName"></a>

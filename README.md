@@ -12,6 +12,10 @@ npm run start:dev
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+University searches use the application's server-side `/api/universities` endpoint,
+which retrieves the configured university API. Run the Angular SSR server when
+hosting the application; serving only static browser files will not support this endpoint.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
