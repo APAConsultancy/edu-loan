@@ -133,7 +133,6 @@ export class Step8Component implements OnInit {
       if (response?.District?.trim()) {
         if (!cityControl?.value) {
           cityControl?.setValue(response.District.trim());
-          cityControl?.disable();
         }
       } else if (!this.cityLookupMessage) {
         this.cityLookupMessage = 'No city found for this PIN code. Please enter your city manually.';
@@ -158,7 +157,6 @@ export class Step8Component implements OnInit {
     }
     
     if (this.contactForm.valid) {
-      console.log(this.contactForm.value);
       this.sessionService.setItem('contactDetails', JSON.stringify(this.contactForm.getRawValue()));
       this.selectedName = this.contactForm.value.name ? this.contactForm.value?.name : '';
       this.selectedEmail = this.contactForm.value.email ? this.contactForm.value?.email : '';
@@ -227,18 +225,24 @@ export class Step8Component implements OnInit {
       ApproxFamilyIncome: this.contactForm.get('familyIncome')?.value,
       AppliedOtherBank: questionnaireFormDetails?.appliedOtherBank,
     };
+    this.sessionService.removeItem('applicationSubmitted');
     this.isSubmitting = true;
     this.loanJourneyService.saveCustomerDetails(data)
     .pipe(takeUntilDestroyed(this.destroyRef))
     .subscribe((response) => {
       this.isSubmitting = false;
-      console.log(response);
+      if (response?.success !== true) {
+        console.error('Application submission did not return a success response');
+        this.submitError = 'We could not confirm your application was submitted. Please try again.';
+        return;
+      }
+      this.sessionService.setItem('applicationSubmitted', 'true');
       this.nextStep();
     },
     (error) => { 
       this.isSubmitting = false;
       this.submitError = 'We could not submit your application. Please try again.';
-      console.log(error);
+      console.error('Error submitting application', error);
     });
   }
 }
