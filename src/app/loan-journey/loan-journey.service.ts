@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable, timeout } from 'rxjs';
 import { HttpService } from '../http.service';
 import { API_ENDPOINTS } from '../api.config';
 import { HttpClient } from '@angular/common/http';
@@ -37,8 +37,8 @@ export class LoanJourneyService {
     return this.httpService.get<any>(endpoint);
   }
 
-  saveCustomerDetails(data: any): Observable<any> {
-    return this.httpService.post<any>(API_ENDPOINTS.addCustomerDetails, data);
+  saveCustomerDetails(data: any): Observable<{ success: boolean }> {
+    return this.httpService.post<{ success: boolean }>(API_ENDPOINTS.addCustomerDetails, data);
   }
 
   sendContactUsEmail(data: any): Observable<any> {
@@ -68,7 +68,29 @@ export class LoanJourneyService {
   }
 
   getCityName(pinCode: string): Observable<PinCodeLocation | null> {
-    const endpoint = `${API_ENDPOINTS.cityByPinCode}?pincode=${encodeURIComponent(pinCode)}`;
-    return this.httpService.get<PinCodeLocation | null>(endpoint);
+    return this.http.get<unknown>(`https://api.postalpincode.in/pincode/${encodeURIComponent(pinCode)}`).pipe(
+      timeout(10000),
+      map(result => {
+        if (!Array.isArray(result)) {
+          throw new Error('Invalid postal lookup response');
+        }
+        const response: unknown = result[0];
+        if (!response || typeof response !== 'object' || !('Status' in response)) {
+          throw new Error('Invalid postal lookup response');
+        }
+        if (response.Status === 'Error' && 'Message' in response && response.Message === 'No records found') {
+          return null;
+        }
+        if (response.Status !== 'Success' || !('PostOffice' in response) || !Array.isArray(response.PostOffice)) {
+          throw new Error('Postal lookup failed');
+        }
+        const offices: unknown[] = response.PostOffice;
+        const office = offices.find((item): item is { District: string } =>
+          item !== null && typeof item === 'object' && 'District' in item &&
+          typeof item.District === 'string' && item.District.trim().length > 0
+        );
+        return office ? { District: office.District.trim() } : null;
+      })
+    );
   }
 }

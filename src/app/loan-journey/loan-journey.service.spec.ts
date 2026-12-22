@@ -43,6 +43,30 @@ describe('LoanJourneyService', () => {
     http.verify();
   });
 
+  it('looks up an Indian PIN code using the public postal API', () => {
+    let city: string | null | undefined;
+    service.getCityName('110001').subscribe(result => city = result?.District);
+    const request = TestBed.inject(HttpTestingController)
+      .expectOne('https://api.postalpincode.in/pincode/110001');
+    request.flush([{ Status: 'Success', PostOffice: [{ District: 'New Delhi' }] }]);
+    expect(city).toBe('New Delhi');
+  });
+
+  it('returns no result for an unknown PIN and reports malformed responses', () => {
+    const http = TestBed.inject(HttpTestingController);
+    let result: unknown = 'pending';
+    service.getCityName('000000').subscribe(value => result = value);
+    http.expectOne('https://api.postalpincode.in/pincode/000000')
+      .flush([{ Status: 'Error', Message: 'No records found', PostOffice: null }]);
+    expect(result).toBeNull();
+
+    let failed = false;
+    service.getCityName('110001').subscribe({ error: () => failed = true });
+    http.expectOne('https://api.postalpincode.in/pincode/110001').flush({});
+    expect(failed).toBeTrue();
+    http.verify();
+  });
+
   it('should post contact email to the Swagger connect endpoint', () => {
     const data = { Email: 'test@example.com', Message: 'Hello' };
 

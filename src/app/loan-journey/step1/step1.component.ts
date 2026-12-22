@@ -81,6 +81,7 @@ export class Step1Component  implements OnInit {
       if (previousMobile && previousMobile !== this.mobile) {
         this.sessionService.removeAll();
       }
+      this.sessionService.removeItem('applicationSubmitted');
       this.sessionService.setItem('mobile', this.mobile);
       this.sendOTP()
       this.showOtpComponent = true;

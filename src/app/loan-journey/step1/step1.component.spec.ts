@@ -12,7 +12,7 @@ describe('Step1Component', () => {
   let session: jasmine.SpyObj<SessionService>;
 
   beforeEach(async () => {
-    session = jasmine.createSpyObj('SessionService', ['getItem', 'setItem', 'removeAll']);
+    session = jasmine.createSpyObj('SessionService', ['getItem', 'setItem', 'removeAll', 'removeItem']);
     spyOn(window, 'scrollTo');
     await TestBed.configureTestingModule({
       imports: [Step1Component],

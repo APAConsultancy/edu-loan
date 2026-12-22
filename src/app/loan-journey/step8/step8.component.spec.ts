@@ -30,7 +30,7 @@ describe('Step8Component', () => {
         { provide: TransitionService, useValue: { isTransitioning$: of(false), startTransition } },
         { provide: SessionService, useValue: {
           getItem: (key: string) => key === 'programDetails' || key === 'questionnaireDetails' ? '{}' : null,
-          setItem
+          setItem, removeItem: jasmine.createSpy('removeItem')
         } }
       ]
     })
@@ -57,7 +57,8 @@ describe('Step8Component', () => {
     expect(saveCustomerDetails).toHaveBeenCalledTimes(1);
     expect(JSON.parse(setItem.calls.mostRecent().args[1]).cityName).toBe('Delhi');
     expect(startTransition).not.toHaveBeenCalled();
-    saveResult.next({});
+    saveResult.next({ success: true });
+    expect(setItem).toHaveBeenCalledWith('applicationSubmitted', 'true');
     expect(startTransition).toHaveBeenCalledTimes(1);
   });
 
@@ -74,6 +75,20 @@ describe('Step8Component', () => {
     expect(startTransition).not.toHaveBeenCalled();
   });
 
+  it('does not confirm submission when the API does not report success', () => {
+    spyOn(console, 'error');
+    component.contactForm.patchValue({
+      name: 'Student', email: 'student@example.com', mobile: '1234567890',
+      pinCode: '123456', cityName: 'Delhi', familyIncome: '10', gender: 'Female'
+    });
+    component.onSubmit();
+    saveResult.next({ success: false });
+
+    expect(component.submitError).toContain('could not confirm');
+    expect(setItem).not.toHaveBeenCalledWith('applicationSubmitted', 'true');
+    expect(startTransition).not.toHaveBeenCalled();
+  });
+
   it('clears the previous city while a changed PIN is being looked up', () => {
     const firstLookup = new Subject<any>();
     const secondLookup = new Subject<any>();
@@ -81,7 +96,7 @@ describe('Step8Component', () => {
     component.contactForm.get('pinCode')?.setValue('110001');
     firstLookup.next({ District: 'Delhi' });
     expect(component.contactForm.get('cityName')?.value).toBe('Delhi');
-    expect(component.contactForm.get('cityName')?.disabled).toBeTrue();
+    expect(component.contactForm.get('cityName')?.enabled).toBeTrue();
 
     component.contactForm.get('pinCode')?.setValue('400001');
     expect(component.contactForm.get('cityName')?.value).toBe('');
@@ -90,6 +105,8 @@ describe('Step8Component', () => {
     expect(component.contactForm.get('cityName')?.value).toBe('');
     secondLookup.next({ District: 'Mumbai' });
     expect(component.contactForm.get('cityName')?.value).toBe('Mumbai');
+    component.contactForm.get('cityName')?.setValue('Navi Mumbai');
+    expect(component.contactForm.get('cityName')?.value).toBe('Navi Mumbai');
   });
 
   it('allows manual city entry when no PIN code match is found', () => {

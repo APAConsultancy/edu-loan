@@ -1,58 +1,95 @@
-.bank-results {
-  width: 100%;
-  max-width: 800px;
-  margin: 3rem auto 0;
+.completion {
+  max-width: 1050px;
+  margin: 2rem auto 0;
+  text-align: center;
 }
 
-  
-  .mt-4, .mt-3 {
-    margin-top: 1.5rem; /* Adjust the spacing as needed */
+.completion-message {
+  margin-bottom: 2rem;
+}
+
+.completion h2 {
+  color: #2781ae;
+  margin-bottom: .5rem;
+}
+
+.completion h3 {
+  margin-bottom: .5rem;
+}
+
+.completion p {
+  margin-bottom: 0;
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem auto;
+}
+
+.bank-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-width: 0;
+  min-height: 160px;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #e1edf2;
+  border-radius: 12px;
+  color: #34444b;
+  font-size: .95rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.bank-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 75px;
+}
+
+.bank-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.bank-logo svg {
+  width: 55px;
+  height: 55px;
+  fill: #4aa5d2;
+}
+
+.bank-status {
+  margin: 2.5rem auto !important;
+}
+
+.completion-button {
+  display: inline-flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 767px) {
+  .completion {
+    margin-top: 1.5rem;
   }
 
-  .loader-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100px; /* Adjust the height as needed */
-  }
-  
-  .loader {
-    border: 8px solid #f3f3f3; /* Light grey */
-    border-top: 8px solid #3498db; /* Blue */
-    border-radius: 50%;
-    width: 60px;
-    height: 60px;
-    animation: spin 2s linear infinite;
-  }
-  
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  .bank-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1.75rem auto;
   }
 
-  .marquee {
-    width: 100%;
-    overflow: hidden;
-    position: relative;
+  .bank-card {
+    min-height: 145px;
+    padding: .75rem;
+    font-size: .875rem;
   }
-  
-  .marquee-content {
-    display: flex;
-    animation: marquee 10s linear infinite;
-  }
-  
-  .marquee-item {
-    flex: 0 0 auto;
-    margin-right: 10px;
-  }
-  
-  .circular-image {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-  }
-  
-  @keyframes marquee {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
-  }
+}
