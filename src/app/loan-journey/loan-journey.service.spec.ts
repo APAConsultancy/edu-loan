@@ -14,8 +14,7 @@ describe('LoanJourneyService', () => {
     httpService = jasmine.createSpyObj<HttpService>('HttpService', [
       'get',
       'post',
-      'postwitheduloanApi',
-      'getOTP'
+      'postwitheduloanApi'
     ]);
     httpService.get.and.returnValue(of({}));
     httpService.post.and.returnValue(of({}));
@@ -75,6 +74,14 @@ describe('LoanJourneyService', () => {
     expect(httpService.post).toHaveBeenCalledWith(
       'customer-details/SendContactUsEmail',
       data
+    );
+  });
+
+  it('submits pre-enquiry details using the public POST endpoint', () => {
+    service.savePreDetails('9876543210', 'Verified', 'friends').subscribe();
+    expect(httpService.post).toHaveBeenCalledWith(
+      'pre-customer-details/AddPreDetails?phoneNumber=9876543210&status=Verified&hearAboutUs=friends',
+      null
     );
   });
 

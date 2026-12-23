@@ -28,6 +28,7 @@ import { Blogdetails4Component } from './blogDetails/blogdetails-4/blogdetails-4
 import { Blogdetails5Component } from './blogDetails/blogdetails-5/blogdetails-5.component';
 import { Blogdetails6Component } from './blogDetails/blogdetails-6/blogdetails-6.component';
 import { ConnectWithUsComponent } from './connect-with-us/connect-with-us.component';
+import { PortalComponent } from './portal/portal.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -43,6 +44,8 @@ export const routes: Routes = [
     {path: 'step7', component: Step7Component},
     {path: 'step8', component: Step8Component},
     {path: 'step9', component: Step9Component},
+    {path: 'track', component: PortalComponent, data: { kind: 'lead' }},
+    {path: 'staff', component: PortalComponent, data: { kind: 'staff' }},
     {path:'about-us', component:AboutUsComponent},
     {path:'contact-us', component:ContactUsComponent},
     {path:'community', component:CommunityComponent},

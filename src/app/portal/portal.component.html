@@ -1,0 +1,110 @@
+<main class="portal" [class.portal-auth]="!signedIn">
+  <div class="portal-heading">
+    <div>
+      <p class="eyebrow">{{ kind === 'staff' ? 'Team portal' : 'Your loan journey' }}</p>
+      <h1>{{ kind === 'staff' ? 'Manage enquiries' : 'Track your enquiries' }}</h1>
+    </div>
+    <button *ngIf="signedIn" type="button" class="educate-btn sec-2" (click)="signOut()"><span class="educate-btn__curve"></span>Sign out</button>
+  </div>
+
+  <p *ngIf="error" class="alert error" role="alert">{{ error }}</p>
+  <p *ngIf="notice" class="alert notice" role="status">{{ notice }}</p>
+
+  <section *ngIf="!signedIn && kind === 'lead'" class="panel auth">
+    <h2>Verify your mobile number</h2>
+    <p>Verify your mobile number to view and track your enquiries.</p>
+    <button type="button" class="educate-btn" (click)="verifyMobile()"><span class="educate-btn__curve"></span>Verify mobile number</button>
+  </section>
+
+  <section *ngIf="!signedIn && kind === 'staff'" class="panel auth">
+    <h2>Staff sign in</h2>
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <label for="username">Username</label>
+      <input id="username" name="username" [(ngModel)]="username" required autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" name="password" [(ngModel)]="password" required type="password" autocomplete="current-password">
+      <button type="submit" class="educate-btn" [disabled]="busy || loginForm.invalid"><span class="educate-btn__curve"></span>Sign in</button>
+    </form>
+  </section>
+
+  <ng-container *ngIf="signedIn && !selected">
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>{{ kind === 'staff' ? 'Enquiries' : 'Your enquiries' }}</h2>
+          <p *ngIf="kind === 'lead' && hasOpen">You already have an open enquiry with us. Select it to track progress or message our team.</p>
+          <p *ngIf="kind === 'lead' && leadsLoaded && !hasOpen && !busy">No open enquiries were found. Any completed enquiries are shown below.</p>
+          <p *ngIf="kind === 'staff'">Open enquiries appear first. Select one to view details and messages.</p>
+        </div>
+        <button *ngIf="kind === 'lead'" type="button" class="educate-btn sec-2" (click)="startFresh()"><span class="educate-btn__curve"></span>Start a new enquiry</button>
+      </div>
+      <p *ngIf="leadsLoaded && !busy && leads.length === 0">No enquiries found.</p>
+      <div class="lead-grid">
+        <button type="button" class="lead-card" *ngFor="let lead of leads" (click)="openLead(lead.Id)">
+          <span class="lead-title">{{ lead.Name || 'Enquiry' }} <small>#{{ lead.Id }}</small></span>
+          <span class="status">{{ lead.Status }}</span>
+          <span>{{ lead.UniversityName || lead.Country || 'Education loan enquiry' }}</span>
+          <span *ngIf="kind === 'staff'">{{ lead.PhoneNumber }} · {{ lead.AssignedStaffName || 'Unassigned' }}</span>
+          <span *ngIf="lead.CreatedDate">{{ lead.CreatedDate | date:'mediumDate' }}</span>
+          <strong>View details &amp; messages →</strong>
+        </button>
+      </div>
+      <button *ngIf="hasMore" type="button" class="educate-btn sec-2" [disabled]="busy" (click)="loadLeads(true)"><span class="educate-btn__curve"></span>Load more enquiries</button>
+    </section>
+  </ng-container>
+
+  <ng-container *ngIf="signedIn && selected as lead">
+    <button type="button" class="educate-btn sec-2 back" (click)="backToList()"><span class="educate-btn__curve"></span>← Back to enquiries</button>
+    <div class="detail-grid">
+      <section class="panel">
+        <h2>{{ lead.Name || 'Enquiry' }} <small>#{{ lead.Id }}</small></h2>
+        <p class="status">{{ lead.Status }}</p>
+        <dl>
+          <ng-container *ngIf="lead.UniversityName"><dt>University</dt><dd>{{ lead.UniversityName }}</dd></ng-container>
+          <ng-container *ngIf="lead.Country"><dt>Country</dt><dd>{{ lead.Country }}</dd></ng-container>
+          <ng-container *ngIf="lead.City"><dt>City</dt><dd>{{ lead.City }}</dd></ng-container>
+          <ng-container *ngIf="lead.LoanAmount != null"><dt>Loan amount</dt><dd>{{ lead.LoanAmount }}</dd></ng-container>
+          <ng-container *ngIf="lead.AssignedStaffName"><dt>Education loan expert</dt><dd>{{ lead.AssignedStaffName }}</dd></ng-container>
+          <ng-container *ngIf="kind === 'staff'"><dt>Mobile</dt><dd>{{ lead.PhoneNumber }}</dd><dt>Email</dt><dd>{{ lead.Email || 'Not provided' }}</dd></ng-container>
+        </dl>
+        <div *ngIf="kind === 'staff'" class="controls">
+          <label for="status">Update status</label>
+          <select id="status" [(ngModel)]="selectedStatus">
+            <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+          </select>
+          <button type="button" class="educate-btn" [disabled]="busy || !selectedStatus" (click)="updateStatus()"><span class="educate-btn__curve"></span>Update status</button>
+          <ng-container *ngIf="admin">
+            <label for="employee">Assign employee</label>
+            <select id="employee" [(ngModel)]="selectedEmployee">
+              <option value="">Unassigned</option>
+              <option *ngFor="let employee of employees" [value]="employee.Id">{{ employee.DisplayName }}</option>
+            </select>
+            <button type="button" class="educate-btn" [disabled]="busy" (click)="assign()"><span class="educate-btn__curve"></span>Save assignment</button>
+          </ng-container>
+        </div>
+        <h3>Status history</h3>
+        <p *ngIf="history.length === 0">No status changes yet.</p>
+        <ol class="history">
+          <li *ngFor="let item of history">{{ item.NewValue }} <small>{{ item.CreatedAt | date:'medium' }}</small></li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><h2>Messages</h2><button type="button" class="educate-btn sec-2" [disabled]="busy" (click)="messages = []; loadMessages()"><span class="educate-btn__curve"></span>Refresh</button></div>
+        <p *ngIf="messages.length === 0 && !busy">No messages yet. Start a conversation with {{ kind === 'lead' ? 'our team' : 'the customer' }}.</p>
+        <ol class="messages">
+          <li *ngFor="let item of messages" [class.customer]="item.AuthorType === 'lead'">
+            <div><strong>{{ item.AuthorName }}</strong><small>{{ item.CreatedAt | date:'medium' }}</small></div>
+            <p>{{ item.Message }}</p>
+          </li>
+        </ol>
+        <button *ngIf="moreMessages" type="button" class="educate-btn sec-2" [disabled]="busy" (click)="loadMessages()"><span class="educate-btn__curve"></span>Load more messages</button>
+        <form (ngSubmit)="sendMessage()" #messageForm="ngForm">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" [(ngModel)]="message" required maxlength="2000" rows="3"></textarea>
+          <button type="submit" class="educate-btn" [disabled]="busy || messageForm.invalid || !message.trim()"><span class="educate-btn__curve"></span>Send message</button>
+        </form>
+      </section>
+    </div>
+  </ng-container>
+</main>

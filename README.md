@@ -16,6 +16,11 @@ University searches use the application's server-side `/api/universities` endpoi
 which retrieves the configured university API. Run the Angular SSR server when
 hosting the application; serving only static browser files will not support this endpoint.
 
+The enquiry portal is available at `/track` and the staff portal at `/staff`.
+Customers verify their mobile number via a server-generated SMS OTP before seeing
+enquiries. The API migrations, portal secrets, SMS provider configuration and
+staff provisioning are prerequisites for these screens.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

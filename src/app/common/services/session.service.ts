@@ -44,6 +44,15 @@ export class SessionService {
     }
   }
 
+  clearJourneyAnswers(): void {
+    for (const key of [
+      'selectedCountry', 'universities', 'selectedUniversity', 'selectedAdmissionStatus',
+      'testScores', 'programDetails', 'questionnaireDetails', 'contactDetails', 'applicationSubmitted'
+    ]) {
+      this.removeItem(key);
+    }
+  }
+
   removeAll(): void {
     if (this.isBrowser && typeof Storage !== 'undefined') {
       try {
