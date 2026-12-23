@@ -15,6 +15,14 @@ export interface Lead {
   UniversityName: string | null;
   Country: string | null;
   LoanAmount: string | null;
+  LoanType?: string | null;
+  Degree?: string | null;
+  ProgramName?: string | null;
+  Intake?: string | null;
+  StartingYear?: number | null;
+  StartingMonth?: string | null;
+  CourseDurationInMonths?: number | null;
+  AdmissionStatus?: string | null;
   CreatedDate: string | null;
   Status: string;
   AssignedStaffId: number | null;
