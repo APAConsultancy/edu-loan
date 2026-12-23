@@ -1,0 +1,219 @@
+import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SessionService } from '../common/services/session.service';
+import { Employee, Lead, LeadMessage, PortalKind, PortalService, StatusHistory } from './portal.service';
+
+@Component({
+  selector: 'app-portal',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './portal.component.html',
+  styleUrl: './portal.component.css'
+})
+export class PortalComponent implements OnInit {
+  kind: PortalKind = 'lead';
+  username = '';
+  password = '';
+  signedIn = false;
+  leadsLoaded = false;
+  admin = false;
+  busy = false;
+  error = '';
+  notice = '';
+  leads: Lead[] = [];
+  page = 1;
+  hasMore = false;
+  selected: Lead | null = null;
+  history: StatusHistory[] = [];
+  messages: LeadMessage[] = [];
+  moreMessages = false;
+  message = '';
+  statuses: string[] = [];
+  employees: Employee[] = [];
+  selectedStatus = '';
+  selectedEmployee = '';
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private portal: PortalService,
+    private session: SessionService
+  ) {}
+
+  ngOnInit(): void {
+    this.kind = this.route.snapshot.data['kind'] === 'staff' ? 'staff' : 'lead';
+    this.admin = this.kind === 'staff' && this.session.getItem('portal-staff-role') === 'admin';
+    this.signedIn = !!this.portal.token(this.kind);
+    if (this.signedIn) this.loadLeads();
+  }
+
+  get hasOpen(): boolean {
+    return this.leads.some(lead => !this.isClosed(lead));
+  }
+
+  isClosed(lead: Lead): boolean {
+    return lead.Status === 'Loan Approved' || lead.Status === 'Application Rejected';
+  }
+
+  login(): void {
+    this.busy = true;
+    this.error = '';
+    this.portal.login(this.username, this.password).subscribe({
+      next: result => {
+        this.portal.setToken('staff', result.token);
+        this.session.setItem('portal-staff-role', result.user.role);
+        this.admin = result.user.role === 'admin';
+        this.password = '';
+        this.signedIn = true;
+        this.busy = false;
+        this.loadLeads();
+      },
+      error: error => this.fail(error)
+    });
+  }
+
+  signOut(): void {
+    this.portal.signOut(this.kind);
+    this.signedIn = false;
+    this.selected = null;
+    this.leads = [];
+    this.leadsLoaded = false;
+    this.messages = [];
+    this.history = [];
+    this.notice = '';
+    this.error = '';
+  }
+
+  verifyMobile(): void {
+    this.router.navigate(['/step1']);
+  }
+
+  startFresh(): void {
+    this.session.clearJourneyAnswers();
+    if (this.portal.token('lead') && this.session.getItem('portal-sms-phone')) {
+      this.session.setItem('portal-start-fresh', 'true');
+    }
+    this.router.navigate(['/step1']);
+  }
+
+  loadLeads(more = false): void {
+    this.busy = true;
+    this.error = '';
+    const page = more ? this.page + 1 : 1;
+    if (!more) this.leadsLoaded = false;
+    this.portal.get<{ data: Lead[]; hasMore: boolean }>(this.kind, `?page=${page}`).subscribe({
+      next: result => {
+        this.leads = more ? [...this.leads, ...result.data] : result.data;
+        this.page = page;
+        this.hasMore = result.hasMore;
+        this.leadsLoaded = true;
+        this.busy = false;
+      },
+      error: error => this.fail(error)
+    });
+  }
+
+  openLead(id: number): void {
+    this.busy = true;
+    this.error = '';
+    this.notice = '';
+    this.portal.get<{ data: Lead; history: StatusHistory[] }>(this.kind, `/${id}`).subscribe({
+      next: result => {
+        this.selected = result.data;
+        this.history = result.history;
+        this.selectedStatus = result.data.Status;
+        this.selectedEmployee = result.data.AssignedStaffId?.toString() || '';
+        this.messages = [];
+        this.busy = false;
+        this.loadMessages();
+        if (this.kind === 'staff') {
+          this.portal.get<{ data: string[] }>(this.kind, '/statuses').subscribe({
+            next: response => this.statuses = response.data,
+            error: error => this.fail(error)
+          });
+          if (this.admin) {
+            this.portal.get<{ data: Employee[] }>(this.kind, '/staff').subscribe({
+              next: response => this.employees = response.data,
+              error: error => this.fail(error)
+            });
+          }
+        }
+      },
+      error: error => this.fail(error)
+    });
+  }
+
+  loadMessages(): void {
+    if (!this.selected) return;
+    this.busy = true;
+    const after = this.messages.length ? this.messages[this.messages.length - 1].Id : 0;
+    this.portal.get<{ data: LeadMessage[]; hasMore: boolean }>(this.kind, `/${this.selected.Id}/messages?after=${after}`).subscribe({
+      next: result => {
+        this.messages = [...this.messages, ...result.data];
+        this.moreMessages = result.hasMore;
+        this.busy = false;
+      },
+      error: error => this.fail(error)
+    });
+  }
+
+  sendMessage(): void {
+    if (!this.selected || !this.message.trim()) return;
+    this.busy = true;
+    this.error = '';
+    this.portal.change<{ data: LeadMessage }>(this.kind, 'post', `/${this.selected.Id}/messages`, { message: this.message }).subscribe({
+      next: () => {
+        this.message = '';
+        this.notice = 'Message sent.';
+        this.loadMessages();
+      },
+      error: error => this.fail(error)
+    });
+  }
+
+  updateStatus(): void {
+    if (!this.selected) return;
+    this.busy = true;
+    this.portal.change(this.kind, 'patch', `/${this.selected.Id}/status`, { status: this.selectedStatus }).subscribe({
+      next: () => {
+        const id = this.selected!.Id;
+        this.openLead(id);
+      },
+      error: error => this.fail(error)
+    });
+  }
+
+  assign(): void {
+    if (!this.selected) return;
+    this.busy = true;
+    this.portal.change(this.kind, 'patch', `/${this.selected.Id}/assignment`, {
+      staffId: this.selectedEmployee ? Number(this.selectedEmployee) : null
+    }).subscribe({
+      next: () => {
+        const id = this.selected!.Id;
+        this.openLead(id);
+      },
+      error: error => this.fail(error)
+    });
+  }
+
+  backToList(): void {
+    this.selected = null;
+    this.notice = '';
+    this.loadLeads();
+  }
+
+  private fail(error: unknown): void {
+    this.busy = false;
+    if (error instanceof HttpErrorResponse && error.status === 401 && this.signedIn) {
+      this.signOut();
+      this.error = 'Your session has expired. Please sign in again.';
+      return;
+    }
+    this.error = error instanceof HttpErrorResponse && typeof error.error?.message === 'string'
+      ? error.error.message : 'Something went wrong. Please try again.';
+  }
+}

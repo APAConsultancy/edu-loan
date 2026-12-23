@@ -42,10 +42,6 @@ export class HttpService {
     return this.http.delete<T>(this.createUrl(endpoint));
   }
 
-  getOTP<T>(endpoint: string): Observable<T> {
-    return this.http.get<T>(`${endpoint}`);
-  }
-
   private createUrl(endpoint: string): string {
     return `${API_BASE_URL}/${endpoint.replace(/^\/+/, '')}`;
   }

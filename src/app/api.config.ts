@@ -12,5 +12,6 @@ export const API_ENDPOINTS = {
   addAlreadyAppliedDetails: 'customer-details/AddAlreadyAppliedDetails',
   sendContactUsEmail: 'customer-details/SendContactUsEmail',
   submitConnectEnquiry: 'connect/submit',
-  bankNames: 'BankNames/GetBankNames'
+  bankNames: 'BankNames/GetBankNames',
+  cityByPinCode: 'BankNames/GetCityByPinCcode'
 } as const;

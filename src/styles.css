@@ -95,6 +95,10 @@ html {
   transition: filter 0.5s ease;
 }
 
+@media (max-width: 300px) {
+  .main-wrapper:has(> app-portal) { min-width: 0; }
+}
+
 body {
   font-family: "Inter", sans-serif;
   color: #2a322d;
