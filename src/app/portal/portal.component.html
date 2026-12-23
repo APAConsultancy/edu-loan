@@ -4,7 +4,14 @@
       <p class="eyebrow">{{ kind === 'staff' ? 'Team portal' : 'Your loan journey' }}</p>
       <h1>{{ kind === 'staff' ? 'Manage enquiries' : 'Track your enquiries' }}</h1>
     </div>
-    <button *ngIf="signedIn" type="button" class="educate-btn sec-2" (click)="signOut()"><span class="educate-btn__curve"></span>Sign out</button>
+    <div *ngIf="signedIn" class="portal-account">
+      <div *ngIf="kind === 'staff'" class="portal-welcome">
+        <span>Welcome back</span>
+        <strong>{{ staffName || 'Team member' }}</strong>
+        <small>{{ admin ? 'Administrator' : 'Employee' }}</small>
+      </div>
+      <button type="button" class="educate-btn sec-2" (click)="signOut()"><span class="educate-btn__curve"></span>Sign out</button>
+    </div>
   </div>
 
   <p *ngIf="error" class="alert error" role="alert">{{ error }}</p>
@@ -134,18 +141,22 @@
           </section>
         </div>
         <div *ngIf="kind === 'staff'" class="controls">
-          <label for="status">Update status</label>
-          <select id="status" [(ngModel)]="selectedStatus">
-            <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
-          </select>
-          <button type="button" class="educate-btn" [disabled]="busy || !selectedStatus" (click)="updateStatus()"><span class="educate-btn__curve"></span>Update status</button>
-          <ng-container *ngIf="admin">
-            <label for="employee">Assign employee</label>
-            <select id="employee" [(ngModel)]="selectedEmployee">
-              <option value="">Unassigned</option>
-              <option *ngFor="let employee of employees" [value]="employee.Id">{{ employee.DisplayName }}</option>
+          <div class="control-group">
+            <label for="status">Update status</label>
+            <select id="status" [(ngModel)]="selectedStatus">
+              <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
             </select>
-            <button type="button" class="educate-btn" [disabled]="busy" (click)="assign()"><span class="educate-btn__curve"></span>Save assignment</button>
+            <button type="button" class="educate-btn" [disabled]="busy || !selectedStatus" (click)="updateStatus()"><span class="educate-btn__curve"></span>Update status</button>
+          </div>
+          <ng-container *ngIf="admin">
+            <div class="control-group">
+              <label for="employee">Assign employee</label>
+              <select id="employee" [(ngModel)]="selectedEmployee">
+                <option value="">Unassigned</option>
+                <option *ngFor="let employee of employees" [value]="employee.Id">{{ employee.DisplayName }}</option>
+              </select>
+              <button type="button" class="educate-btn" [disabled]="busy" (click)="assign()"><span class="educate-btn__curve"></span>Save assignment</button>
+            </div>
           </ng-container>
         </div>
         <h3>Status history</h3>
