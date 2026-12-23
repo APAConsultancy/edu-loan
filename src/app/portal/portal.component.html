@@ -38,16 +38,54 @@
         </div>
         <button *ngIf="kind === 'lead'" type="button" class="educate-btn sec-2" (click)="startFresh()"><span class="educate-btn__curve"></span>Start a new enquiry</button>
       </div>
-      <p *ngIf="leadsLoaded && !busy && leads.length === 0">No enquiries found.</p>
-      <div class="lead-grid">
-        <button type="button" class="lead-card" *ngFor="let lead of leads" (click)="openLead(lead.Id)">
-          <span class="lead-title">{{ lead.Name || 'Enquiry' }} <small>#{{ lead.Id }}</small></span>
-          <span class="status">{{ lead.Status }}</span>
-          <span>{{ lead.UniversityName || lead.Country || 'Education loan enquiry' }}</span>
-          <span *ngIf="kind === 'staff'">{{ lead.PhoneNumber }} · {{ lead.AssignedStaffName || 'Unassigned' }}</span>
-          <span *ngIf="lead.CreatedDate">{{ lead.CreatedDate | date:'mediumDate' }}</span>
-          <strong>View details &amp; messages →</strong>
-        </button>
+      <div class="lead-filters" aria-label="Enquiry filters">
+        <div class="filter-search">
+          <label for="lead-search">Search</label>
+          <input id="lead-search" type="search" [(ngModel)]="search" (ngModelChange)="applyFilters()" placeholder="Name, phone, email, university or enquiry ID">
+        </div>
+        <div>
+          <label for="lead-status-filter">Status</label>
+          <select id="lead-status-filter" [(ngModel)]="statusFilter" (change)="loadLeads()">
+            <option value="">All statuses</option>
+            <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+          </select>
+        </div>
+        <div *ngIf="kind === 'staff' && admin">
+          <label for="lead-assignment-filter">Assignment</label>
+          <select id="lead-assignment-filter" [(ngModel)]="assignmentFilter" (change)="loadLeads()">
+            <option value="">All assignments</option>
+            <option value="unassigned">Unassigned</option>
+            <option *ngFor="let employee of employees" [value]="employee.Id">{{ employee.DisplayName }}</option>
+          </select>
+        </div>
+        <button type="button" class="educate-btn sec-2 filter-clear" (click)="clearFilters()"><span class="educate-btn__curve"></span>Clear filters</button>
+      </div>
+      <p *ngIf="leadsLoaded && !busy && leads.length === 0" class="no-results">No enquiries found matching your filters.</p>
+      <div class="lead-table-wrap" *ngIf="leads.length">
+        <table class="lead-table">
+          <thead>
+            <tr>
+              <th>Enquiry</th>
+              <th>Status</th>
+              <th>University / study</th>
+              <th *ngIf="kind === 'staff'">Customer</th>
+              <th *ngIf="kind === 'staff'">Assigned to</th>
+              <th>Created</th>
+              <th><span class="sr-only">Open</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let lead of leads" (click)="openLead(lead.Id)" tabindex="0" (keydown.enter)="openLead(lead.Id)">
+              <td data-label="Enquiry"><strong>{{ lead.Name || 'Enquiry' }}</strong><small>#{{ lead.Id }}</small></td>
+              <td data-label="Status"><span class="status">{{ lead.Status }}</span></td>
+              <td data-label="University">{{ lead.UniversityName || lead.Country || 'Education loan enquiry' }}</td>
+              <td *ngIf="kind === 'staff'" data-label="Customer">{{ lead.PhoneNumber }}<small>{{ lead.Email || 'Email not provided' }}</small></td>
+              <td *ngIf="kind === 'staff'" data-label="Assigned to">{{ lead.AssignedStaffName || 'Unassigned' }}</td>
+              <td data-label="Created">{{ lead.CreatedDate ? (lead.CreatedDate | date:'dd MMM yyyy') : 'Not available' }}</td>
+              <td data-label="Open"><button type="button" class="table-open" (click)="openLead(lead.Id); $event.stopPropagation()">View <span aria-hidden="true">→</span></button></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
       <button *ngIf="hasMore" type="button" class="educate-btn sec-2" [disabled]="busy" (click)="loadLeads(true)"><span class="educate-btn__curve"></span>Load more enquiries</button>
     </section>
@@ -57,16 +95,44 @@
     <button type="button" class="educate-btn sec-2 back" (click)="backToList()"><span class="educate-btn__curve"></span>← Back to enquiries</button>
     <div class="detail-grid">
       <section class="panel">
-        <h2>{{ lead.Name || 'Enquiry' }} <small>#{{ lead.Id }}</small></h2>
-        <p class="status">{{ lead.Status }}</p>
-        <dl>
-          <ng-container *ngIf="lead.UniversityName"><dt>University</dt><dd>{{ lead.UniversityName }}</dd></ng-container>
-          <ng-container *ngIf="lead.Country"><dt>Country</dt><dd>{{ lead.Country }}</dd></ng-container>
-          <ng-container *ngIf="lead.City"><dt>City</dt><dd>{{ lead.City }}</dd></ng-container>
-          <ng-container *ngIf="lead.LoanAmount != null"><dt>Loan amount</dt><dd>{{ lead.LoanAmount }}</dd></ng-container>
-          <ng-container *ngIf="lead.AssignedStaffName"><dt>Education loan expert</dt><dd>{{ lead.AssignedStaffName }}</dd></ng-container>
-          <ng-container *ngIf="kind === 'staff'"><dt>Mobile</dt><dd>{{ lead.PhoneNumber }}</dd><dt>Email</dt><dd>{{ lead.Email || 'Not provided' }}</dd></ng-container>
-        </dl>
+        <div class="detail-header">
+          <div>
+            <p class="detail-reference">Enquiry #{{ lead.Id }}</p>
+            <h2>{{ lead.Name || 'Enquiry' }}</h2>
+          </div>
+          <span class="status detail-status">{{ lead.Status }}</span>
+        </div>
+
+        <div class="detail-summary">
+          <div><span>Created</span><strong>{{ lead.CreatedDate ? (lead.CreatedDate | date:'dd MMM yyyy') : 'Not available' }}</strong></div>
+          <div><span>Loan amount</span><strong>{{ lead.LoanAmount != null ? lead.LoanAmount : 'Not provided' }}</strong></div>
+          <div><span>Assigned to</span><strong>{{ lead.AssignedStaffName || 'Unassigned' }}</strong></div>
+        </div>
+
+        <div class="detail-sections">
+          <section class="detail-section">
+            <h3>Study details</h3>
+            <dl>
+              <dt>University</dt><dd>{{ lead.UniversityName || 'Not provided' }}</dd>
+              <dt>Country</dt><dd>{{ lead.Country || 'Not provided' }}</dd>
+              <dt>Degree</dt><dd>{{ lead.Degree || 'Not provided' }}</dd>
+              <dt>Programme</dt><dd>{{ lead.ProgramName || 'Not provided' }}</dd>
+              <dt>Admission status</dt><dd>{{ lead.AdmissionStatus || 'Not provided' }}</dd>
+              <dt>Intake</dt><dd>{{ lead.Intake || lead.StartingMonth || 'Not provided' }}{{ lead.StartingYear ? ' ' + lead.StartingYear : '' }}</dd>
+              <dt>Course duration</dt><dd>{{ lead.CourseDurationInMonths ? lead.CourseDurationInMonths + ' months' : 'Not provided' }}</dd>
+            </dl>
+          </section>
+          <section class="detail-section">
+            <h3>Customer details</h3>
+            <dl>
+              <dt>Mobile</dt><dd>{{ lead.PhoneNumber || 'Not provided' }}</dd>
+              <dt>Email</dt><dd>{{ lead.Email || 'Not provided' }}</dd>
+              <dt>City</dt><dd>{{ lead.City || 'Not provided' }}</dd>
+              <dt>Loan type</dt><dd>{{ lead.LoanType || 'Not provided' }}</dd>
+              <dt>Loan amount</dt><dd>{{ lead.LoanAmount != null ? lead.LoanAmount : 'Not provided' }}</dd>
+            </dl>
+          </section>
+        </div>
         <div *ngIf="kind === 'staff'" class="controls">
           <label for="status">Update status</label>
           <select id="status" [(ngModel)]="selectedStatus">

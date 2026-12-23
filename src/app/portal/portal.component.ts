@@ -35,6 +35,10 @@ export class PortalComponent implements OnInit {
   employees: Employee[] = [];
   selectedStatus = '';
   selectedEmployee = '';
+  search = '';
+  statusFilter = '';
+  assignmentFilter = '';
+  private filterTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -47,7 +51,10 @@ export class PortalComponent implements OnInit {
     this.kind = this.route.snapshot.data['kind'] === 'staff' ? 'staff' : 'lead';
     this.admin = this.kind === 'staff' && this.session.getItem('portal-staff-role') === 'admin';
     this.signedIn = !!this.portal.token(this.kind);
-    if (this.signedIn) this.loadLeads();
+    if (this.signedIn) {
+      this.loadLeads();
+      this.loadStaffOptions();
+    }
   }
 
   get hasOpen(): boolean {
@@ -56,6 +63,32 @@ export class PortalComponent implements OnInit {
 
   isClosed(lead: Lead): boolean {
     return lead.Status === 'Loan Approved' || lead.Status === 'Application Rejected';
+  }
+
+  applyFilters(): void {
+    if (this.filterTimer) clearTimeout(this.filterTimer);
+    this.filterTimer = setTimeout(() => this.loadLeads(), 250);
+  }
+
+  clearFilters(): void {
+    this.search = '';
+    this.statusFilter = '';
+    this.assignmentFilter = '';
+    this.loadLeads();
+  }
+
+  private loadStaffOptions(): void {
+    if (this.kind !== 'staff') return;
+    this.portal.get<{ data: string[] }>(this.kind, '/statuses').subscribe({
+      next: response => this.statuses = response.data,
+      error: error => this.fail(error)
+    });
+    if (this.admin) {
+      this.portal.get<{ data: Employee[] }>(this.kind, '/staff').subscribe({
+        next: response => this.employees = response.data,
+        error: error => this.fail(error)
+      });
+    }
   }
 
   login(): void {
@@ -104,7 +137,13 @@ export class PortalComponent implements OnInit {
     this.error = '';
     const page = more ? this.page + 1 : 1;
     if (!more) this.leadsLoaded = false;
-    this.portal.get<{ data: Lead[]; hasMore: boolean }>(this.kind, `?page=${page}`).subscribe({
+    const params = new URLSearchParams({
+      page: page.toString(),
+      search: this.search.trim(),
+      status: this.statusFilter,
+      assignment: this.assignmentFilter
+    });
+    this.portal.get<{ data: Lead[]; hasMore: boolean }>(this.kind, `?${params.toString()}`).subscribe({
       next: result => {
         this.leads = more ? [...this.leads, ...result.data] : result.data;
         this.page = page;

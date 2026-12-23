@@ -45,8 +45,48 @@
 .alert { padding: 12px 16px; border-radius: 8px; }
 .error { background: #fff0ef; color: #922b21; }
 .notice { background: #edf8ef; color: #245b31; }
+.lead-filters { display: grid; grid-template-columns: minmax(220px, 2fr) minmax(180px, 1fr) minmax(180px, 1fr) auto; align-items: end; gap: 12px; margin: 20px 0 16px; padding: 14px; background: #f7fbfc; border: 1px solid #dcecf1; border-radius: 12px; }
+.lead-filters > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.lead-filters label { font-size: .82rem; color: #52646a; }
+.lead-filters input, .lead-filters select { min-height: 44px; }
+.filter-clear { min-height: 44px !important; white-space: nowrap; }
+.no-results { padding: 24px 0; text-align: center; }
+.lead-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #dcecf1; border-radius: 12px; }
+.lead-table { width: 100%; min-width: 840px; border-collapse: collapse; background: white; }
+.lead-table th { padding: 12px 14px; background: #edf7fa; color: #52646a; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; text-align: left; }
+.lead-table td { padding: 15px 14px; border-top: 1px solid #edf2f3; vertical-align: middle; }
+.lead-table tbody tr { cursor: pointer; transition: background .15s ease; }
+.lead-table tbody tr:hover, .lead-table tbody tr:focus { background: #f2fafc; outline: none; }
+.lead-table td:first-child strong { display: block; }
+.lead-table td small { display: block; margin-top: 4px; }
+.portal .table-open { border: 0; background: transparent; color: #006b8e; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.detail-reference { margin: 0 0 4px; color: #006b8e; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.detail-status { margin-top: 4px; white-space: nowrap; }
+.detail-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.detail-summary div { min-width: 0; padding: 12px; border: 1px solid #dcecf1; border-radius: 10px; background: #f7fbfc; }
+.detail-summary span { display: block; margin-bottom: 5px; color: #52646a; font-size: .78rem; }
+.detail-summary strong { display: block; overflow-wrap: anywhere; }
+.detail-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.detail-section { border: 1px solid #e2edf0; border-radius: 12px; padding: 14px; }
+.detail-section h3 { margin: 0 0 12px; }
+.detail-section dl { margin: 0; grid-template-columns: minmax(105px, .8fr) minmax(0, 1.2fr); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 850px) { .detail-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 700px) { .portal { padding: 128px 14px 48px; } .panel { padding: 18px; } }
+@media (max-width: 900px) { .lead-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filter-clear { align-self: end; } .detail-sections { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .portal { padding: 128px 14px 48px; } .panel { padding: 18px; }
+  .lead-filters { grid-template-columns: minmax(0, 1fr); }
+  .lead-table-wrap { border: 0; overflow: visible; }
+  .lead-table { min-width: 0; display: block; background: transparent; }
+  .lead-table thead { display: none; }
+  .lead-table tbody { display: grid; gap: 12px; }
+  .lead-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; border: 1px solid #cce8f1; border-radius: 12px; background: #f7fbfc; }
+  .lead-table td { display: block; padding: 0; border: 0; }
+  .lead-table td::before { content: attr(data-label); display: block; margin-bottom: 4px; color: #52646a; font-size: .72rem; text-transform: uppercase; }
+  .lead-table td:last-child { grid-column: 1 / -1; text-align: right; }
+  .detail-summary { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 480px) {
   .portal h1 { font-size: clamp(1.7rem, 8vw, 2rem); }
   .section-heading > .educate-btn, .portal form > .educate-btn, .controls > .educate-btn { width: 100%; }
