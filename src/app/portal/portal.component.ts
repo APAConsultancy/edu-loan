@@ -20,6 +20,7 @@ export class PortalComponent implements OnInit {
   signedIn = false;
   leadsLoaded = false;
   admin = false;
+  staffName = '';
   busy = false;
   error = '';
   notice = '';
@@ -50,6 +51,7 @@ export class PortalComponent implements OnInit {
   ngOnInit(): void {
     this.kind = this.route.snapshot.data['kind'] === 'staff' ? 'staff' : 'lead';
     this.admin = this.kind === 'staff' && this.session.getItem('portal-staff-role') === 'admin';
+    this.staffName = this.session.getItem('portal-staff-name') || '';
     this.signedIn = !!this.portal.token(this.kind);
     if (this.signedIn) {
       this.loadLeads();
@@ -98,6 +100,8 @@ export class PortalComponent implements OnInit {
       next: result => {
         this.portal.setToken('staff', result.token);
         this.session.setItem('portal-staff-role', result.user.role);
+        this.session.setItem('portal-staff-name', result.user.name);
+        this.staffName = result.user.name;
         this.admin = result.user.role === 'admin';
         this.password = '';
         this.signedIn = true;
@@ -110,6 +114,7 @@ export class PortalComponent implements OnInit {
 
   signOut(): void {
     this.portal.signOut(this.kind);
+    this.staffName = '';
     this.signedIn = false;
     this.selected = null;
     this.leads = [];

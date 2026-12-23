@@ -70,7 +70,10 @@ export class PortalService {
 
   signOut(kind: PortalKind): void {
     this.session.removeItem(`portal-${kind}-token`);
-    if (kind === 'staff') this.session.removeItem('portal-staff-role');
+    if (kind === 'staff') {
+      this.session.removeItem('portal-staff-role');
+      this.session.removeItem('portal-staff-name');
+    }
     if (kind === 'lead') {
       this.session.removeItem('portal-sms-phone');
       this.session.removeItem('portal-start-fresh');
