@@ -1,48 +1,38 @@
-<section class="py-60 margin-top-10">
-<div class="emi-container">
-    <!-- Left Section: Inputs -->
+<section class="calculator-page emi-page">
+  <div class="page-heading">
+    <span class="eyebrow">Education Loan Planner</span>
+    <h1>EMI Calculator</h1>
+    <p>Estimate your monthly repayment and understand the total cost of your loan.</p>
+  </div>
+  <div class="emi-container">
     <div class="emi-left">
-      <h4>Calculate your Education Loan EMIs</h4>
-      <br>
-      <label class="font-weight-bold">Loan Amount</label>
-      <input type="number" [(ngModel)]="loanAmount" placeholder="Enter amount">
-  
-      <label class="font-weight-bold">Course Duration (in Months)</label>
-      <input type="number" [(ngModel)]="courseDuration" placeholder="Enter duration">
-  
-      <label class="font-weight-bold">Loan Tenure (years)</label>
-      <input type="range" min="1" max="15" [(ngModel)]="loanTenure" style="margin-bottom: -12px;">
-      <span>{{ loanTenure }} years</span>
-  <br>
-  <br>
-      <label class="font-weight-bold">Rate of Interest</label>
-      <input type="range" min="5" max="20" [(ngModel)]="interestRate" style="margin-bottom: -12px;">
-      <span>{{ interestRate }}%</span>
-  
-      <!-- <label>Grace Period (months)</label>
-      <input type="range" min="0" max="12" [(ngModel)]="gracePeriod">
-      <span>{{ gracePeriod }} months</span> -->
-  
-      <button class="educate-btn sm d-flex" style="width: 100%; justify-content: center; margin-top:20px;" (click)="calculateEMI()"><span class="educate-btn__curve"></span>Calculate</button>
+      <h2>Loan details</h2>
+      <div class="field">
+        <label for="emiLoanAmount">Loan Amount</label>
+        <div class="amount-input"><span>₹</span><input id="emiLoanAmount" type="number" min="0" [(ngModel)]="loanAmount"></div>
+      </div>
+      <div class="field">
+        <label for="courseDuration">Course Duration (months)</label>
+        <input id="courseDuration" type="number" min="1" [(ngModel)]="courseDuration">
+      </div>
+      <div class="range-field">
+        <div class="range-heading"><label for="loanTenure">Loan Tenure</label><strong>{{ loanTenure }} years</strong></div>
+        <input id="loanTenure" type="range" min="1" max="15" [(ngModel)]="loanTenure">
+      </div>
+      <div class="range-field">
+        <div class="range-heading"><label for="interestRate">Rate of Interest</label><strong>{{ interestRate }}%</strong></div>
+        <input id="interestRate" type="range" min="5" max="20" [(ngModel)]="interestRate">
+      </div>
+      <button class="calculator-button" type="button" (click)="calculateEMI()">CALCULATE EMI</button>
     </div>
-  
-    <!-- Right Section: Results -->
     <div class="emi-right">
-      <canvas id="emiChart"></canvas>
-      
+      <div class="chart-wrap"><canvas id="emiChart" aria-label="EMI repayment chart"></canvas></div>
       <div class="emi-results">
-        <h5>Your EMI per month will be</h5>
-        <h4>{{ emi | number }}</h4>
-  
+        <span>Your monthly EMI</span>
+        <h2>₹ {{ emi | number:'1.0-0' }}</h2>
         <div class="emi-summary">
-          <div>
-            <h5>Total Interest</h5>
-            <p>{{ totalInterest | number }}</p>
-          </div>
-          <div>
-            <h5>Total Payment</h5>
-            <p>{{ totalPayment | number }}</p>
-          </div>
+          <div><span>Total Interest</span><strong>₹ {{ totalInterest | number:'1.0-0' }}</strong></div>
+          <div><span>Total Payment</span><strong>₹ {{ totalPayment | number:'1.0-0' }}</strong></div>
         </div>
       </div>
     </div>

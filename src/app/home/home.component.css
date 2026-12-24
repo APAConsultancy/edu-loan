@@ -70,6 +70,77 @@
     padding: 8px 16px;
   }
 
+  .hero-journey-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .primary-journey-link {
+    text-decoration: none;
+    color: #fff !important;
+  }
+
+  .quick-journey-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 340px;
+    min-height: 58px;
+    padding: 8px 12px 8px 8px;
+    color: #17333d;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(10, 166, 215, 0.55);
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(0, 91, 120, 0.10);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .quick-journey-link:hover,
+  .quick-journey-link:focus-visible {
+    color: #17333d;
+    border-color: #0aa6d7;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 91, 120, 0.16);
+  }
+
+  .quick-journey-link:focus-visible {
+    outline: 3px solid rgba(10, 166, 215, 0.35);
+    outline-offset: 3px;
+  }
+
+  .quick-journey-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e5f6fb;
+    color: #087c9d;
+  }
+
+  .quick-journey-link strong {
+    display: block;
+    max-width: 245px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .quick-journey-link small {
+    display: block;
+    margin-top: 3px;
+    color: #607278;
+    font-size: 11px;
+  }
+
+  .quick-journey-arrow {
+    margin-left: auto;
+    color: #087c9d;
+  }
+
   .calculator-container {
     display: flex;
     justify-content: space-between;
@@ -346,6 +417,19 @@
 
 @media (max-width: 767px) {
   .hero-tagline { font-size: 19px; }
+  .hero-journey-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .primary-journey-link {
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+  }
+  .quick-journey-link {
+    width: 100%;
+  }
   .home-features .row + .row { margin-top: 24px; }
   .circle-container { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 14px; }
   .center-image { grid-column: 1 / -1; grid-row: 1; }

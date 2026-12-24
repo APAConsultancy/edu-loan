@@ -1,108 +1,29 @@
-.loan-calculator-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 80%;
-    margin: auto;
-    padding: 20px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    margin-top:30px;
-  }
-  
-  .calculator-left, .calculator-right {
-    width: 50%;
-    padding: 20px;
-  }
-  
-  .calculator-left label {
-    display: block;
-    margin-top: 10px;
-    font-weight: bold;
-  }
-  
-  .calculator-left input {
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
-  
-  .buttonCalc {
-    margin-top: 15px;
-    margin-bottom: 15px;
-    padding: 10px;
-    width: 100%;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 5px;
-  }
-  
-  /* .buttonCalc button:first-of-type {
-    background: #ddd;
-  }
-  
-  .buttonCalc button:last-of-type {
-    background: #0056b3;
-    color: white;
-  } */
-  
-  .calculator-right {
-    background: #f8f9fa;
-    border-radius: 10px;
-    padding: 20px;
-  }
-  
-  .progress-bar {
-    width: 100%;
-    height: 30px;
-    background: #ddd;
-    border-radius: 15px;
-    margin: 10px 0;
-    overflow: hidden;
-  }
-  
-  .progress-fill {
-    height: 100%;
-    text-align: center;
-    font-weight: bold;
-    color: white;
-    background: #14a6e5;
-    border-radius: 15px;
-    transition: width 0.5s ease-in-out;
-  }
-  .margin-top-10{
-    margin-top: 2%;
-  }
-  @media (max-width: 767px) {
-    .loan-calculator-container {
-      width: calc(100% - 32px);
-      flex-direction: column;
-      align-items: stretch;
-      padding: 16px;
-    }
-
-    .calculator-left, .calculator-right {
-      width: 100%;
-      min-width: 0;
-      padding: 16px;
-    }
-
-    .calculator-right h1 {
-      font-size: 32px;
-      overflow-wrap: anywhere;
-    }
-
-    .margin-top-10{
-      margin-top: 10%;
-    }
-  }
-  @media (max-width: 480px) {
-    .margin-top-10{
-      margin-top: 10%;
-    }
-  }
+.calculator-page { min-height: calc(100vh - 180px); padding: 64px 24px 72px; background: linear-gradient(145deg,#f3fbfd 0%,#fff 60%,#edf8fb 100%); }
+.page-heading { max-width: 980px; margin: 0 auto 24px; text-align: center; }
+.eyebrow { color: #087c9d; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+.page-heading h1 { color: #005b78; font-size: 38px; margin: 7px 0 8px; }
+.page-heading p { color: #5d6b70; margin: 0; }
+.loan-calculator-container { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid #dceaf0; border-radius: 18px; box-shadow: 0 16px 42px rgba(0,91,120,.10); overflow: hidden; }
+.calculator-left, .calculator-right { padding: 28px 32px; }
+.calculator-left h2 { color: #005b78; font-size: 22px; margin: 0 0 18px; }
+.calculator-left label { display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 12px; color: #35474d; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.calculator-left input { height: 40px; width: 100%; border: 1px solid #cbdde3; border-radius: 8px; padding: 8px 10px; text-align: right; }
+.calculator-button { width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: #087c9d; color: #fff; font-weight: 800; text-align: center; text-decoration: none; margin-top: 14px; }
+.calculator-button.secondary { background: #e8f4f7; color: #087c9d; border: 1px solid #bcdde6; }
+.calculator-right { background: #f8fcfd; border-left: 1px solid #e5eef1; display: flex; flex-direction: column; justify-content: center; }
+.result-label { color: #607278; font-weight: 700; }
+.progress-bar { height: 28px; background: #ddeaf0; border-radius: 16px; margin: 9px 0 22px; overflow: hidden; }
+.progress-fill { height: 100%; min-width: 34px; display: flex; align-items: center; justify-content: center; background: #0aa6d7; color: #fff; border-radius: 16px; font-size: 12px; font-weight: 800; transition: width .35s ease; }
+.cost-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #dde9ed; padding: 12px 0; color: #607278; }
+.cost-row strong { color: #35474d; }
+.loan-result { margin-top: 24px; text-align: center; background: #fff; border: 1px solid #dceaf0; border-radius: 12px; padding: 18px; }
+.loan-result span { color: #607278; }
+.loan-result h2 { color: #087c9d; margin: 5px 0 0; font-size: 32px; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .calculator-page { padding: 38px 16px 48px; }
+  .page-heading h1 { font-size: 30px; }
+  .loan-calculator-container { grid-template-columns: 1fr; }
+  .calculator-left, .calculator-right { padding: 22px 18px; }
+  .calculator-right { border-left: 0; border-top: 1px solid #e5eef1; }
+  .calculator-left label { grid-template-columns: 1fr 130px; }
+}

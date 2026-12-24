@@ -26,10 +26,21 @@ export class LoanamountcalcpopupComponent {
   coveredPercentage: number = 0;
   totalCost: number = 0;
   calculateLoanAmount() {
+    const values = [this.tutionFee, this.accomodation, this.booksOther, this.travelInsurance, this.miscellaneous, this.selffunding];
+    values.forEach((value, index) => {
+      if (!Number.isFinite(value) || value < 0) {
+        if (index === 5) this.selffunding = 0;
+        else if (index === 0) this.tutionFee = 0;
+        else if (index === 1) this.accomodation = 0;
+        else if (index === 2) this.booksOther = 0;
+        else if (index === 3) this.travelInsurance = 0;
+        else this.miscellaneous = 0;
+      }
+    });
     this.totalCost = this.tutionFee + this.accomodation + this.booksOther + this.travelInsurance + this.miscellaneous;
-    this.totalFunding =this.selffunding;
-    this.loanAmountRequired = this.totalCost - this.totalFunding;
-    this.coveredPercentage = Math.min((this.totalFunding / this.totalCost) * 100, 100);
+    this.totalFunding = this.selffunding;
+    this.loanAmountRequired = Math.max(this.totalCost - this.totalFunding, 0);
+    this.coveredPercentage = this.totalCost > 0 ? Math.min((this.totalFunding / this.totalCost) * 100, 100) : 0;
   }
 
   resetValues() {

@@ -1,43 +1,26 @@
-<section class="py-60 margin-top-10">
-    <div class="loan-calculator-container">
-        <div class="calculator-left">
-          <h4>Cost of Education Calculator</h4>
-          <p>Just enter your details in the education loan calculator and we’ll give you an estimate of your total cost of education.</p>
-          <label>Self Funding</label>
-          <input type="number" [(ngModel)]="selffunding" (input)="calculateLoanAmount()">
-
-          <label>Tuition & Other Fees</label>
-          <input type="number" [(ngModel)]="tutionFee" (input)="calculateLoanAmount()">
-      
-          <label>Accomodation</label>
-          <input type="number" [(ngModel)]="accomodation" (input)="calculateLoanAmount()">
-      
-          <label>Books & Other Supplies</label>
-          <input type="number" [(ngModel)]="booksOther" (input)="calculateLoanAmount()">
-      
-          <label>Travel & Insurance</label>
-          <input type="number" [(ngModel)]="travelInsurance" (input)="calculateLoanAmount()">
-      
-          <label>Miscellaneous</label>
-          <input type="number" [(ngModel)]="miscellaneous" (input)="calculateLoanAmount()">
-      
-          <button class="buttonCalc" (click)="resetValues()">RESET</button>
-          <!-- <button class="educate-btn sm d-flex" style="width: 100%; justify-content: center;" (click)="calculateLoanAmount()"><span class="educate-btn__curve"></span>CALCULATE</button> -->
-        </div>
-      
-        <div class="calculator-right">
-          <h3>What is Already Covered</h3>
-          <div class="progress-bar">
-            <div class="progress-fill" [style.width.%]="coveredPercentage">{{ coveredPercentage | number:'1.0-0' }}% Covered</div>
-          </div>
-      
-          <p>Total Cost of Education: <strong>₹ {{ totalCost | number }}</strong></p>
-          <p>Other Funding: <strong>₹ {{ totalFunding | number }}</strong></p>
-      
-          <h3>Loan Amount Required</h3>
-          <h1>₹ {{ loanAmountRequired | number }}</h1>
-        </div>
-      </div>
-      
-  
+<section class="calculator-page loan-page">
+  <div class="page-heading">
+    <span class="eyebrow">Education Loan Planner</span>
+    <h1>Required Loan Amount</h1>
+    <p>Estimate the funding gap after accounting for your family contribution.</p>
+  </div>
+  <div class="loan-calculator-container">
+    <div class="calculator-left">
+      <h2>Cost details</h2>
+      <label>Self funding<input type="number" min="0" [(ngModel)]="selffunding" (input)="calculateLoanAmount()"></label>
+      <label>Tuition & other fees<input type="number" min="0" [(ngModel)]="tutionFee" (input)="calculateLoanAmount()"></label>
+      <label>Accommodation<input type="number" min="0" [(ngModel)]="accomodation" (input)="calculateLoanAmount()"></label>
+      <label>Books & other supplies<input type="number" min="0" [(ngModel)]="booksOther" (input)="calculateLoanAmount()"></label>
+      <label>Travel & insurance<input type="number" min="0" [(ngModel)]="travelInsurance" (input)="calculateLoanAmount()"></label>
+      <label>Miscellaneous<input type="number" min="0" [(ngModel)]="miscellaneous" (input)="calculateLoanAmount()"></label>
+      <button class="calculator-button secondary" type="button" (click)="resetValues()">RESET</button>
+    </div>
+    <div class="calculator-right">
+      <span class="result-label">Family contribution covered</span>
+      <div class="progress-bar"><div class="progress-fill" [style.width.%]="coveredPercentage">{{ coveredPercentage | number:'1.0-0' }}%</div></div>
+      <div class="cost-row"><span>Total Cost of Education</span><strong>₹ {{ totalCost | number:'1.0-0' }}</strong></div>
+      <div class="cost-row"><span>Family contribution</span><strong>₹ {{ totalFunding | number:'1.0-0' }}</strong></div>
+      <div class="loan-result"><span>Loan Amount Required</span><h2>₹ {{ loanAmountRequired | number:'1.0-0' }}</h2></div>
+    </div>
+  </div>
 </section>

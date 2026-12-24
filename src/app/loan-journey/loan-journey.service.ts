@@ -40,6 +40,10 @@ export class LoanJourneyService {
     return this.httpService.post<any>(API_ENDPOINTS.submitConnectEnquiry, data);
   }
 
+  submitQuickEnquiry(data: any): Observable<any> {
+    return this.httpService.post<any>(API_ENDPOINTS.submitConnectEnquiry, data);
+  }
+
   sendContactUsEmailNew(data: any): Observable<any> {
     const endpoint = `api/email`;
     return this.httpService.postwitheduloanApi<any>(endpoint, data);
