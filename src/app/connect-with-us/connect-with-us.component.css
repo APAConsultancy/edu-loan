@@ -310,3 +310,49 @@ select.ng-touched.ng-invalid {
     width: 120px;
   }
 }
+
+.quick-confirmation {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #1f3c88;
+}
+
+.quick-confirmation h5 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.quick-confirmation p {
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.quick-confirmation .lead-reference {
+  color: #1f3c88;
+  margin-top: 8px;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 6px 0 2px;
+  color: #444;
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.consent-row input {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  flex: 0 0 16px;
+  padding: 0;
+  accent-color: #1f3c88;
+}

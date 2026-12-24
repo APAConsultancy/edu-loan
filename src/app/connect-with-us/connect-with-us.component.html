@@ -22,22 +22,29 @@
            
        <div class="text_block connect-form-block">
 
-     <h4 class="form-title">Start Education Loan Journey Now</h4>
-     <p class="form-messageLine">Help us with a few details.</p>
+     <h4 class="form-title">UniFund – Education Loan Enquiry</h4>
+     <p class="form-messageLine">Get connected with an Education Loan Expert.</p>
 
-     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="connect-form">
+     <div class="quick-confirmation" *ngIf="submitted">
+       <h5>Thank you for choosing UniFund!</h5>
+       <p>Your Education Loan Enquiry has been successfully submitted.</p>
+       <p>Our Education Loan Expert will connect with you shortly to assist you with suitable financing options.</p>
+       <p *ngIf="leadId" class="lead-reference">Lead ID: <strong>{{ leadId }}</strong></p>
+     </div>
+
+     <form *ngIf="!submitted" [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="connect-form">
 
       <div class="form-row">
         <div class="form-group col-12">
-          <input type="text" formControlName="fullName" placeholder="Full Name" required>
+          <input type="text" formControlName="fullName" placeholder="Student Full Name" required autocomplete="name">
           <div class="error" *ngIf="isInvalid('fullName')">
-    Full Name is required
+    Student Full Name is required
   </div>
         </div>
       </div>
         <div class="form-row">
         <div class="form-group col-12">
-          <input type="email" formControlName="email" placeholder="Email Address" required>
+          <input type="email" formControlName="email" placeholder="Email ID" required autocomplete="email">
           <div class="error" *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.errors?.['required']">
     Email is required
   </div>
@@ -51,7 +58,7 @@
         <div class="form-group col-12">
           <input type="text" (keydown)="allowOnlyNumbers($event)"
           (paste)="preventPasteNonNumeric($event)"
-          maxlength="10"formControlName="phoneNo" placeholder="Phone Number" required>
+          maxlength="10" formControlName="phoneNo" placeholder="Mobile Number" required inputmode="numeric" autocomplete="tel">
            <!-- Required error -->
   <div class="error" *ngIf="contactForm.get('phoneNo')?.touched && contactForm.get('phoneNo')?.errors?.['required']">
     Phone number is required
@@ -65,80 +72,61 @@
         </div>
        <div class="form-row">
         <div class="form-group col-12">
-          <select formControlName="loanAmount" required>
-    <option value="" disabled selected>Select Loan Amount</option>
-    <option value="Upto ₹20 Lakhs">Upto ₹20 Lakhs</option>
-    <option value="₹20 - 50 Lakhs">₹20 - 50 Lakhs</option>
-    <option value="₹20 Lakhs">₹50 Lakhs +</option>
-  </select>
-<div class="error" *ngIf="isInvalid('loanAmount')">
-    Please select a loan amount
-  </div>
-        </div>
-      </div>
-<div class="form-row">
-        <div class="form-group col-12">
-          <input type="text" formControlName="instituteName" placeholder="Tentative/Final Institue Name">
-         <div class="error" *ngIf="isInvalid('instituteName')">
-    Tentative/Final Institue Name is required
-  </div>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group col-6">
-           <input type="text" formControlName="permanentCity" placeholder="Permanent City" required>
-        <div class="error" *ngIf="isInvalid('fullName')">
-    Permanent City is required
-  </div>
-        </div>
-        <div class="form-group col-6">
            <select formControlName="countryOfStudy" required>
-    <option value="" disabled selected>Select country of study</option>
-    <option value="India">India</option>
+    <option value="" disabled selected>Country of Study</option>
     <option value="USA">USA</option>
     <option value="UK">UK</option>
+    <option value="Canada">Canada</option>
      <option value="Australia">Australia</option>
-    <option value="New Zealand">New Zealand</option>
-    <option value="Europe">Europe</option>
-    <option value="Singapore">Singapore</option>
-    <option value="Dubai">Dubai</option>
     <option value="Germany">Germany</option>
     <option value="Ireland">Ireland</option>
-    <option value="Other">Other</option>
+    <option value="Other Country">Other Country</option>
+    <option value="India">India</option>
   </select>
 <div class="error" *ngIf="isInvalid('countryOfStudy')">
     Please select country of study
   </div>
-           <!-- <input type="text" formControlName="countryOfStudy" placeholder="Country of study" required>
-        <div class="error" *ngIf="isInvalid('fullName')">
-    Please fill the Country of study
-  </div> -->
         </div>
       </div>
      <div class="form-row">
-        <div class="form-group col-6">
-            <select formControlName="admissionStatus" required>
-    <option value="" disabled selected>Admission Status</option>
-    <option value="Not Applied">Not Applied</option>
-    <option value="Applied">Applied</option>
-    <option value="Confirmed">Confirmed</option>
+         <div class="form-group col-12">
+             <select formControlName="courseType" required>
+    <option value="" disabled selected>Course Type</option>
+    <option value="Bachelors">Bachelors</option>
+    <option value="Masters">Masters</option>
+    <option value="MBA">MBA</option>
+    <option value="PhD">PhD</option>
+    <option value="Other">Other</option>
   </select>
-  <div class="error" *ngIf="isInvalid('loanAmount')">
-    Please select a Admission Status
-  </div>
-        </div>
-        <div class="form-group col-6">
-           <input type="text" formControlName="targetIntake" placeholder="Target Intake" required>
-  <!-- Error Message -->
-  <div class="error"
-       *ngIf="contactForm.get('targetIntake')?.touched &&
-              contactForm.get('targetIntake')?.invalid">
-    Please enter intake month year
+  <div class="error" *ngIf="isInvalid('courseType')">
+    Please select a course type
   </div>
         </div>
       </div>
-      <button type="submit" class="educate-btn sec">
-        <span class="educate-btn__curve"></span>Apply Now
+      <div class="form-row">
+         <div class="form-group col-12">
+           <select formControlName="loanAmount" required>
+    <option value="" disabled selected>Expected Loan Amount</option>
+    <option value="Below ₹20 Lakhs">Below ₹20 Lakhs</option>
+    <option value="₹20–30 Lakhs">₹20–30 Lakhs</option>
+    <option value="₹30–50 Lakhs">₹30–50 Lakhs</option>
+    <option value="₹50–75 Lakhs">₹50–75 Lakhs</option>
+    <option value="Above ₹75 Lakhs">Above ₹75 Lakhs</option>
+  </select>
+  <div class="error" *ngIf="isInvalid('loanAmount')">
+    Please select an expected loan amount
+  </div>
+        </div>
+      </div>
+      <label class="consent-row">
+         <input type="checkbox" formControlName="consent">
+         <span>I agree to be contacted by UniFund and its authorised lending partners regarding my education loan enquiry.</span>
+      </label>
+      <div class="error" *ngIf="contactForm.get('consent')?.touched && contactForm.get('consent')?.invalid">
+         Consent is required
+      </div>
+      <button type="submit" class="educate-btn sec" [disabled]="submitting">
+         <span class="educate-btn__curve"></span>{{ submitting ? 'SUBMITTING...' : 'SUBMIT ENQUIRY' }}
       </button>
 
      </form>

@@ -14,6 +14,9 @@ import { LoanJourneyService } from '../loan-journey/loan-journey.service';
 })
 export class ConnectWithUsComponent {
  contactForm: FormGroup;
+ submitted = false;
+ submitting = false;
+ leadId = '';
 minMonth: string = '';
 maxMonth: string = '';
 @ViewChild('realMonthInput') realMonthInput!: ElementRef;
@@ -35,14 +38,12 @@ ngOnInit(): void {
   ) {
     this.contactForm = this.fb.group({
       fullName: ['', Validators.required],
-      phoneNo: ['', [Validators.required, Validators.pattern(/^[0-9]*$/)]],
+      phoneNo: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
       email: ['', [Validators.required, Validators.email]],
-      loanAmount: ['', Validators.required],
-      permanentCity: ['', Validators.required],
       countryOfStudy: ['', Validators.required],
-      admissionStatus: ['', Validators.required],
-      targetIntake: ['', Validators.required],
-      instituteName: ['', Validators.required]
+      courseType: ['', Validators.required],
+      loanAmount: ['', Validators.required],
+      consent: [false, Validators.requiredTrue]
     });
   }
 
@@ -82,37 +83,25 @@ updateMonthDisplay(event: any) {
   this.displayMonth = date.toLocaleString('en-US', { month: 'short', year: 'numeric' });
 }
   onSubmit(): void {
-    if (this.contactForm.invalid) {
+    if (this.contactForm.invalid || this.submitting) {
       this.contactForm.markAllAsTouched();
       return;
     }
 
-    this.loanJourneyService.submitConnectEnquiry(this.contactForm.value)
+    this.submitting = true;
+    this.loanJourneyService.submitQuickEnquiry(this.contactForm.value)
       .subscribe({
         next: (res: any) => {
-          Swal.fire({
-            title: 'Message Sent!',
-            text: 'Thank you for contacting us. Our team will get back to you shortly.',
-            icon: 'success',
-            confirmButtonText: 'OK'
-          });
-
-          this.contactForm.reset({
-          fullName: '',
-          email: '',
-          phoneNo: '',
-          loanAmount: '',          // default dropdown value
-          permanentCity: '',
-          countryOfStudy: '',
-          admissionStatus: '',     // default dropdown value
-          targetIntake: '',
-          instituteName:''
-        });
+          this.submitted = true;
+          this.submitting = false;
+          this.leadId = res?.leadId || '';
+          this.contactForm.reset();
         },
         error: (err) => {
+          this.submitting = false;
           Swal.fire({
             title: 'Error!',
-            text: 'Something went wrong. Please try again later.',
+            text: err?.error?.message || 'Something went wrong. Please try again later.',
             icon: 'error'
           });
         }

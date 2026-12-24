@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './common/header/header.component';
 import { FooterComponent } from './common/footer/footer.component';
@@ -16,13 +17,13 @@ import { CommonModule } from '@angular/common';
 export class AppComponent {
   title = 'The Unifund';
    hideLayout = false;
-    constructor(private router: Router) {
+    constructor(private router: Router, @Inject(PLATFORM_ID) platformId: Object) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
-        this.hideLayout = event.url.includes('connect');
-      }
-      else{
-        this.hideLayout = false;
+        this.hideLayout = event.urlAfterRedirects.includes('connect');
+        if (isPlatformBrowser(platformId)) {
+          window.setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }), 0);
+        }
       }
     });
   }
