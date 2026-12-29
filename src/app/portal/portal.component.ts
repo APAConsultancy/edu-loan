@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SessionService } from '../common/services/session.service';
@@ -39,13 +39,16 @@ export class PortalComponent implements OnInit {
   search = '';
   statusFilter = '';
   assignmentFilter = '';
+  staffMetricFilter = '';
   private filterTimer: ReturnType<typeof setTimeout> | null = null;
+  staffMetrics = { total: 0, new: 0, inProgress: 0, completed: 0 };
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private portal: PortalService,
-    private session: SessionService
+    private session: SessionService,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit(): void {
@@ -55,6 +58,7 @@ export class PortalComponent implements OnInit {
     this.signedIn = !!this.portal.token(this.kind);
     if (this.signedIn) {
       this.loadLeads();
+      if (this.kind === 'staff') this.loadStaffMetrics();
       this.loadStaffOptions();
     }
   }
@@ -73,6 +77,29 @@ export class PortalComponent implements OnInit {
 
   get completedCount(): number {
     return this.leads.filter(lead => this.isClosed(lead)).length;
+  }
+
+  get staffStatusCounts(): Array<{ label: string; count: number; icon: string; status: string }> {
+    return [
+      { label: 'Total Enquiries', count: this.staffMetrics.total, icon: 'fal fa-file-alt', status: '' },
+      { label: 'New Enquiries', count: this.staffMetrics.new, icon: 'fal fa-clock', status: 'New enquiry' },
+      { label: 'In Progress', count: this.staffMetrics.inProgress, icon: 'fal fa-sync', status: 'in-progress' },
+      { label: 'Completed', count: this.staffMetrics.completed, icon: 'fal fa-check', status: 'completed' }
+    ];
+  }
+
+  get filteredStaffLeads(): Lead[] {
+    if (!this.staffMetricFilter) return this.leads;
+    if (this.staffMetricFilter === 'in-progress') {
+      return this.leads.filter(lead => !this.isNew(lead) && !this.isClosed(lead));
+    }
+    if (this.staffMetricFilter === 'completed') {
+      return this.leads.filter(lead => this.isClosed(lead));
+    }
+    if (this.staffMetricFilter === 'New enquiry') {
+      return this.leads.filter(lead => this.isNew(lead));
+    }
+    return this.leads;
   }
 
   isClosed(lead: Lead): boolean {
@@ -98,7 +125,75 @@ export class PortalComponent implements OnInit {
     this.search = '';
     this.statusFilter = '';
     this.assignmentFilter = '';
+    this.staffMetricFilter = '';
     this.loadLeads();
+  }
+
+  private loadStaffMetrics(): void {
+    if (this.kind !== 'staff') return;
+    this.portal.get<{ data: { total: number; new: number; inProgress: number; completed: number } }>(
+      this.kind,
+      '/metrics'
+    ).subscribe({
+      next: response => this.staffMetrics = response.data,
+      error: (error: unknown) => {
+        if (error instanceof HttpErrorResponse && (error.status === 404 || error.status === 500)) {
+          this.staffMetrics = {
+            total: this.leads.length,
+            new: this.leads.filter(lead => this.isNew(lead)).length,
+            inProgress: this.leads.filter(lead => !this.isNew(lead) && !this.isClosed(lead)).length,
+            completed: this.completedCount
+          };
+          return;
+        }
+        this.fail(error);
+      }
+    });
+  }
+
+  filterStaffMetric(status: string): void {
+    this.staffMetricFilter = status;
+    if (!status) {
+      this.statusFilter = '';
+      this.loadLeads();
+      return;
+    }
+    if (status === 'in-progress') {
+      this.statusFilter = '';
+    } else if (status === 'completed') {
+      this.statusFilter = '';
+    } else {
+      this.statusFilter = status;
+    }
+    this.loadLeads();
+  }
+
+  exportLeadsCsv(): void {
+    if (!isPlatformBrowser(this.platformId) || !this.filteredStaffLeads.length) return;
+    const headers = ['Enquiry ID', 'Name', 'Status', 'University / Study', 'Country', 'Phone', 'Email', 'Assigned To', 'Created'];
+    const rows = this.filteredStaffLeads.map(lead => [
+      lead.Id,
+      lead.Name || '',
+      lead.Status,
+      lead.UniversityName || lead.Country || 'Education loan enquiry',
+      lead.Country || '',
+      lead.PhoneNumber || '',
+      lead.Email || '',
+      lead.AssignedStaffName || 'Unassigned',
+      lead.CreatedDate ? new Date(lead.CreatedDate).toISOString().slice(0, 10) : ''
+    ]);
+    const csv = [headers, ...rows]
+      .map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(','))
+      .join('\r\n');
+    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `unifund-enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
   }
 
   private loadStaffOptions(): void {
@@ -129,6 +224,7 @@ export class PortalComponent implements OnInit {
         this.signedIn = true;
         this.busy = false;
         this.loadLeads();
+        this.loadStaffMetrics();
       },
       error: error => this.fail(error)
     });
@@ -145,11 +241,17 @@ export class PortalComponent implements OnInit {
     this.history = [];
     this.notice = '';
     this.error = '';
+    this.staffMetrics = { total: 0, new: 0, inProgress: 0, completed: 0 };
   }
 
   signOutAndGoHome(): void {
     this.signOut();
-    this.router.navigate(['/home']);
+    if (isPlatformBrowser(this.platformId)) {
+      window.sessionStorage.clear();
+      window.location.assign('/home');
+      return;
+    }
+    void this.router.navigate(['/home']);
   }
 
   verifyMobile(): void {
@@ -252,6 +354,8 @@ export class PortalComponent implements OnInit {
       next: () => {
         const id = this.selected!.Id;
         this.openLead(id);
+        this.loadStaffMetrics();
+        this.loadStaffMetrics();
       },
       error: error => this.fail(error)
     });

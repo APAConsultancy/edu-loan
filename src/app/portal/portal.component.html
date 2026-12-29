@@ -98,8 +98,8 @@
             <span>Clear Filters</span>
           </button>
         </div>
-        <p *ngIf="leadsLoaded && !busy && leads.length === 0" class="no-results">No enquiries found matching your filters.</p>
-        <div class="lead-table-wrap" *ngIf="leads.length">
+        <p *ngIf="leadsLoaded && !busy && filteredStaffLeads.length === 0" class="no-results">No enquiries found matching your filters.</p>
+        <div class="lead-table-wrap" *ngIf="filteredStaffLeads.length">
           <table class="lead-table journey-table">
             <thead>
               <tr>
@@ -111,7 +111,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let lead of leads" (click)="openLead(lead.Id)" tabindex="0" (keydown.enter)="openLead(lead.Id)">
+              <tr *ngFor="let lead of filteredStaffLeads" (click)="openLead(lead.Id)" tabindex="0" (keydown.enter)="openLead(lead.Id)">
                 <td data-label="Enquiry"><strong>{{ lead.Name || 'Enquiry' }}</strong><small>#{{ lead.Id }}</small></td>
                 <td data-label="Status"><span class="status">{{ lead.Status }}</span></td>
                 <td data-label="University">{{ lead.UniversityName || lead.Country || 'Education loan enquiry' }}</td>
@@ -126,11 +126,25 @@
     </section>
 
     <section class="panel" *ngIf="kind === 'staff'">
-      <div class="section-heading">
+      <div class="staff-metrics" aria-label="Enquiry summary">
+        <button type="button"
+                *ngFor="let metric of staffStatusCounts"
+                class="staff-metric-card"
+                [class.active]="(!staffMetricFilter && !metric.status) || staffMetricFilter === metric.status"
+                (click)="filterStaffMetric(metric.status)">
+          <span class="staff-metric-icon"><i [class]="metric.icon" aria-hidden="true"></i></span>
+          <span><strong>{{ metric.count | number:'2.0-0' }}</strong><small>{{ metric.label }}</small></span>
+        </button>
+      </div>
+      <div class="staff-toolbar">
         <div>
           <h2>Enquiries</h2>
           <p>Open enquiries appear first. Select one to view details and messages.</p>
         </div>
+        <button type="button" class="staff-export-button" [disabled]="!filteredStaffLeads.length" (click)="exportLeadsCsv()">
+          <i class="fal fa-download" aria-hidden="true"></i>
+          Export CSV
+        </button>
       </div>
       <div class="lead-filters" aria-label="Enquiry filters">
         <div class="filter-search">
@@ -139,7 +153,7 @@
         </div>
         <div>
           <label for="staff-status-filter">Status</label>
-          <select id="staff-status-filter" [(ngModel)]="statusFilter" (change)="loadLeads()">
+          <select id="staff-status-filter" [(ngModel)]="statusFilter" (change)="staffMetricFilter=''; loadLeads()">
             <option value="">All statuses</option>
             <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
           </select>
