@@ -73,11 +73,13 @@
   .hero-journey-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
   }
 
   .primary-journey-link {
+    min-width: 300px;
+    text-align: center;
     text-decoration: none;
     color: #fff !important;
   }
@@ -86,7 +88,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    max-width: 340px;
+    max-width: 330px;
     min-height: 58px;
     padding: 8px 12px 8px 8px;
     color: #17333d;
@@ -124,8 +126,8 @@
 
   .quick-journey-link strong {
     display: block;
-    max-width: 245px;
-    font-size: 13px;
+    max-width: 235px;
+    font-size: 12.5px;
     line-height: 1.25;
   }
 
@@ -139,6 +141,30 @@
   .quick-journey-arrow {
     margin-left: auto;
     color: #087c9d;
+  }
+
+  .resource-kit-grid {
+    align-items: stretch;
+  }
+
+  .resource-kit-grid [class*="col-"] {
+    display: flex;
+  }
+
+  .resource-kit-grid .course__category__card_1 {
+    width: 100%;
+    min-height: 330px;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .resource-kit-grid .course__category__card_text {
+    min-height: 150px;
+  }
+
+  .resource-kit-grid .image {
+    align-self: end;
+    width: 100%;
   }
 
   .calculator-container {
@@ -417,18 +443,32 @@
 
 @media (max-width: 767px) {
   .hero-tagline { font-size: 19px; }
+  .hero-banner-1 .content .text_block {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .hero-banner-1 .title {
+    max-width: 360px;
+    font-size: 36px;
+    line-height: 1.08;
+  }
   .hero-journey-actions {
+    display: grid;
+    grid-template-columns: 1fr;
     align-items: stretch;
-    flex-direction: column;
     gap: 10px;
   }
   .primary-journey-link {
     width: 100%;
-    max-width: 340px;
+    min-width: 0;
+    max-width: 360px;
     text-align: center;
+    margin: 0 auto;
   }
   .quick-journey-link {
     width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
   }
   .home-features .row + .row { margin-top: 24px; }
   .circle-container { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 14px; }
@@ -441,6 +481,19 @@
 
 @media (max-width: 480px) {
   .circle-container { grid-template-columns: minmax(0, 1fr); }
+  .hero-banner-1 .title {
+    max-width: 310px;
+    font-size: 32px;
+  }
+  .resource-kit-grid [class*="col-"] {
+    display: block;
+  }
+  .resource-kit-grid .course__category__card_1 {
+    min-height: 0;
+  }
+  .resource-kit-grid .course__category__card_text {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 767px) {
