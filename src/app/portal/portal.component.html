@@ -41,6 +41,12 @@
           <h1>My Loan Journey</h1>
           <p>Manage and track your education loan enquiries, all in one place.</p>
         </div>
+        <div class="journey-header-actions" *ngIf="kind === 'lead'">
+          <button type="button" class="journey-header-signout" (click)="signOutAndGoHome()">
+            <i class="fal fa-sign-out-alt" aria-hidden="true"></i>
+            <span>Sign out</span>
+          </button>
+        </div>
         <img src="assets/media/backgrounds/boy1.png" alt="" class="journey-hero-illustration" aria-hidden="true">
       </div>
 
@@ -192,9 +198,19 @@
           </div>
           <p>Created on {{ lead.CreatedDate ? (lead.CreatedDate | date:'dd MMM yyyy') : 'Not available' }}</p>
         </div>
-        <button type="button" class="detail-print" aria-label="Print enquiry" onclick="window.print()">
-          <i class="fal fa-print" aria-hidden="true"></i>
-        </button>
+        <div class="detail-header-actions">
+          <button type="button" class="detail-new" (click)="startFresh()">
+            <i class="fal fa-plus" aria-hidden="true"></i>
+            <span>New enquiry</span>
+          </button>
+          <button type="button" class="detail-signout" (click)="signOutAndGoHome()">
+            <i class="fal fa-sign-out-alt" aria-hidden="true"></i>
+            <span>Sign out</span>
+          </button>
+          <button type="button" class="detail-print" aria-label="Print enquiry" onclick="window.print()">
+            <i class="fal fa-print" aria-hidden="true"></i>
+          </button>
+        </div>
       </header>
 
       <div class="detail-summary">

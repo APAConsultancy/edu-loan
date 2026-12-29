@@ -6453,6 +6453,36 @@ a{text-decoration:none !important}
   .transition-text { font-size: 18px; }
 }
 /* Existing-enquiry choice dialog */
+/* Quick loan journey route: stable shared header, no overlap or sticky duplicate */
+body.connect-page app-header .main-menu {
+  position: relative !important;
+  z-index: 1001;
+  width: 100%;
+  padding: 20px 0;
+  background: #fff;
+  box-shadow: 0 2px 18px rgba(27, 91, 112, 0.06);
+}
+
+body.connect-page app-header .stricky-header,
+body.connect-page app-header .stricky-header.stricky-fixed {
+  display: none !important;
+  transform: none !important;
+}
+
+body.connect-page .hero-banner-2 {
+  padding-top: 56px !important;
+}
+
+@media (max-width: 767px) {
+  body.connect-page app-header .main-menu {
+    padding: 12px 0;
+  }
+
+  body.connect-page .hero-banner-2 {
+    padding-top: 38px !important;
+  }
+}
+
 .enquiry-choice-panel .mat-mdc-dialog-container,
 .enquiry-choice-panel .mat-mdc-dialog-surface {
   border-radius: 18px;
