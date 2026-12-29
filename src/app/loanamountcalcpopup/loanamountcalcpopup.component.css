@@ -1,4 +1,4 @@
-.calculator-page { min-height: calc(100vh - 180px); padding: 64px 24px 72px; background: linear-gradient(145deg,#f3fbfd 0%,#fff 60%,#edf8fb 100%); }
+.calculator-page { min-height: calc(100vh - 180px); padding: 145px 24px 72px; background: linear-gradient(145deg,#f3fbfd 0%,#fff 60%,#edf8fb 100%); }
 .page-heading { max-width: 980px; margin: 0 auto 24px; text-align: center; }
 .eyebrow { color: #087c9d; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
 .page-heading h1 { color: #005b78; font-size: 38px; margin: 7px 0 8px; }
@@ -20,8 +20,9 @@
 .loan-result span { color: #607278; }
 .loan-result h2 { color: #087c9d; margin: 5px 0 0; font-size: 32px; overflow-wrap: anywhere; }
 @media (max-width: 767px) {
-  .calculator-page { padding: 38px 16px 48px; }
-  .page-heading h1 { font-size: 30px; }
+  .calculator-page { padding: 150px 16px 48px; }
+  .page-heading { margin-bottom: 18px; }
+  .page-heading h1 { font-size: 28px; }
   .loan-calculator-container { grid-template-columns: 1fr; }
   .calculator-left, .calculator-right { padding: 22px 18px; }
   .calculator-right { border-left: 0; border-top: 1px solid #e5eef1; }
