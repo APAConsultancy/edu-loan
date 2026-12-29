@@ -80,6 +80,18 @@
   padding: 8px;
 }
 
+.mobile-nav__quick {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -18px 0 20px;
+  color: #0aa6d7;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
 :is(.menu-toggle, .resources-trigger, .mobile-resources-trigger, .mobile-nav__close, .mobile-nav__wrapper a):focus-visible {
   outline: 2px solid #0aa6d7;
   outline-offset: 3px;
@@ -87,6 +99,96 @@
 
 @media (min-width: 1200px) {
   .main-menu__right { display: none; }
+}
+
+.main-menu__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.header-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: #087c9d;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.header-quick-link i {
+  color: #0aa6d7;
+  font-size: 14px;
+}
+
+.header-quick-link:hover,
+.header-quick-link:focus-visible {
+  color: #005b78;
+}
+
+.header-quick-link:focus-visible,
+.application-status-link:focus-visible {
+  outline: 3px solid rgba(10, 166, 215, 0.35);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.application-status-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1.5px solid #397fc2;
+  border-radius: 8px;
+  background: #fff;
+  color: #397fc2 !important;
+  font-size: 15px;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.application-status-link i {
+  font-size: 16px;
+}
+
+.application-status-link:hover,
+.application-status-link.active {
+  background: #397fc2;
+  border-color: #397fc2;
+  color: #fff !important;
+}
+
+@media (max-width: 1199px) {
+  .header-quick-link {
+    display: none;
+  }
+
+  .application-status-link {
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .main-menu .main-menu__left {
+    gap: 24px;
+  }
+
+  .main-menu .main-menu__left .main-menu__nav .main-menu__list {
+    gap: 16px;
+  }
+
+  .application-status-link {
+    min-height: 42px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
 }
 
 /* Keep the absolute home hero header out of first-paint route overlap.

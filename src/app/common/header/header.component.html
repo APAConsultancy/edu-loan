@@ -7,6 +7,10 @@
               <img src="../../../assets/media/logo.png" alt="The Unifund Logo">
             </a>
             <p style="font-style: italic; font-size: 10px;">"Financing Education, simplified"</p>
+            <a routerLink="/connect" class="header-quick-link">
+              <i class="fal fa-clock" aria-hidden="true"></i>
+              <span>Quick Education Loan Enquiry</span>
+            </a>
           </div>
           <div class="main-menu__nav">
             <ul class="main-menu__list">
@@ -35,6 +39,12 @@
               </li>
               <li>
                 <a routerLink="/contact-us" routerLinkActive="active">Contact Us</a>
+              </li>
+              <li>
+                <a routerLink="/track" class="application-status-link" routerLinkActive="active">
+                  <i class="fal fa-file-check" aria-hidden="true"></i>
+                  <span>Application Status</span>
+                </a>
               </li>
               <li><a routerLink="/step1" class="educate-btn">
                 <span class="educate-btn__curve"></span>Apply Now
@@ -72,6 +82,10 @@
   <nav class="mobile-nav__content" id="mobile-navigation" aria-label="Mobile navigation">
     <button type="button" class="mobile-nav__close" (click)="closeMobileNav(true)" aria-label="Close navigation"><i class="fa fa-times" aria-hidden="true"></i></button>
     <a routerLink="/home" class="mobile-nav__brand" (click)="closeMobileNav()"><img src="assets/media/logo.png" alt="The UniFund"></a>
+    <a routerLink="/connect" class="mobile-nav__quick" (click)="closeMobileNav()">
+      <i class="fal fa-clock" aria-hidden="true"></i>
+      <span>Quick Loan Journey</span>
+    </a>
     <div class="mobile-nav__container">
       <ul class="main-menu__list">
         <li><a routerLink="/home" routerLinkActive="active" (click)="closeMobileNav()">Home</a></li>
@@ -86,6 +100,8 @@
         </li>
         <li><a routerLink="/community" routerLinkActive="active" (click)="closeMobileNav()">Community</a></li>
         <li><a routerLink="/contact-us" routerLinkActive="active" (click)="closeMobileNav()">Contact Us</a></li>
+        <li><a routerLink="/track" routerLinkActive="active" (click)="closeMobileNav()">Application Status</a></li>
+        <li><a routerLink="/connect" routerLinkActive="active" (click)="closeMobileNav()">Quick Loan Journey</a></li>
         <li><a routerLink="/step1" routerLinkActive="active" (click)="closeMobileNav()">Apply Now</a></li>
       </ul>
     </div>
