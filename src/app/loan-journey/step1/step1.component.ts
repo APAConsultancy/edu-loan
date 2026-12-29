@@ -130,12 +130,17 @@ export class Step1Component implements OnInit {
           this.startFreshRequested = false;
           return;
         }
+        const isMobile = isPlatformBrowser(this.platformId) && window.matchMedia('(max-width: 680px)').matches;
         this.dialog.open(LeadChoiceDialogComponent, {
           data: open,
           disableClose: true,
-          width: '760px',
-          maxWidth: 'calc(100vw - 32px)',
-          panelClass: 'enquiry-choice-panel'
+          width: isMobile ? '100vw' : '760px',
+          maxWidth: isMobile ? '100vw' : 'calc(100vw - 32px)',
+          height: 'auto',
+          position: isMobile ? { bottom: '0' } : undefined,
+          panelClass: isMobile
+            ? 'enquiry-choice-panel enquiry-bottom-sheet-panel'
+            : 'enquiry-choice-panel'
         }).afterClosed().subscribe(choice => {
           if (choice === 'track') {
             this.trackEnquiries();

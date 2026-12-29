@@ -112,8 +112,9 @@ import { Lead } from '../../portal/portal.service';
     .enquiry-secondary > span:first-child { font-size: 20px; line-height: 1; }
     .enquiry-actions button:focus-visible { outline: 3px solid rgba(10,166,215,.38); outline-offset: 3px; }
     @media (max-width: 680px) {
-      :host { border-radius: 16px; }
-      .enquiry-close { right: 10px; top: 8px; }
+      :host { border-radius: 20px 20px 0 0; padding-top: 10px; }
+      :host::before { content: ''; position: absolute; top: 8px; left: 50%; width: 44px; height: 4px; transform: translateX(-50%); border-radius: 999px; background: #c7d9e1; }
+      .enquiry-close { right: 10px; top: 12px; }
       .enquiry-content { grid-template-columns: minmax(0, 1fr); padding: 16px 18px 0; }
       .enquiry-main { padding-bottom: 12px; }
       .enquiry-heading { margin-bottom: 10px; }
