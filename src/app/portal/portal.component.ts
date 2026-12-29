@@ -63,8 +63,30 @@ export class PortalComponent implements OnInit {
     return this.leads.some(lead => !this.isClosed(lead));
   }
 
+  get newLeadCount(): number {
+    return this.leads.filter(lead => this.isNew(lead)).length;
+  }
+
+  get inProgressCount(): number {
+    return this.leads.filter(lead => !this.isNew(lead) && !this.isClosed(lead)).length;
+  }
+
+  get completedCount(): number {
+    return this.leads.filter(lead => this.isClosed(lead)).length;
+  }
+
   isClosed(lead: Lead): boolean {
     return lead.Status === 'Loan Approved' || lead.Status === 'Application Rejected';
+  }
+
+  journeyStep(lead: Lead): number {
+    if (this.isClosed(lead)) return 3;
+    if (lead.Status !== 'New enquiry') return 2;
+    return 1;
+  }
+
+  isNew(lead: Lead): boolean {
+    return lead.AssignedStaffId == null || lead.Status === 'New enquiry';
   }
 
   applyFilters(): void {
