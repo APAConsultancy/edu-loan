@@ -1,4 +1,4 @@
-<main class="portal" [class.portal-auth]="!signedIn" [class.portal-journey]="kind === 'lead'">
+<main class="portal" [class.portal-auth]="!signedIn" [class.portal-journey]="kind === 'lead' && !selected" [class.portal-detail]="!!selected">
   <div class="portal-heading">
     <div>
       <p class="eyebrow">{{ kind === 'staff' ? 'Team portal' : 'Your loan journey' }}</p>
