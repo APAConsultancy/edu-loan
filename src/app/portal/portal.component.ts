@@ -147,6 +147,11 @@ export class PortalComponent implements OnInit {
     this.error = '';
   }
 
+  signOutAndGoHome(): void {
+    this.signOut();
+    this.router.navigate(['/home']);
+  }
+
   verifyMobile(): void {
     this.router.navigate(['/step1']);
   }

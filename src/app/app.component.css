@@ -1,0 +1,19 @@
+ 
+:host.connect-page app-header .main-menu {
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+  padding: 20px 0;
+  background: #fff;
+  box-shadow: 0 2px 18px rgba(27, 91, 112, 0.06);
+}
+
+:host.connect-page app-header .stricky-header {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  :host.connect-page app-header .main-menu {
+    padding: 12px 0;
+  }
+}

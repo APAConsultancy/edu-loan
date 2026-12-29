@@ -3,7 +3,7 @@
     background: url("../../assets/media/banners/hero-banner-2/banner-bg1.png");
     background-size: cover;
     background-position: bottom right;
-    padding-top: 176px;
+    padding-top: 56px;
     padding-bottom: 64px;
 
   .shape-image img {
@@ -287,7 +287,7 @@ select.ng-touched.ng-invalid {
 
 @media (max-width: 600px) {
   .hero-banner-2 {
-    padding-top: 118px;
+    padding-top: 38px;
     padding-bottom: 40px;
   }
   .connect-form-block {

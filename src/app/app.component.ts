@@ -1,5 +1,5 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './common/header/header.component';
 import { FooterComponent } from './common/footer/footer.component';
@@ -10,6 +10,9 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
+  host: {
+    '[class.connect-page]': 'isConnectPage'
+  },
   imports: [RouterOutlet, HeaderComponent, FooterComponent,CommonModule ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
@@ -17,10 +20,13 @@ import { CommonModule } from '@angular/common';
 export class AppComponent {
   title = 'The Unifund';
    hideLayout = false;
-    constructor(private router: Router, @Inject(PLATFORM_ID) platformId: Object) {
+   isConnectPage = false;
+    constructor(private router: Router, @Inject(PLATFORM_ID) platformId: Object, @Inject(DOCUMENT) private document: Document) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.hideLayout = false;
+        this.isConnectPage = event.urlAfterRedirects.includes('/connect');
+        this.document.body.classList.toggle('connect-page', this.isConnectPage);
         if (isPlatformBrowser(platformId)) {
           window.setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }), 0);
         }
