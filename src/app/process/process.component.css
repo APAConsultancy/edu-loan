@@ -12,6 +12,11 @@
   padding-bottom: 60px;
 }
 
+/* Embedded on the home page there is no header to clear */
+:host-context(.home-process) .process-page {
+  padding-top: 24px;
+}
+
 .image-container {
   grid-column: 2;
   grid-row: 1 / span 4;

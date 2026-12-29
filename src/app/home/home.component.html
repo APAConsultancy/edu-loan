@@ -1,14 +1,6 @@
 <!-- Hero Banner Start -->
 <section class="hero-banner-1">
     <div class="container">
-      <div class="icons">
-        <img src="assets/media/shapes/ukflag.png" alt="" width="40" height="40" loading="eager" decoding="async" class="dollar wow zoomIn" data-wow-delay="400ms">
-        <img src="assets/media/shapes/australia.png" alt="" width="40" height="40" loading="eager" decoding="async" class="mic wow zoomIn" data-wow-delay="500ms">
-        <img src="assets/media/shapes/usflag.png" alt="" width="40" height="40" loading="eager" decoding="async" class="light wow zoomIn" data-wow-delay="600ms">
-        <img src="assets/media/shapes/canada.png" alt="" width="40" height="40" loading="eager" decoding="async" class="camera wow zoomIn" data-wow-delay="700ms">
-        <img src="assets/media/shapes/germany.png" alt="" width="40" height="40" loading="eager" decoding="async" class="light wow zoomIn" data-wow-delay="600ms">
-        <img src="assets/media/shapes/india.png" alt="" width="40" height="40" loading="eager" decoding="async" class="camera wow zoomIn" data-wow-delay="700ms">
-      </div>
       <div class="content">
         <div class="text_block wow fadeInUp" data-wow-delay="800ms">
           <div class="row">
@@ -20,13 +12,15 @@
              
               <div class="hero-journey-actions mb-48">
                 <a routerLink="/step1" routerLinkActive="active" class="educate-btn primary-journey-link"><span class="educate-btn__curve"></span>Start Your Loan Journey Now</a>
-                <!-- <a routerLink="/connect" class="quick-journey-link" aria-label="Start your quick education loan journey. Just 60 seconds to get started.">
+                <!-- The quick enquiry CTA lives in the header, alongside Apply Now.
+                <a routerLink="/connect" class="quick-journey-link" aria-label="Start a quick education loan enquiry">
                   <span class="quick-journey-main">
                     <i class="fal fa-clock quick-journey-icon" aria-hidden="true"></i>
                     <span class="quick-journey-copy">Start a quick education loan enquiry</span>
                     <i class="fal fa-arrow-right quick-journey-arrow" aria-hidden="true"></i>
                   </span>
-                </a> -->
+                </a>
+                -->
               </div>
               <div>
               <h5>Get an introduction of your education loan journey</h5>
@@ -42,7 +36,18 @@
         </div>
       </div>
      
-      <img src="assets/media/banners/hero-banner-1/main-img.png" alt="Student preparing for an education loan" width="406" height="587" fetchpriority="high" decoding="async" class="main-img">
+      <!-- Flags are positioned relative to the student so the arc stays intact at every width -->
+      <div class="hero-stage">
+        <div class="hero-flags" aria-hidden="true">
+          <img src="assets/media/shapes/australia.png" alt="" class="flag flag-australia wow zoomIn" data-wow-delay="400ms">
+          <img src="assets/media/shapes/canada.png" alt="" class="flag flag-canada wow zoomIn" data-wow-delay="500ms">
+          <img src="assets/media/shapes/germany.png" alt="" class="flag flag-germany wow zoomIn" data-wow-delay="600ms">
+          <img src="assets/media/shapes/ukflag.png" alt="" class="flag flag-uk wow zoomIn" data-wow-delay="400ms">
+          <img src="assets/media/shapes/usflag.png" alt="" class="flag flag-usa wow zoomIn" data-wow-delay="500ms">
+          <img src="assets/media/shapes/india.png" alt="" class="flag flag-india wow zoomIn" data-wow-delay="600ms">
+        </div>
+        <img src="assets/media/banners/hero-banner-1/main-img.png" alt="Student preparing for an education loan" width="406" height="587" fetchpriority="high" decoding="async" class="main-img">
+      </div>
     </div>
   </section>
   <!-- Hero Banner End -->
