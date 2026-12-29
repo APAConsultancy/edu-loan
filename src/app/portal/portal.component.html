@@ -41,12 +41,6 @@
           <h1>My Loan Journey</h1>
           <p>Manage and track your education loan enquiries, all in one place.</p>
         </div>
-        <div class="journey-header-actions" *ngIf="kind === 'lead'">
-          <button type="button" class="journey-header-signout" (click)="signOutAndGoHome()">
-            <i class="fal fa-sign-out-alt" aria-hidden="true"></i>
-            <span>Sign out</span>
-          </button>
-        </div>
         <img src="assets/media/backgrounds/boy1.png" alt="" class="journey-hero-illustration" aria-hidden="true">
       </div>
 
@@ -75,10 +69,16 @@
             <h2>My Enquiries</h2>
             <p>Select an enquiry to view details, track progress or message our team.</p>
           </div>
-          <button type="button" class="journey-new-button" (click)="startFresh()">
-            <i class="fal fa-plus" aria-hidden="true"></i>
-            <span>Start A New Enquiry</span>
-          </button>
+          <div class="journey-list-actions">
+            <button type="button" class="journey-new-button" (click)="startFresh()">
+              <i class="fal fa-plus" aria-hidden="true"></i>
+              <span>Start A New Enquiry</span>
+            </button>
+            <button type="button" class="journey-signout-button" (click)="signOutAndGoHome()">
+              <i class="fal fa-sign-out-alt" aria-hidden="true"></i>
+              <span>Sign out</span>
+            </button>
+          </div>
         </div>
         <div class="lead-filters journey-filters" aria-label="Enquiry filters">
           <div class="filter-search">
