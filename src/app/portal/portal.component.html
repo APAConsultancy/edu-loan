@@ -1,5 +1,5 @@
 <main class="portal" [class.portal-auth]="!signedIn" [class.portal-journey]="kind === 'lead' && !selected" [class.portal-detail]="!!selected">
-  <div class="portal-heading">
+  <div class="portal-heading" *ngIf="!(kind === 'lead' && !signedIn)">
     <div>
       <p class="eyebrow">{{ kind === 'staff' ? 'Team portal' : 'Your loan journey' }}</p>
       <h1>{{ kind === 'staff' ? 'Manage enquiries' : 'Track your enquiries' }}</h1>
@@ -17,10 +17,38 @@
   <p *ngIf="error" class="alert error" role="alert">{{ error }}</p>
   <p *ngIf="notice" class="alert notice" role="status">{{ notice }}</p>
 
-  <section *ngIf="!signedIn && kind === 'lead'" class="panel auth">
-    <h2>Verify your mobile number</h2>
-    <p>Verify your mobile number to view and track your enquiries.</p>
-    <button type="button" class="educate-btn" (click)="verifyMobile()"><span class="educate-btn__curve"></span>Verify mobile number</button>
+  <section *ngIf="!signedIn && kind === 'lead'" class="status-login-card">
+    <div class="status-login-copy">
+      <p class="status-login-eyebrow">Education loan application</p>
+      <h2>Check your application status</h2>
+      <p>Enter your registered mobile number to securely view and track your enquiry.</p>
+      <form class="status-login-form" (ngSubmit)="statusOtpSent ? verifyStatusOtp() : verifyMobile()" autocomplete="off">
+        <label for="status-mobile">Mobile number</label>
+        <input id="status-mobile" name="status-mobile" type="tel" inputmode="numeric" maxlength="10"
+               [disabled]="statusBusy || statusOtpSent"
+               [(ngModel)]="statusMobile" placeholder="Enter 10-digit mobile number">
+
+        <ng-container *ngIf="statusOtpSent">
+          <label for="status-otp">Enter OTP</label>
+          <div class="status-otp-input">
+            <ng-otp-input (onInputChange)="onStatusOtpChange($event)"
+                          [config]="statusOtpConfig"
+                          [disabled]="statusBusy"></ng-otp-input>
+          </div>
+          <button type="button" class="status-change-number" (click)="changeStatusNumber()">Change number</button>
+        </ng-container>
+
+        <p *ngIf="statusNotice" class="status-login-notice" role="status">{{ statusNotice }}</p>
+        <p *ngIf="statusError" class="status-login-error" role="alert">{{ statusError }}</p>
+        <button type="submit" class="status-login-button" [disabled]="statusBusy">
+          {{ statusOtpSent ? 'Verify OTP' : 'Get OTP' }}
+          <i class="fal fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
+    <div class="status-login-art" aria-hidden="true">
+      <img src="assets/media/backgrounds/application_status_2_transparent.png" alt="">
+    </div>
   </section>
 
   <section *ngIf="!signedIn && kind === 'staff'" class="panel auth">

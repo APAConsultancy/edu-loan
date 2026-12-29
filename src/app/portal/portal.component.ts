@@ -3,13 +3,14 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgOtpInputModule } from 'ng-otp-input';
 import { SessionService } from '../common/services/session.service';
 import { Employee, Lead, LeadMessage, PortalKind, PortalService, StatusHistory } from './portal.service';
 
 @Component({
   selector: 'app-portal',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, NgOtpInputModule],
   templateUrl: './portal.component.html',
   styleUrl: './portal.component.css'
 })
@@ -41,7 +42,21 @@ export class PortalComponent implements OnInit {
   assignmentFilter = '';
   staffMetricFilter = '';
   private filterTimer: ReturnType<typeof setTimeout> | null = null;
+  statusMobile = '';
+  statusOtp = '';
+  statusOtpSent = false;
+  statusBusy = false;
+  statusError = '';
+  statusNotice = '';
   staffMetrics = { total: 0, new: 0, inProgress: 0, completed: 0 };
+  statusOtpConfig = {
+    allowNumbersOnly: true,
+    length: 5,
+    isPasswordInput: false,
+    disableAutoFocus: false,
+    placeholder: '',
+    inputStyles: { width: '48px', height: '48px' }
+  };
 
   constructor(
     private route: ActivatedRoute,
@@ -255,7 +270,67 @@ export class PortalComponent implements OnInit {
   }
 
   verifyMobile(): void {
-    this.router.navigate(['/step1']);
+    this.statusError = '';
+    this.statusNotice = '';
+    const phone = this.statusMobile.replace(/\D/g, '');
+    if (!/^[0-9]{10}$/.test(phone)) {
+      this.statusError = 'Enter a valid 10-digit mobile number.';
+      return;
+    }
+    this.statusBusy = true;
+    this.portal.requestSmsCode(phone).subscribe({
+      next: () => {
+        this.statusMobile = phone;
+        this.statusOtpSent = true;
+        this.statusBusy = false;
+        this.statusNotice = 'OTP sent to your mobile number.';
+      },
+      error: error => {
+        this.statusBusy = false;
+        this.statusError = error instanceof HttpErrorResponse && typeof error.error?.message === 'string'
+          ? error.error.message : 'Unable to send OTP. Please try again.';
+      }
+    });
+  }
+
+  verifyStatusOtp(): void {
+    this.statusError = '';
+    const otp = this.statusOtp.replace(/\D/g, '');
+    if (!/^[0-9]{5}$/.test(otp)) {
+      this.statusError = 'Enter the 5-digit OTP.';
+      return;
+    }
+    this.statusBusy = true;
+    this.portal.verifySmsCode(this.statusMobile, otp).subscribe({
+      next: result => {
+        this.portal.setToken('lead', result.token);
+        this.session.setItem('portal-sms-phone', this.statusMobile);
+        this.statusBusy = false;
+        this.statusOtp = '';
+        this.statusOtpSent = false;
+        this.signedIn = true;
+        this.loadLeads();
+        this.loadStaffOptions();
+      },
+      error: error => {
+        this.statusBusy = false;
+        this.statusError = error instanceof HttpErrorResponse && typeof error.error?.message === 'string'
+          ? error.error.message : 'Invalid OTP. Please try again.';
+      }
+    });
+  }
+
+  onStatusOtpChange(otp: string): void {
+    if (otp.length !== this.statusOtpConfig.length) return;
+    this.statusOtp = otp;
+    this.verifyStatusOtp();
+  }
+
+  changeStatusNumber(): void {
+    this.statusOtpSent = false;
+    this.statusOtp = '';
+    this.statusError = '';
+    this.statusNotice = '';
   }
 
   startFresh(): void {
