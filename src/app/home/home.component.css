@@ -526,6 +526,38 @@
   }
 }
 
+@media (max-width: 575px) {
+  .hero-banner-1 {
+    height: 1080px;
+  }
+
+  .hero-banner-1 .content .text_block {
+    padding-top: 112px;
+  }
+
+  .hero-banner-1 .content .text_block .row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 330px;
+  }
+
+  .hero-banner-1 .main-img {
+    right: 8px;
+    bottom: 0;
+    width: 220px;
+  }
+
+  .hero-banner-1 .video-btn {
+    width: 180px !important;
+    margin: 24px 0 0 !important;
+  }
+
+  .hero-banner-1 .text_block h5 {
+    max-width: 230px;
+    line-height: 1.35;
+  }
+}
+
 @media (max-width: 767px) {
   .courses-slider.marquee {
     overflow-x: auto;
