@@ -6452,3 +6452,10 @@ a{text-decoration:none !important}
   .journey-step-header .headingtext { font-size: 18px; }
   .transition-text { font-size: 18px; }
 }
+/* Existing-enquiry choice dialog */
+.enquiry-choice-panel .mat-mdc-dialog-container,
+.enquiry-choice-panel .mat-mdc-dialog-surface {
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(31, 77, 96, 0.22);
+  overflow: hidden;
+}

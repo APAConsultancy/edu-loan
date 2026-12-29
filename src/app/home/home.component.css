@@ -72,9 +72,9 @@
 
   .hero-journey-actions {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
-    flex-wrap: wrap;
   }
 
   .primary-journey-link {
@@ -86,60 +86,79 @@
 
   .quick-journey-link {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 330px;
-    min-height: 58px;
-    padding: 8px 12px 8px 8px;
-    color: #17333d;
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    max-width: 420px;
+    min-height: 44px;
+    margin-top: 2px;
+    padding: 2px 0;
+    color: #087c9d;
     text-decoration: none;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(10, 166, 215, 0.55);
-    border-radius: 8px;
-    box-shadow: 0 8px 22px rgba(0, 91, 120, 0.10);
-    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transition: color 200ms ease;
   }
 
-  .quick-journey-link:hover,
-  .quick-journey-link:focus-visible {
-    color: #17333d;
-    border-color: #0aa6d7;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0, 91, 120, 0.16);
+  .quick-journey-main {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
   }
 
-  .quick-journey-link:focus-visible {
-    outline: 3px solid rgba(10, 166, 215, 0.35);
-    outline-offset: 3px;
+  .quick-journey-copy {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .quick-journey-icon,
+  .quick-journey-arrow {
+    flex: 0 0 auto;
+    color: #0aa6d7;
+    font-size: 18px;
   }
 
   .quick-journey-icon {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #e5f6fb;
-    color: #087c9d;
-  }
-
-  .quick-journey-link strong {
-    display: block;
-    max-width: 235px;
-    font-size: 12.5px;
-    line-height: 1.25;
-  }
-
-  .quick-journey-link small {
-    display: block;
-    margin-top: 3px;
-    color: #607278;
-    font-size: 11px;
+    width: 20px;
+    text-align: center;
   }
 
   .quick-journey-arrow {
-    margin-left: auto;
+    margin-left: 2px;
+    transition: transform 200ms ease, color 200ms ease;
+  }
+
+  .quick-journey-support {
+    margin-left: 27px;
+    margin-top: 1px;
+    color: #607278;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .quick-journey-link:hover {
+    color: #087c9d;
+  }
+
+  .quick-journey-link:hover .quick-journey-icon,
+  .quick-journey-link:hover .quick-journey-arrow {
+    color: #087c9d;
+  }
+
+  .quick-journey-link:hover .quick-journey-arrow {
+    transform: translateX(4px);
+  }
+
+  .quick-journey-link:focus-visible {
+    outline: 3px solid rgba(10, 166, 215, 0.38);
+    outline-offset: 5px;
+    border-radius: 3px;
+  }
+
+  .quick-journey-link:active {
     color: #087c9d;
   }
 
@@ -455,7 +474,7 @@
   .hero-journey-actions {
     display: grid;
     grid-template-columns: 1fr;
-    align-items: stretch;
+    align-items: start;
     gap: 10px;
   }
   .primary-journey-link {
@@ -468,7 +487,18 @@
   .quick-journey-link {
     width: 100%;
     max-width: 360px;
-    margin: 0 auto;
+    margin: 2px 0 0;
+  }
+  .quick-journey-main {
+    width: 100%;
+  }
+  .quick-journey-copy {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .quick-journey-arrow {
+    margin-left: auto;
   }
   .home-features .row + .row { margin-top: 24px; }
   .circle-container { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 14px; }
@@ -518,6 +548,11 @@
   .courses-slider .marquee-content,
   .marquee-content {
     animation: none;
+  }
+  .quick-journey-link,
+  .quick-journey-arrow,
+  .quick-journey-icon {
+    transition: none;
   }
   .wow {
     animation-duration: .01ms !important;

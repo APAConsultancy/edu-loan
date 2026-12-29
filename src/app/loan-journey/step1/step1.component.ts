@@ -131,7 +131,11 @@ export class Step1Component implements OnInit {
           return;
         }
         this.dialog.open(LeadChoiceDialogComponent, {
-          data: open, disableClose: true, width: '520px', maxWidth: 'calc(100vw - 32px)'
+          data: open,
+          disableClose: true,
+          width: '760px',
+          maxWidth: 'calc(100vw - 32px)',
+          panelClass: 'enquiry-choice-panel'
         }).afterClosed().subscribe(choice => {
           if (choice === 'track') {
             this.trackEnquiries();
