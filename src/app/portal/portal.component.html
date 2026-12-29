@@ -285,18 +285,28 @@
         </div>
         <div *ngIf="kind === 'staff'" class="detail-staff-controls">
           <h3>Staff controls</h3>
-          <label for="status">Update status</label>
-          <select id="status" [(ngModel)]="selectedStatus">
-            <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
-          </select>
-          <button type="button" class="educate-btn" [disabled]="busy || !selectedStatus" (click)="updateStatus()">Update status</button>
-          <ng-container *ngIf="admin">
-            <label for="employee">Assign employee</label>
-            <select id="employee" [(ngModel)]="selectedEmployee">
-              <option value="">Unassigned</option>
-              <option *ngFor="let employee of employees" [value]="employee.Id">{{ employee.DisplayName }}</option>
+          <div class="staff-control-row">
+            <label for="status">Update status</label>
+            <select id="status" [(ngModel)]="selectedStatus">
+              <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
             </select>
-            <button type="button" class="educate-btn sec-2" [disabled]="busy" (click)="assign()">Save assignment</button>
+            <button type="button" class="staff-control-button primary" [disabled]="busy || !selectedStatus" (click)="updateStatus()">
+              <i class="fal fa-check" aria-hidden="true"></i>
+              <span>Update status</span>
+            </button>
+          </div>
+          <ng-container *ngIf="admin">
+            <div class="staff-control-row">
+              <label for="employee">Assign employee</label>
+              <select id="employee" [(ngModel)]="selectedEmployee">
+                <option value="">Unassigned</option>
+                <option *ngFor="let employee of employees" [value]="employee.Id">{{ employee.DisplayName }}</option>
+              </select>
+              <button type="button" class="staff-control-button secondary" [disabled]="busy" (click)="assign()">
+                <i class="fal fa-user-plus" aria-hidden="true"></i>
+                <span>Save assignment</span>
+              </button>
+            </div>
           </ng-container>
         </div>
       </section>

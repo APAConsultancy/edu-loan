@@ -315,11 +315,16 @@
 .detail-information dl{display:grid;grid-template-columns:minmax(90px,.7fr) minmax(0,1.3fr);gap:7px 12px;margin:0}
 .detail-information dt{color:#607278;font-size:12px}
 .detail-information dd{margin:0;color:#26343a;font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.detail-staff-controls{grid-column:1/-1;display:grid;grid-template-columns:140px minmax(160px,1fr) 150px;gap:8px 12px;align-items:end}
-.detail-staff-controls h3{grid-column:1/-1;margin-bottom:2px}
-.detail-staff-controls label{grid-column:1;font-size:12px}
-.detail-staff-controls select{height:42px}
-.detail-staff-controls .educate-btn{min-height:42px;width:100%}
+.detail-staff-controls{grid-column:1/-1;display:grid;gap:10px}
+.detail-staff-controls h3{margin-bottom:2px}
+.staff-control-row{display:grid;grid-template-columns:120px minmax(180px,1fr) 190px;align-items:center;gap:12px}
+.staff-control-row label{margin:0;color:#52646a;font-size:13px;font-weight:700}
+.staff-control-row select{height:46px;min-width:0;border:1px solid #b9c8cd;border-radius:8px;background:#fff;padding:0 12px;color:#26343a}
+.staff-control-button{height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-size:14px;font-weight:750;white-space:nowrap;cursor:pointer}
+.staff-control-button.primary{border:1px solid #397fc2;background:#397fc2;color:#fff}
+.staff-control-button.secondary{border:1.5px solid #397fc2;background:#fff;color:#397fc2}
+.staff-control-button:disabled{opacity:.55;cursor:not-allowed}
+.staff-control-button:focus-visible{outline:3px solid rgba(10,166,215,.38);outline-offset:3px}
 .detail-messages{padding:0 24px 22px}
 .message-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .message-heading h3{margin:0;color:#26343a;font-size:18px}
@@ -413,9 +418,8 @@
 @media(max-width:900px){
 .detail-page{border-radius:12px}
 .detail-information{grid-template-columns:minmax(0,1fr)}
-.detail-staff-controls{grid-template-columns:1fr}
-.detail-staff-controls h3,.detail-staff-controls label{grid-column:1}
-.detail-staff-controls select,.detail-staff-controls .educate-btn{grid-column:1}
+.staff-control-row{grid-template-columns:minmax(110px,.7fr) minmax(180px,1.3fr)}
+.staff-control-row .staff-control-button{grid-column:1/-1;width:100%}
 .detail-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px){
@@ -443,6 +447,9 @@
 .progress-step strong{min-height:46px;font-size:11px}
 .progress-step small{font-size:9px}
 .detail-information{padding:0 12px 14px}
+.staff-control-row{grid-template-columns:1fr;gap:7px}
+.staff-control-row label{font-size:12px}
+.staff-control-row select,.staff-control-row .staff-control-button{width:100%}
 .detail-messages{padding:0 12px 16px}
 .message-list article header{flex-direction:column;gap:2px}
 .message-refresh{font-size:12px}
