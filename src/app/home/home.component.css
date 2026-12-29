@@ -312,6 +312,62 @@
     margin-right: 20px;
   }
 
+  .home-partner-carousel {
+    position: relative;
+    padding-top: 46px;
+    padding-bottom: 46px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 15% 50%, rgba(10, 166, 215, .10), transparent 32%),
+      linear-gradient(90deg, #f3fbfd 0%, #fff 50%, #f3fbfd 100%);
+  }
+
+  .home-partner-carousel::before,
+  .home-partner-carousel::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: min(9vw, 120px);
+    pointer-events: none;
+  }
+
+  .home-partner-carousel::before {
+    left: 0;
+    background: linear-gradient(90deg, #f3fbfd 0%, rgba(243, 251, 253, 0) 100%);
+  }
+
+  .home-partner-carousel::after {
+    right: 0;
+    background: linear-gradient(270deg, #f3fbfd 0%, rgba(243, 251, 253, 0) 100%);
+  }
+
+  .home-partner-carousel .brands-slider {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-partner-carousel .brand img {
+    display: block;
+    max-width: 150px;
+    max-height: 64px;
+    object-fit: contain;
+    filter: saturate(.96);
+  }
+
+  @media (max-width: 575px) {
+    .home-partner-carousel {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    .home-partner-carousel .brand img {
+      max-width: 120px;
+      max-height: 54px;
+    }
+  }
+
   .course__card {
     flex: 0 0 auto;
     margin-right: 20px;
@@ -401,15 +457,114 @@
 @media (min-width: 1200px) {
   .hero-banner-1 { height: auto; }
   .hero-banner-1 .content .text_block { padding-top: 150px; padding-bottom: 40px; }
-  .hero-banner-1 .main-img { bottom: 24px; }
   .home-features { padding-top: 40px; }
   .home-features .section-title { margin-bottom: 32px; }
+}
+
+/* The student and flag arc scale as one unit. Phones: in the page flow, centred below the content */
+.hero-stage {
+  position: relative;
+  width: min(56vw, 280px);
+  aspect-ratio: 406 / 587;
+  margin: 0 auto;
+  z-index: 20;
+}
+
+.hero-banner-1 .hero-stage .main-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Three mirrored pairs on one circular arc around the student */
+.flag {
+  --size: 36px;
+  position: absolute;
+  z-index: 30;
+  width: calc(var(--size) * var(--flag-scale, 1) * var(--padding-ratio));
+  max-width: none;
+  translate: -50% -50%;
+}
+
+.flag-australia { --size: 32px; --padding-ratio: 1.43; left: 17%; top: 14%; }
+.flag-uk        { --size: 32px; --padding-ratio: 1.43; left: 83%; top: 14%; }
+.flag-canada    { --padding-ratio: 2.08; left: -2%; top: 29%; }
+.flag-usa       { --padding-ratio: 1.25; left: 102%; top: 29%; }
+.flag-germany   { --size: 40px; --padding-ratio: 1; left: -9%; top: 48%; }
+.flag-india     { --size: 40px; --padding-ratio: 1.11; left: 109%; top: 48%; }
+
+.hero-banner-1 .title,
+.hero-tagline,
+.hero-banner-1 .text_block h5 { text-wrap: balance; }
+
+@media (max-width: 360px) {
+  .primary-journey-link { font-size: 14px; padding-left: 12px; padding-right: 12px; }
+}
+
+/* Keeps the background's decorative artwork from being cut in half at the screen edge */
+@media (min-width: 481px) and (max-width: 767px) {
+  .hero-banner-1 { background-position: 42% bottom; }
+}
+
+/* Tablet and up: beside the text, capped so it always starts below the header */
+@media (min-width: 768px) {
+  .hero-stage {
+    position: absolute;
+    right: 7%;
+    bottom: 0;
+    width: auto;
+    height: min(48vw, calc(100% - 120px));
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero-banner-1 { height: auto; }
+  .hero-banner-1 .content .text_block { padding-top: 120px; padding-bottom: 40px; }
+  .hero-banner-1 .content .text_block .row > [class*="col-"] { width: 52%; }
+  .hero-tagline { font-size: clamp(16px, 2.2vw, 22px); }
+  .hero-banner-1 .text_block .video-btn { width: 200px; margin-top: 12px; }
+}
+
+@media (min-width: 1200px) {
+  .hero-stage { right: 13%; height: min(587px, calc(100% - 120px)); }
+}
+
+/* Stays aligned with the page content on very wide screens */
+@media (min-width: 1400px) {
+  .hero-stage { right: max(14%, calc(50% - 680px)); }
 }
 
 .home-features p,
 .course__category__card_text p,
 .course__card__content p {
   color: #40545a;
+}
+
+/* Section headings stay centred when they wrap */
+.section-title:has(h4) { justify-content: center; }
+.section-title h4 { text-align: center; }
+
+/* Tablets: one even grid of feature cards and resource cards, with no orphan rows */
+@media (min-width: 576px) and (max-width: 1199px) {
+  .home-features .container { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 24px; }
+  .home-features .section-title { width: 100%; }
+  .home-features .row { display: contents; }
+  .home-features .feature__card { height: 100%; margin-bottom: 0 !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .resource-kit-grid > [class*="col-"] { width: 33.333%; }
+}
+
+@media (max-width: 991px) {
+  .discount_banner .discount_countdown { height: 180px; }
+  .discount_banner .discount_countdown .countdown { justify-content: center; }
+}
+
+@media (max-width: 767px) {
+  .home-features { padding-bottom: 24px; }
 }
 
 .home-tools .section-title {
@@ -461,33 +616,39 @@
 .text-block:focus-visible { outline: 2px solid #0a789a; outline-offset: 3px; }
 
 @media (max-width: 767px) {
-  .hero-tagline { font-size: 19px; }
-  .hero-banner-1 .content .text_block {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
+  /* Height follows the content so no empty space is left above the student */
+  .hero-banner-1 { height: auto; }
+  .hero-banner-1 .content .text_block { padding: 142px 4px 0; }
   .hero-banner-1 .title {
-    max-width: 360px;
-    font-size: 36px;
-    line-height: 1.08;
+    font-size: clamp(22px, 7.4vw, 36px);
+    line-height: 1.15;
   }
+  /* The template hides heading breaks on phones; keep the two-line slogan */
+  .hero-banner-1 .title br { display: block; }
+  .hero-tagline { font-size: clamp(14px, 4.2vw, 19px); }
+  .hero-banner-1 .text_block h5 { font-size: 16px; line-height: 1.4; }
+  .hero-banner-1 .text_block .video-btn { width: 120px; margin-top: 12px; }
+  .hero-flags { --flag-scale: .85; }
+  .hero-stage { margin-top: 44px; }
   .hero-journey-actions {
     display: grid;
     grid-template-columns: 1fr;
     align-items: start;
     gap: 10px;
+    margin-bottom: 24px !important;
   }
   .primary-journey-link {
     width: 100%;
     min-width: 0;
     max-width: 360px;
     text-align: center;
-    margin: 0 auto;
   }
   .quick-journey-link {
     width: 100%;
     max-width: 360px;
+    min-height: 44px;
     margin: 2px 0 0;
+    padding: 8px 0;
   }
   .quick-journey-main {
     width: 100%;
@@ -501,6 +662,9 @@
     margin-left: auto;
   }
   .home-features .row + .row { margin-top: 24px; }
+}
+
+@media (max-width: 991px) {
   .circle-container { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 14px; }
   .center-image { grid-column: 1 / -1; grid-row: 1; }
   .center-image img { max-height: 220px; }
@@ -511,50 +675,15 @@
 
 @media (max-width: 480px) {
   .circle-container { grid-template-columns: minmax(0, 1fr); }
-  .hero-banner-1 .title {
-    max-width: 310px;
-    font-size: 32px;
-  }
   .resource-kit-grid [class*="col-"] {
     display: block;
   }
+  .hero-flags { --flag-scale: .75; }
   .resource-kit-grid .course__category__card_1 {
     min-height: 0;
   }
   .resource-kit-grid .course__category__card_text {
     min-height: 0;
-  }
-}
-
-@media (max-width: 575px) {
-  .hero-banner-1 {
-    height: 1080px;
-  }
-
-  .hero-banner-1 .content .text_block {
-    padding-top: 112px;
-  }
-
-  .hero-banner-1 .content .text_block .row > [class*="col-"] {
-    width: 100%;
-    max-width: 100%;
-    padding-bottom: 330px;
-  }
-
-  .hero-banner-1 .main-img {
-    right: 8px;
-    bottom: 0;
-    width: 220px;
-  }
-
-  .hero-banner-1 .video-btn {
-    width: 180px !important;
-    margin: 24px 0 0 !important;
-  }
-
-  .hero-banner-1 .text_block h5 {
-    max-width: 230px;
-    line-height: 1.35;
   }
 }
 

@@ -167,11 +167,23 @@
 
 @media (max-width: 1199px) {
   .header-quick-link {
-    display: none;
+    display: inline-flex;
   }
 
   .application-status-link {
     min-height: 40px;
+  }
+
+  @media (max-width: 767px) {
+    .header-quick-link {
+      min-height: 30px;
+      margin-top: 3px;
+      font-size: 11px;
+    }
+
+    .header-quick-link i {
+      font-size: 12px;
+    }
   }
 }
 
