@@ -20,4 +20,14 @@ describe('CommunityComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('links the Facebook Join Now action to the official page', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      '[aria-label="Join The UniFund on Facebook"]'
+    );
+
+    expect(link.href).toContain('facebook.com/profile.php?id=61577865923613');
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toContain('noopener');
+  });
 });

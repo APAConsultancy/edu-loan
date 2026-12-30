@@ -128,7 +128,7 @@ export class PortalComponent implements OnInit {
   }
 
   isNew(lead: Lead): boolean {
-    return lead.AssignedStaffId == null || lead.Status === 'New enquiry';
+    return !this.isClosed(lead) && (lead.AssignedStaffId == null || lead.Status === 'New enquiry');
   }
 
   applyFilters(): void {
@@ -184,31 +184,90 @@ export class PortalComponent implements OnInit {
   }
 
   exportLeadsCsv(): void {
-    if (!isPlatformBrowser(this.platformId) || !this.filteredStaffLeads.length) return;
-    const headers = ['Enquiry ID', 'Name', 'Status', 'University / Study', 'Country', 'Phone', 'Email', 'Assigned To', 'Created'];
-    const rows = this.filteredStaffLeads.map(lead => [
-      lead.Id,
-      lead.Name || '',
-      lead.Status,
-      lead.UniversityName || lead.Country || 'Education loan enquiry',
-      lead.Country || '',
-      lead.PhoneNumber || '',
-      lead.Email || '',
-      lead.AssignedStaffName || 'Unassigned',
-      lead.CreatedDate ? new Date(lead.CreatedDate).toISOString().slice(0, 10) : ''
-    ]);
-    const csv = [headers, ...rows]
-      .map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(','))
-      .join('\r\n');
-    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `unifund-enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+    if (!isPlatformBrowser(this.platformId)) return;
+    const params = new URLSearchParams({
+      search: this.search.trim(),
+      status: this.statusFilter,
+      assignment: this.assignmentFilter
+    });
+    this.busy = true;
+    this.error = '';
+    this.portal.get<{ data: Lead[] }>(this.kind, `/export?${params.toString()}`).subscribe({
+      next: result => {
+        const leads = result.data.filter(lead => {
+          if (this.staffMetricFilter === 'completed') return this.isClosed(lead);
+          if (this.staffMetricFilter === 'in-progress') return !this.isNew(lead) && !this.isClosed(lead);
+          return true;
+        });
+        const headers = [
+          'Enquiry ID', 'Enquiry Source', 'Name', 'Phone', 'Additional Phone', 'Email', 'Permanent City',
+          'Pincode', 'City', 'State', 'Target Intake', 'Gender', 'Date of Birth',
+          'Admission Status', 'Country', 'University', 'Degree / Course Type',
+          'Program Name', 'Course Duration (Months)', 'Intake', 'Starting Year',
+          'Starting Month', 'Loan Amount', 'Loan Type', 'Co-applicant Phone',
+          'WhatsApp Phone', 'Approximate Family Income', 'Applied to Other Bank',
+          'Test Results',
+          'Registration Status', 'Heard About Us', 'Application Status',
+          'Assigned Staff', 'Created'
+        ];
+        const rows = leads.map(lead => {
+          return [
+            lead.Id,
+            lead.JourneySource || 'Unknown',
+            lead.Name,
+            lead.PhoneNumber,
+            lead.AdditionPhoneNumber,
+            lead.Email,
+            lead.PermanentCity,
+            lead.PinCode,
+            lead.City,
+            lead.State,
+            lead.TargetIntake,
+            lead.Gender,
+            lead.DateOfbirth,
+            lead.AdmissionStatus || lead.AdminssionStaus,
+            lead.Country,
+            lead.UniversityName,
+            lead.Degree,
+            lead.ProgramName,
+            lead.CourseDurationInMonths,
+            lead.Intake,
+            lead.StartingYear,
+            lead.StartingMonth,
+            lead.LoanAmount,
+            lead.LoanType,
+            lead.CoApplicantPhoneNumber,
+            lead.WhatsAppPhoneNumber,
+            lead.ApproxFamilyIncome,
+            lead.AppliedOtherBank,
+            lead.TestResults,
+            lead.RegistrationStatus,
+            lead.HearAboutUsFrom,
+            lead.Status,
+            lead.AssignedStaffName || 'Unassigned',
+            lead.CreatedDate
+          ];
+        });
+        const csv = [headers, ...rows]
+          .map(row => row.map(value => {
+            const text = String(value ?? '');
+            const safe = /^[=+@-]/.test(text) ? `'${text}` : text;
+            return `"${safe.replace(/"/g, '""')}"`;
+          }).join(','))
+          .join('\r\n');
+        const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `unifund-enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        this.busy = false;
+      },
+      error: error => this.fail(error)
+    });
   }
 
   private loadStaffOptions(): void {

@@ -55,6 +55,9 @@ describe('Step8Component', () => {
     component.onSubmit();
 
     expect(saveCustomerDetails).toHaveBeenCalledTimes(1);
+    expect(saveCustomerDetails.calls.mostRecent().args[0]).toEqual(jasmine.objectContaining({
+      TestResults: []
+    }));
     expect(JSON.parse(setItem.calls.mostRecent().args[1]).cityName).toBe('Delhi');
     expect(startTransition).not.toHaveBeenCalled();
     saveResult.next({ success: true });

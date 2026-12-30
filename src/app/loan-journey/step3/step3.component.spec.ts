@@ -50,4 +50,20 @@ describe('Step3Component', () => {
     expect(setItem).toHaveBeenCalledWith('testScores', JSON.stringify(component.testScores));
     expect(startTransition).toHaveBeenCalledTimes(1);
   });
+
+  it('accepts integer and two-decimal test scores', () => {
+    expect(component.isValidScore('0')).toBeTrue();
+    expect(component.isValidScore('7')).toBeTrue();
+    expect(component.isValidScore('320')).toBeTrue();
+    expect(component.isValidScore('7.5')).toBeTrue();
+    expect(component.isValidScore('99.99')).toBeTrue();
+  });
+
+  it('rejects scores that cannot fit the decimal contract', () => {
+    expect(component.isValidScore('')).toBeFalse();
+    expect(component.isValidScore('-1')).toBeFalse();
+    expect(component.isValidScore('7.555')).toBeFalse();
+    expect(component.isValidScore('1000')).toBeFalse();
+    expect(component.isValidScore('score')).toBeFalse();
+  });
 });

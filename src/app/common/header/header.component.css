@@ -203,6 +203,10 @@
   }
 }
 
+@media (max-width: 375px) {
+  .main-menu .main-menu__left { gap: 0; }
+}
+
 /* Keep the absolute home hero header out of first-paint route overlap.
    It becomes normal in-flow visual chrome on content pages. */
 body.connect-page app-header .main-menu {
