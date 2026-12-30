@@ -643,7 +643,13 @@
     width: 76px;
     margin-top: 0;
   }
-  .hero-banner-1 .text_block .video-btn .text-vector { width: 76px; }
+  .hero-banner-1 .text_block .video-btn .text-vector {
+    width: 76px;
+    max-width: 76px;
+    animation: rotating 8s linear infinite;
+    transform-origin: center;
+    will-change: transform;
+  }
   .hero-flags { --flag-scale: .85; }
   .hero-stage {
     width: min(50vw, 200px);
@@ -823,8 +829,7 @@
     animation-iteration-count: 1 !important;
     visibility: visible !important;
   }
-  .hero-banner-1 .tag,
-  .hero-banner-1 .text-vector {
+  .hero-banner-1 .tag {
     animation: none !important;
   }
   .text-block { transition: none; }

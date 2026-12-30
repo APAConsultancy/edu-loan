@@ -671,6 +671,15 @@
 .progress-step strong{min-height:46px;font-size:11px}
 .progress-step small{font-size:9px}
 .detail-information{padding:0 12px 14px}
+.detail-information dl { grid-template-columns:minmax(0,1fr); gap:3px 0; }
+.detail-information dt,
+.detail-information dd {
+  min-width:0;
+  width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.detail-information dd { margin-bottom:9px; }
 .staff-control-row{grid-template-columns:1fr;gap:7px}
 .staff-control-row label{font-size:12px}
 .staff-control-row select,.staff-control-row .staff-control-button{width:100%}
