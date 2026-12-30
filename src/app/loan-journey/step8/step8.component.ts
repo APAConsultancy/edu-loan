@@ -192,6 +192,7 @@ export class Step8Component implements OnInit {
     const selectedUniversity = this.sessionService.getItem('selectedUniversity') || '';
     const programDetails = this.sessionService.getItem('programDetails');
     const programValue = programDetails ? JSON.parse(programDetails) : null;
+    const testScores = this.sessionService.getItem('testScores');
     if (!questionnaireFormDetails || !programValue) {
       this.submitError = 'Please complete the previous steps before submitting your application.';
       return;
@@ -224,6 +225,7 @@ export class Step8Component implements OnInit {
       WhatsAppPhoneNumber: this.contactForm.get('whatsappNumber')?.value,
       ApproxFamilyIncome: this.contactForm.get('familyIncome')?.value,
       AppliedOtherBank: questionnaireFormDetails?.appliedOtherBank,
+      TestResults: testScores ? JSON.parse(testScores) : []
     };
     this.sessionService.removeItem('applicationSubmitted');
     this.isSubmitting = true;

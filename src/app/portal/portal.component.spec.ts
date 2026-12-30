@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
-import { throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { SessionService } from '../common/services/session.service';
 import { Lead, PortalService } from './portal.service';
 import { PortalComponent } from './portal.component';
@@ -36,7 +36,7 @@ describe('PortalComponent', () => {
 
   it('asks for mobile verification rather than requesting lead data without a session', () => {
     expect(portal.get).not.toHaveBeenCalled();
-    expect(fixture.nativeElement.textContent).toContain('Verify your mobile number');
+    expect(fixture.nativeElement.textContent).toContain('Check your application status');
     expect(fixture.nativeElement.textContent).not.toContain('Verify your email');
   });
 
@@ -62,5 +62,19 @@ describe('PortalComponent', () => {
     })));
     component.login();
     expect(component.error).toBe('Invalid username or password.');
+  });
+
+  it('requests all matching enquiries for CSV export', () => {
+    component.kind = 'staff';
+    component.search = 'customer';
+    component.statusFilter = 'Loan Approved';
+    portal.get.and.returnValue(of({ data: [] }));
+
+    component.exportLeadsCsv();
+
+    expect(portal.get).toHaveBeenCalledWith(
+      'staff',
+      '/export?search=customer&status=Loan+Approved&assignment='
+    );
   });
 });
