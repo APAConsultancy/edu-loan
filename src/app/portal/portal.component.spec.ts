@@ -74,7 +74,33 @@ describe('PortalComponent', () => {
 
     expect(portal.get).toHaveBeenCalledWith(
       'staff',
-      '/export?search=customer&status=Loan+Approved&assignment='
+      '/export?search=customer&status=Loan+Approved&assignment=&metric='
+    );
+  });
+
+  it('loads status options immediately after staff login', () => {
+    component.kind = 'staff';
+    component.username = 'admin';
+    component.password = 'password';
+    portal.login.and.returnValue(of({
+      token: 'staff-token',
+      user: { id: 1, role: 'admin', name: 'Admin' }
+    }));
+    portal.get.and.returnValue(of({ data: [], hasMore: false }));
+
+    component.login();
+
+    expect(portal.get).toHaveBeenCalledWith('staff', '/statuses');
+  });
+
+  it('sends the completed metric to the API for server-side filtering', () => {
+    component.kind = 'staff';
+    portal.get.and.returnValue(of({ data: [], hasMore: false }));
+    component.filterStaffMetric('completed');
+
+    expect(portal.get).toHaveBeenCalledWith(
+      'staff',
+      '?page=1&search=&status=&assignment=&metric=completed'
     );
   });
 });

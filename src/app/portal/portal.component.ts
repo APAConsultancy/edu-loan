@@ -188,7 +188,8 @@ export class PortalComponent implements OnInit {
     const params = new URLSearchParams({
       search: this.search.trim(),
       status: this.statusFilter,
-      assignment: this.assignmentFilter
+      assignment: this.assignmentFilter,
+      metric: this.staffMetricFilter
     });
     this.busy = true;
     this.error = '';
@@ -299,6 +300,7 @@ export class PortalComponent implements OnInit {
         this.busy = false;
         this.loadLeads();
         this.loadStaffMetrics();
+        this.loadStaffOptions();
       },
       error: error => this.fail(error)
     });
@@ -409,7 +411,8 @@ export class PortalComponent implements OnInit {
       page: page.toString(),
       search: this.search.trim(),
       status: this.statusFilter,
-      assignment: this.assignmentFilter
+      assignment: this.assignmentFilter,
+      metric: this.staffMetricFilter
     });
     this.portal.get<{ data: Lead[]; hasMore: boolean }>(this.kind, `?${params.toString()}`).subscribe({
       next: result => {
