@@ -648,6 +648,19 @@
   .hero-stage {
     width: min(50vw, 200px);
     margin-top: 8px;
+    isolation: isolate;
+  }
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8% -14% -2%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center,
+      rgba(255, 255, 255, .94) 0%,
+      rgba(248, 252, 253, .82) 50%,
+      rgba(248, 252, 253, 0) 78%);
+    pointer-events: none;
   }
   .hero-journey-actions {
     display: grid;
@@ -726,6 +739,17 @@
   .resource-kit-grid .course__category__card_text {
     min-height: 0;
   }
+}
+
+@media (min-width: 380px) and (max-width: 430px) and (min-height: 760px) {
+  .hero-stage {
+    width: min(49vw, 196px);
+    margin-top: 12px;
+  }
+  .hero-stage::before {
+    inset: -12% -18% -3%;
+  }
+  .hero-flags { --flag-scale: .72; }
 }
 
 @media (max-width: 480px) and (max-height: 700px) {
