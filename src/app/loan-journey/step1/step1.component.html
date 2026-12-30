@@ -47,7 +47,7 @@
             </div>
           </div>
 
-          <div class="d-flex justify-content-center flex-wrap gap-3 mb-4">
+          <div class="journey-otp-actions d-flex justify-content-center flex-wrap gap-3 mb-4">
             <button *ngIf="!phoneVerified" type="submit" class="educate-btn sm d-flex" [disabled]="busy || checkingLeads"><span class="educate-btn__curve"></span>{{ showOtpComponent ? 'Resend OTP' : 'Get OTP' }}</button>
             <button *ngIf="showOtpComponent || phoneVerified" type="button" class="educate-btn sm d-flex" [disabled]="busy || checkingLeads" (click)="changeNumber()"><span class="educate-btn__curve"></span>Change number</button>
           </div>

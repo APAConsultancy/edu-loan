@@ -43,6 +43,8 @@ export interface Lead {
   Status: string;
   AssignedStaffId: number | null;
   AssignedStaffName: string | null;
+  LastMessageAt?: string | null;
+  HasNewMessage?: boolean | number | null;
 }
 
 export interface LeadMessage {

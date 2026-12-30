@@ -6409,7 +6409,7 @@ a{text-decoration:none !important}
 }
 
 .journey-mobile-field {
-  width: min(100%, 360px);
+  width: min(100%, 420px);
 }
 
 .journey-step-header {
@@ -6537,3 +6537,7 @@ body.connect-page .hero-banner-2 {
     background: rgba(28, 45, 54, 0.38) !important;
   }
 }
+/* Shared hover sweep for portal action buttons. */
+:is(.journey-new-button,.journey-clear-button,.staff-export-button,.detail-new,.detail-signout,.staff-control-button,.message-refresh,.message-compose button){position:relative;overflow:hidden}
+:is(.journey-new-button,.journey-clear-button,.staff-export-button,.detail-new,.detail-signout,.staff-control-button,.message-refresh,.message-compose button)::before{content:"";position:absolute;top:0;right:-15px;width:33px;height:100%;background:#f6f5f5;opacity:.2;transform:skewX(-22deg);transition:width .5s ease,right .5s ease,transform .5s ease;pointer-events:none}
+:is(.journey-new-button,.journey-clear-button,.staff-export-button,.detail-new,.detail-signout,.staff-control-button,.message-refresh,.message-compose button):hover:not(:disabled)::before{right:0;width:100%;transform:skewX(0)}

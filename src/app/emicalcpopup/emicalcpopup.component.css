@@ -25,8 +25,10 @@
 .range-heading { display: flex; justify-content: space-between; align-items: center; }
 .range-heading strong { color: #087c9d; }
 input[type="range"] { width: 100%; accent-color: #0aa6d7; }
-.calculator-button { width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: #087c9d; color: #fff; font-weight: 800; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; }
-.calculator-button:hover { background: #005b78; color: #fff; }
+.calculator-button { position: relative; overflow: hidden; width: 100%; min-height: 46px; border: 0; border-radius: 5px; background: #0aa6d7; color: #fff; font-weight: 600; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; transition: background .2s ease; }
+.calculator-button:hover { background: #078ab5; color: #fff; }
+.calculator-button::before { content: ""; position: absolute; top: 0; right: -15px; width: 33px; height: 100%; background: #f6f5f5; opacity: .2; transform: skewX(-22deg); transition: width .5s ease, right .5s ease, transform .5s ease; pointer-events: none; }
+.calculator-button:hover::before { right: 0; width: 100%; transform: skewX(0); }
 .emi-right { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f8fcfd; }
 .chart-wrap { width: 210px; height: 210px; margin-bottom: 14px; }
 .emi-results { width: 100%; text-align: center; }

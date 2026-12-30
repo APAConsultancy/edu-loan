@@ -350,52 +350,6 @@
     },
     // Slick Slider
     initializeSlick: function (e) {
-      if ($(".brands-slider").length) {
-        $(".brands-slider").slick({
-          slidesToShow: 6,
-          arrows: false,
-          dots: false,
-          infinite: true,
-          cssEase: "linear",
-          autoplay: true,
-          autoplaySpeed: 0,
-          speed: 6000,
-          pauseOnFocus: false,
-          pauseOnHover: false,
-          responsive: [
-            {
-              breakpoint: 1599,
-              settings: {
-                slidesToShow: 5,
-              },
-            },
-            {
-              breakpoint: 1399,
-              settings: {
-                slidesToShow: 4,
-              },
-            },
-            {
-              breakpoint: 992,
-              settings: {
-                slidesToShow: 3,
-              },
-            },
-            {
-              breakpoint: 767,
-              settings: {
-                slidesToShow: 2,
-              },
-            },
-            {
-              breakpoint: 492,
-              settings: {
-                slidesToShow: 1,
-              },
-            },
-          ],
-        });
-      }
       if ($(".courses-slider").length) {
         $(".courses-slider").slick({
           slidesToShow: 3,

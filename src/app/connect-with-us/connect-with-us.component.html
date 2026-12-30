@@ -111,7 +111,7 @@
       <div class="error" *ngIf="contactForm.get('consent')?.touched && contactForm.get('consent')?.invalid">
          Consent is required
       </div>
-      <button type="submit" class="educate-btn sec" [disabled]="submitting">
+      <button type="submit" class="educate-btn" [disabled]="submitting">
          <span class="educate-btn__curve"></span>{{ submitting ? 'SUBMITTING...' : 'SUBMIT ENQUIRY' }}
       </button>
 

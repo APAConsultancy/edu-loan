@@ -1,4 +1,9 @@
 
+.wow {
+  visibility: visible !important;
+  animation: none !important;
+}
+
 .educate-btn {
     display: inline-block;
     vertical-align: middle;
@@ -692,9 +697,36 @@
     white-space: nowrap;
   }
   .mobile-status-link {
-    color: #176397;
+    color: #0aa6d7;
     background: #fff;
-    border: 1.5px solid #397fc2;
+    border: 1.5px solid #0aa6d7;
+    position: relative;
+    overflow: hidden;
+  }
+  .mobile-status-link::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: -15px;
+    width: 33px;
+    height: 100%;
+    background: #f6f5f5;
+    opacity: .2;
+    transform: skewX(-22deg);
+    transition: width .5s ease, right .5s ease, transform .5s ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .mobile-status-link:hover {
+      color: #fff;
+      background: #0aa6d7;
+    }
+    .mobile-status-link:hover::before {
+      right: 0;
+      width: 100%;
+      transform: skewX(0);
+    }
   }
   .mobile-status-link:focus-visible,
   .primary-journey-link:focus-visible {

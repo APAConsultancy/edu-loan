@@ -40,9 +40,9 @@
 
         <p *ngIf="statusNotice" class="status-login-notice" role="status">{{ statusNotice }}</p>
         <p *ngIf="statusError" class="status-login-error" role="alert">{{ statusError }}</p>
-        <button type="submit" class="status-login-button" [disabled]="statusBusy">
+        <button type="submit" class="educate-btn sm status-login-button" [disabled]="statusBusy">
+          <span class="educate-btn__curve"></span>
           {{ statusOtpSent ? 'Verify OTP' : 'Get OTP' }}
-          <i class="fal fa-arrow-right" aria-hidden="true"></i>
         </button>
       </form>
     </div>
@@ -140,7 +140,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let lead of filteredStaffLeads" (click)="openLead(lead.Id)" tabindex="0" (keydown.enter)="openLead(lead.Id)">
-                <td data-label="Enquiry"><strong>{{ lead.Name || 'Enquiry' }}</strong><small>#{{ lead.Id }}</small></td>
+                <td data-label="Enquiry"><strong>{{ lead.Name || 'Enquiry' }}</strong><small>#{{ lead.Id }}</small><span *ngIf="lead.HasNewMessage" class="new-message-badge"><i class="fal fa-comment-dots" aria-hidden="true"></i> New message</span></td>
                 <td data-label="Status"><span class="status">{{ lead.Status }}</span></td>
                 <td data-label="University">{{ lead.UniversityName || lead.Country || 'Education loan enquiry' }}</td>
                 <td data-label="Created"><i class="fal fa-calendar-alt" aria-hidden="true"></i> {{ lead.CreatedDate ? (lead.CreatedDate | date:'dd MMM yyyy') : 'Not available' }}</td>
@@ -212,7 +212,7 @@
           </thead>
           <tbody>
             <tr *ngFor="let lead of leads" (click)="openLead(lead.Id)" tabindex="0" (keydown.enter)="openLead(lead.Id)">
-              <td data-label="Enquiry"><strong>{{ lead.Name || 'Enquiry' }}</strong><small>#{{ lead.Id }}</small></td>
+              <td data-label="Enquiry"><strong>{{ lead.Name || 'Enquiry' }}</strong><small>#{{ lead.Id }}</small><span *ngIf="lead.HasNewMessage" class="new-message-badge"><i class="fal fa-comment-dots" aria-hidden="true"></i> New message</span></td>
               <td data-label="Status"><span class="status">{{ lead.Status }}</span></td>
               <td data-label="University">{{ lead.UniversityName || lead.Country || 'Education loan enquiry' }}</td>
               <td *ngIf="kind === 'staff'" data-label="Customer">{{ lead.PhoneNumber }}<small>{{ lead.Email || 'Email not provided' }}</small></td>
