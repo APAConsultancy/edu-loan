@@ -8,7 +8,10 @@
 .calculator-left h2 { color: #005b78; font-size: 22px; margin: 0 0 18px; }
 .calculator-left label { display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 12px; color: #35474d; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
 .calculator-left input { height: 40px; width: 100%; border: 1px solid #cbdde3; border-radius: 8px; padding: 8px 10px; text-align: right; }
-.calculator-button { width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: #087c9d; color: #fff; font-weight: 800; text-align: center; text-decoration: none; margin-top: 14px; }
+.calculator-button { position: relative; overflow: hidden; width: 100%; min-height: 46px; border: 0; border-radius: 5px; background: #0aa6d7; color: #fff; font-weight: 600; text-align: center; text-decoration: none; margin-top: 14px; transition: background .2s ease; }
+.calculator-button:hover { background: #078ab5; color: #fff; }
+.calculator-button::before { content: ""; position: absolute; top: 0; right: -15px; width: 33px; height: 100%; background: #f6f5f5; opacity: .2; transform: skewX(-22deg); transition: width .5s ease, right .5s ease, transform .5s ease; pointer-events: none; }
+.calculator-button:hover::before { right: 0; width: 100%; transform: skewX(0); }
 .calculator-button.secondary { background: #e8f4f7; color: #087c9d; border: 1px solid #bcdde6; }
 .calculator-right { background: #f8fcfd; border-left: 1px solid #e5eef1; display: flex; flex-direction: column; justify-content: center; }
 .result-label { color: #607278; font-weight: 700; }

@@ -15,9 +15,11 @@ input[type="range"] { width: 100%; accent-color: #0aa6d7; margin: 10px 0 2px; }
 .tax-label { display: block; margin-bottom: 8px; }
 .tax-buttons { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 10px; }
 .tax-buttons button { min-height: 42px; border: 1px solid #cbdde3; border-radius: 8px; background: #fff; color: #087c9d; font-weight: 800; }
-.tax-buttons button.active { background: #087c9d; border-color: #087c9d; color: #fff; }
-.calculator-button { width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: #087c9d; color: #fff; font-weight: 800; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; margin-top: 12px; }
-.calculator-button:hover { background: #005b78; color: #fff; }
+.tax-buttons button.active { background: #0aa6d7; border-color: #0aa6d7; color: #fff; }
+.calculator-button { position: relative; overflow: hidden; width: 100%; min-height: 46px; border: 0; border-radius: 5px; background: #0aa6d7; color: #fff; font-weight: 600; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; margin-top: 12px; transition: background .2s ease; }
+.calculator-button:hover { background: #078ab5; color: #fff; }
+.calculator-button::before { content: ""; position: absolute; top: 0; right: -15px; width: 33px; height: 100%; background: #f6f5f5; opacity: .2; transform: skewX(-22deg); transition: width .5s ease, right .5s ease, transform .5s ease; pointer-events: none; }
+.calculator-button:hover::before { right: 0; width: 100%; transform: skewX(0); }
 .calculator-output { background: #f8fcfd; border-left: 1px solid #e5eef1; }
 .output-header { display: flex; justify-content: space-between; align-items: center; color: #005b78; font-size: 20px; font-weight: 800; margin-bottom: 12px; }
 .reset-btn { border: 0; background: transparent; color: #087c9d; font-size: 12px; font-weight: 800; cursor: pointer; }

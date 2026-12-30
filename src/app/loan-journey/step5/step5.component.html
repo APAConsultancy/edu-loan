@@ -47,7 +47,7 @@
             <p *ngIf="universityError" class="text-danger mt-2" role="alert">Please select a university from the list.</p>
             <p *ngIf="universitiesLoadError" class="text-danger mt-2" role="alert">
               Universities could not be loaded.
-              <button type="button" (click)="getUniversities()">Try again</button>
+              <button type="button" class="educate-btn sm" (click)="getUniversities()"><span class="educate-btn__curve"></span>Try again</button>
             </p>
             
             <ng-template #itemTemplate let-item>

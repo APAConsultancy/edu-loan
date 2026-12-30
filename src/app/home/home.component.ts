@@ -1,4 +1,4 @@
-import { Component, NgZone, Inject, PLATFORM_ID, Renderer2 } from '@angular/core';
+import { AfterViewInit, Component, NgZone, Inject, PLATFORM_ID, Renderer2 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +15,7 @@ import { ProcessComponent } from '../process/process.component';
   host: { ngSkipHydration: 'true' },
   imports: [RouterLink, RouterLinkActive, FormsModule, CommonModule,ProcessComponent]
 })
-export class HomeComponent {
+export class HomeComponent implements AfterViewInit {
 
   constructor(
     private dialog: MatDialog,
@@ -28,33 +28,18 @@ export class HomeComponent {
   initializeSlick() {
     if (isPlatformBrowser(this.platformId)) {
       const $ = (window as any).$;
+      if (typeof $ !== 'function') return;
 
-      if ($(".brands-slider").length) {
-        this.renderer.listen('window', 'load', () => {
-          $(".brands-slider").slick({
-            slidesToShow: 12,
-            arrows: false,
-            dots: false,
-            infinite: true,
-            cssEase: "linear",
-            autoplay: true,
-            autoplaySpeed: 0,
-            speed: 6000,
-            pauseOnFocus: false,
-            pauseOnHover: false,
-            responsive: [
-              { breakpoint: 1599, settings: { slidesToShow: 5 } },
-              { breakpoint: 1399, settings: { slidesToShow: 4 } },
-              { breakpoint: 992, settings: { slidesToShow: 3 } },
-              { breakpoint: 767, settings: { slidesToShow: 2 } },
-              { breakpoint: 492, settings: { slidesToShow: 1 } }
-            ]
-          });
-        });
-      }
+      const whenReady = (callback: () => void) => {
+        if (document.readyState === 'complete') {
+          requestAnimationFrame(callback);
+        } else {
+          this.renderer.listen('window', 'load', callback, { once: true });
+        }
+      };
 
-      if ($(".courses-slider").length) {
-        this.renderer.listen('window', 'load', () => {
+      if ($(".courses-slider").length && !$(".courses-slider").hasClass("slick-initialized")) {
+        whenReady(() => {
           $(".courses-slider").slick({
             slidesToShow: 3,
             slideToScroll: 1,
@@ -71,8 +56,8 @@ export class HomeComponent {
         });
       }
 
-      if ($(".team-slider").length) {
-        this.renderer.listen('window', 'load', () => {
+      if ($(".team-slider").length && !$(".team-slider").hasClass("slick-initialized")) {
+        whenReady(() => {
           $(".team-slider").slick({
             slidesToShow: 3,
             slideToScroll: 1,
@@ -126,8 +111,8 @@ export class HomeComponent {
         });
       }
 
-      if ($(".testimonials_slider").length) {
-        this.renderer.listen('window', 'load', () => {
+      if ($(".testimonials_slider").length && !$(".testimonials_slider").hasClass("slick-initialized")) {
+        whenReady(() => {
           $(".testimonials_slider").slick({
             slidesToShow: 1,
             slideToScroll: 1,
@@ -147,8 +132,8 @@ export class HomeComponent {
         });
       }
 
-      if ($(".testimonials_slider_2").length) {
-        this.renderer.listen('window', 'load', () => {
+      if ($(".testimonials_slider_2").length && !$(".testimonials_slider_2").hasClass("slick-initialized")) {
+        whenReady(() => {
           $(".testimonials_slider_2").slick({
             slidesToShow: 2,
             slideToScroll: 1,
@@ -176,6 +161,10 @@ export class HomeComponent {
         });
       }
     }
+  }
+
+  ngAfterViewInit(): void {
+    this.initializeSlick();
   }
 
   elapsedSeconds = 0;
@@ -232,6 +221,17 @@ export class HomeComponent {
     clearInterval(this.clockInterval);
     if (this.intervalId) {
       clearInterval(this.intervalId); // Clean up the interval
+    }
+    if (isPlatformBrowser(this.platformId)) {
+      const $ = (window as any).$;
+      if (typeof $ === 'function') {
+        for (const selector of ['.courses-slider', '.team-slider', '.testimonials_slider', '.testimonials_slider_2']) {
+          const slider = $(selector);
+          if (slider.hasClass('slick-initialized')) {
+            slider.slick('unslick');
+          }
+        }
+      }
     }
   }
 
