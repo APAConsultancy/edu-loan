@@ -78,11 +78,11 @@ import { Lead } from '../../portal/portal.service';
     </mat-dialog-actions>
   `,
   styles: [`
-    :host { position: relative; display: block; max-height: calc(100dvh - 32px); overflow: hidden; border-radius: 18px; background: #fff; color: #26343a; }
+    :host { position: relative; display: flex; flex-direction: column; max-height: calc(100dvh - 32px); overflow: hidden; border-radius: 18px; background: #fff; color: #26343a; }
     .enquiry-close { position: absolute; z-index: 3; right: 18px; top: 14px; width: 36px; height: 36px; border: 0; background: transparent; color: #7a9aaa; font-size: 28px; line-height: 1; cursor: pointer; }
     .enquiry-close:hover, .enquiry-close:focus-visible { color: #006b8e; }
     .enquiry-close:focus-visible { outline: 3px solid rgba(10,166,215,.32); outline-offset: 2px; border-radius: 8px; }
-    .enquiry-content { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: end; min-height: 0; margin: 0; padding: 20px 20px 0 30px; }
+    .enquiry-content { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: end; min-height: 0; margin: 0; padding: 20px 20px 0 30px; overflow-y: auto; overscroll-behavior: contain; }
     .enquiry-main { min-width: 0; padding-bottom: 14px; }
     .enquiry-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-right: 44px; }
     .enquiry-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 11px; background: #dff2ff; color: #397fc2; }
@@ -103,7 +103,7 @@ import { Lead } from '../../portal/portal.service';
     .enquiry-details dd { margin: 0; color: #26343a; font-size: 14px; font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
     .enquiry-illustration { height: 225px; align-self: end; overflow: hidden; }
     .enquiry-illustration img { width: 220px; max-width: none; height: 225px; object-fit: contain; object-position: bottom center; }
-    .enquiry-actions { gap: 10px; margin: 0; padding: 0 30px 22px; border: 0; }
+    .enquiry-actions { position: relative; z-index: 1; flex: 0 0 auto; gap: 10px; margin: 0; padding: 14px 30px 22px; border: 0; background: #fff; }
     .enquiry-actions button { min-height: 48px; border-radius: 8px; font-weight: 750; cursor: pointer; }
     .enquiry-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 215px; border: 0; background: #397fc2; color: #fff; }
     .enquiry-primary svg { width: 20px; height: 20px; }
@@ -112,7 +112,7 @@ import { Lead } from '../../portal/portal.service';
     .enquiry-secondary > span:first-child { font-size: 20px; line-height: 1; }
     .enquiry-actions button:focus-visible { outline: 3px solid rgba(10,166,215,.38); outline-offset: 3px; }
     @media (max-width: 680px) {
-      :host { border-radius: 20px 20px 0 0; padding-top: 10px; }
+      :host { max-height: calc(100dvh - 12px); border-radius: 20px 20px 0 0; padding-top: 10px; }
       :host::before { content: ''; position: absolute; top: 8px; left: 50%; width: 44px; height: 4px; transform: translateX(-50%); border-radius: 999px; background: #c7d9e1; }
       .enquiry-close { right: 10px; top: 12px; }
       .enquiry-content { grid-template-columns: minmax(0, 1fr); padding: 16px 18px 0; }
@@ -124,7 +124,7 @@ import { Lead } from '../../portal/portal.service';
       .enquiry-intro { font-size: 13px; }
       .enquiry-details div { grid-template-columns: 26px 74px minmax(0,1fr); }
       .enquiry-illustration { display: none; }
-      .enquiry-actions { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 0 18px 18px; }
+      .enquiry-actions { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 12px 18px calc(18px + env(safe-area-inset-bottom)); }
       .enquiry-actions button { width: 100%; min-width: 0; }
     }
   `]

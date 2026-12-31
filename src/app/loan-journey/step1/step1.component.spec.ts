@@ -67,6 +67,13 @@ describe('Step1Component', () => {
     expect(portal.setToken).toHaveBeenCalledWith('lead', 'verified-token');
     expect(portal.get).toHaveBeenCalledWith('lead', '?page=1');
     expect(dialog.open).toHaveBeenCalled();
+    expect(dialog.open).toHaveBeenCalledWith(
+      LeadChoiceDialogComponent,
+      jasmine.objectContaining({
+        maxHeight: 'calc(100dvh - 32px)',
+        maxWidth: jasmine.stringContaining('100vw')
+      })
+    );
     expect(navigate).toHaveBeenCalledWith(['/track']);
   });
 

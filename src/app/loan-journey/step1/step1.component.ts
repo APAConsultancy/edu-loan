@@ -135,8 +135,9 @@ export class Step1Component implements OnInit {
           data: open,
           disableClose: true,
           width: isMobile ? '100vw' : '760px',
-          maxWidth: isMobile ? '100vw' : 'calc(100vw - 32px)',
+          maxWidth: isMobile ? '100vw' : 'min(760px, calc(100vw - 32px))',
           height: 'auto',
+          maxHeight: 'calc(100dvh - 32px)',
           hasBackdrop: true,
           backdropClass: isMobile ? 'enquiry-bottom-sheet-backdrop' : 'cdk-overlay-dark-backdrop',
           panelClass: isMobile
