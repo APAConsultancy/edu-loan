@@ -454,7 +454,7 @@
   }
 
   .courses-slider .marquee-content {
-    animation: testimonials-scroll 35s ease-in-out infinite alternate;
+    animation: testimonials-scroll 18s linear infinite alternate;
   }
 
 .hero-tagline {
@@ -832,6 +832,10 @@
   .courses-slider.marquee {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+  }
+
+  .courses-slider .marquee-content {
+    animation-duration: 18s;
   }
 
   .courses-slider .course__card {

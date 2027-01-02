@@ -38,24 +38,6 @@ export class HomeComponent implements AfterViewInit {
         }
       };
 
-      if ($(".courses-slider").length && !$(".courses-slider").hasClass("slick-initialized")) {
-        whenReady(() => {
-          $(".courses-slider").slick({
-            slidesToShow: 3,
-            slideToScroll: 1,
-            arrows: false,
-            dots: true,
-            infinite: true,
-            autoplay: true,
-            autoplaySpeed: 3000,
-            responsive: [
-              { breakpoint: 1799, settings: { slidesToShow: 2 } },
-              { breakpoint: 992, settings: { slidesToShow: 1 } }
-            ]
-          });
-        });
-      }
-
       if ($(".team-slider").length && !$(".team-slider").hasClass("slick-initialized")) {
         whenReady(() => {
           $(".team-slider").slick({
@@ -225,7 +207,7 @@ export class HomeComponent implements AfterViewInit {
     if (isPlatformBrowser(this.platformId)) {
       const $ = (window as any).$;
       if (typeof $ === 'function') {
-        for (const selector of ['.courses-slider', '.team-slider', '.testimonials_slider', '.testimonials_slider_2']) {
+        for (const selector of ['.team-slider', '.testimonials_slider', '.testimonials_slider_2']) {
           const slider = $(selector);
           if (slider.hasClass('slick-initialized')) {
             slider.slick('unslick');

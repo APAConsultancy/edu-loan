@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { API_BASE_URL, API_CONFIG } from './api.config';
+import { API_BASE_URL } from './api.config';
 
 @Injectable({
   providedIn: 'root'
@@ -16,14 +16,6 @@ export class HttpService {
 
   post<T>(endpoint: string, data: any): Observable<T> {
     return this.http.post<T>(this.createUrl(endpoint), data, {
-      headers: new HttpHeaders({
-        'Content-Type': 'application/json'
-      })
-    });
-  }
-
-  postwitheduloanApi<T>(endpoint: string, data: any): Observable<T> {
-    return this.http.post<T>(`${API_CONFIG.eduLoanHost}/${endpoint.replace(/^\/+/, '')}`, data, {
       headers: new HttpHeaders({
         'Content-Type': 'application/json'
       })

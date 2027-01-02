@@ -13,8 +13,7 @@ describe('LoanJourneyService', () => {
   beforeEach(() => {
     httpService = jasmine.createSpyObj<HttpService>('HttpService', [
       'get',
-      'post',
-      'postwitheduloanApi'
+      'post'
     ]);
     httpService.get.and.returnValue(of({}));
     httpService.post.and.returnValue(of({}));
@@ -33,13 +32,25 @@ describe('LoanJourneyService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('loads universities through the same-origin endpoint', () => {
-    service.getUniversityDetailsByCountryName('Others').subscribe();
+  it('loads country universities from the deployed API', () => {
+    service.getUniversityDetailsByCountryName('Canada').subscribe();
     const http = TestBed.inject(HttpTestingController);
-    const request = http.expectOne('/api/universities?countryName=Others');
+    const request = http.expectOne(
+      'https://theunifund-api-v2-b7bydfhtfrgzbpbx.centralindia-01.azurewebsites.net/api/v1/universities/DetailsByCountryName?countryName=Canada'
+    );
     expect(request.request.method).toBe('GET');
     request.flush([]);
     http.verify();
+  });
+
+  it('maps all-country university records to the step five shape', () => {
+    let universities: { Id: number; UniversityName: string }[] = [];
+    service.getUniversityDetailsByCountryName('Others').subscribe(result => universities = result);
+    const request = TestBed.inject(HttpTestingController).expectOne(
+      'https://theunifund-api-v2-b7bydfhtfrgzbpbx.centralindia-01.azurewebsites.net/api/v1/universities'
+    );
+    request.flush({ data: [{ Id: 1, InstituteName: 'Example University' }] });
+    expect(universities).toEqual([{ Id: 1, UniversityName: 'Example University' }]);
   });
 
   it('looks up an Indian PIN code using the public postal API', () => {

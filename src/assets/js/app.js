@@ -350,44 +350,6 @@
     },
     // Slick Slider
     initializeSlick: function (e) {
-      if ($(".courses-slider").length) {
-        $(".courses-slider").slick({
-          slidesToShow: 3,
-          slideToScroll: 1,
-          arrows: false,
-          dots: true,
-          infinite: true,
-          cssEase: "linear",
-          autoplay: true,
-          autoplaySpeed: 3000,
-          responsive: [
-            {
-              breakpoint: 1799,
-              settings: {
-                slidesToShow: 2,
-              },
-            },
-            {
-              breakpoint: 992,
-              settings: {
-                slidesToShow: 1,
-              },
-            },
-            {
-              breakpoint: 767,
-              settings: {
-                slidesToShow: 2,
-              },
-            },
-            {
-              breakpoint: 650,
-              settings: {
-                slidesToShow: 1,
-              },
-            },
-          ],
-        });
-      }
       if ($(".team-slider").length) {
         $(".team-slider").slick({
           slidesToShow: 3,

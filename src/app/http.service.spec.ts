@@ -34,6 +34,14 @@ describe('HttpService', () => {
     request.flush({});
   });
 
+  it('never creates relative or localhost application API URLs', () => {
+    service.post('/portal/action', {}).subscribe();
+    const request = httpTesting.expectOne(`${API_BASE_URL}/portal/action`);
+    expect(request.request.url.startsWith('https://')).toBeTrue();
+    expect(request.request.url).not.toContain('localhost');
+    request.flush({});
+  });
+
   afterEach(() => {
     httpTesting.verify();
   });

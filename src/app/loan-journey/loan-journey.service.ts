@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { map, Observable, timeout } from 'rxjs';
 import { HttpService } from '../http.service';
-import { API_ENDPOINTS } from '../api.config';
+import { API_BASE_URL, API_ENDPOINTS } from '../api.config';
 import { HttpClient } from '@angular/common/http';
 
 export interface University {
@@ -44,18 +44,28 @@ export class LoanJourneyService {
     return this.httpService.post<any>(API_ENDPOINTS.submitConnectEnquiry, data);
   }
 
-  sendContactUsEmailNew(data: any): Observable<any> {
-    const endpoint = `api/email`;
-    return this.httpService.postwitheduloanApi<any>(endpoint, data);
-  }
-
   addAlreadyAppliedDetails(phoneNumber: string, bankName: string[]): Observable<any> {
     const url = `${API_ENDPOINTS.addAlreadyAppliedDetails}?phoneNumber=${encodeURIComponent(phoneNumber)}&bankName=${encodeURIComponent(bankName.join(','))}`;
     return this.httpService.post<any>(url, null);
   }
 
   getUniversityDetailsByCountryName(countryName: string): Observable<University[]> {
-    return this.http.get<University[]>('/api/universities', { params: { countryName } });
+    const apiCountry = countryName === 'UK' ? 'United Kingdom' : countryName === 'US' ? 'USA' : countryName;
+    const endpoint = countryName === 'Others'
+      ? `${API_BASE_URL}/universities`
+      : `${API_BASE_URL}/universities/DetailsByCountryName`;
+
+    return this.http.get<University[] | { data: Array<{ Id: number; InstituteName: string }> }>(
+      endpoint,
+      countryName === 'Others' ? {} : { params: { countryName: apiCountry } }
+    ).pipe(
+      map(result => Array.isArray(result)
+        ? result
+        : result.data.map(item => ({
+            Id: item.Id,
+            UniversityName: item.InstituteName
+          })))
+    );
   }
 
   getBankNames(): Observable<any> {
